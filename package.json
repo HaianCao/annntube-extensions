@@ -1,0 +1,14 @@
+{
+  "name": "annntube-extensions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0",
+  "description": "Official community extensions registry for AnnnTube",
+  "scripts": {
+    "build": "node scripts/build-registry.mjs",
+    "check": "node scripts/build-registry.mjs --check",
+    "test": "node scripts/build-registry.mjs --check && node scripts/test-extensions.mjs",
+    "test:live": "node scripts/test-extensions.mjs --live"
+  }
+}
