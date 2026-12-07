@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "youtube",
+  "name": "YouTube",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://www.youtube.com",
+  "kind": "source",
+  "description": "Search, stream up to 1080p, watch Shorts, and download videos from YouTube.",
+  "tags": [
+    "video",
+    "shorts",
+    "1080p",
+    "music",
+    "subtitles"
+  ],
+  "media_types": [
+    "video",
+    "short",
+    "audio"
+  ],
+  "domains": [
+    "youtube.com",
+    "youtu.be",
+    "music.youtube.com"
+  ],
+  "search_prefix": "ytsearch",
+  "login_url": "https://accounts.google.com/ServiceLogin?service=youtube",
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}
