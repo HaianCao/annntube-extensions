@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "tiktok",
+  "name": "TikTok",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://www.tiktok.com",
+  "kind": "source",
+  "description": "Stream vertical Shorts and download clips directly via TikTok links.",
+  "tags": [
+    "shorts",
+    "vertical",
+    "clips"
+  ],
+  "media_types": [
+    "short"
+  ],
+  "domains": [
+    "tiktok.com",
+    "vm.tiktok.com",
+    "vt.tiktok.com",
+    "tiktokv.com"
+  ],
+  "search_prefix": null,
+  "login_url": "https://www.tiktok.com/login",
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}
