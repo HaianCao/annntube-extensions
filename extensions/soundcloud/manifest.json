@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "soundcloud",
+  "name": "SoundCloud",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://soundcloud.com",
+  "kind": "source",
+  "description": "Search, stream audio tracks with cover art, and download from SoundCloud.",
+  "tags": [
+    "music",
+    "audio",
+    "podcast",
+    "tracks"
+  ],
+  "media_types": [
+    "audio"
+  ],
+  "domains": [
+    "soundcloud.com"
+  ],
+  "search_prefix": "scsearch",
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}
