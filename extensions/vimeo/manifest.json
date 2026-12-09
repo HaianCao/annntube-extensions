@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "vimeo",
+  "name": "Vimeo",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://vimeo.com",
+  "kind": "source",
+  "description": "Stream high-bitrate videos and download directly via Vimeo links.",
+  "tags": [
+    "video",
+    "film",
+    "creative",
+    "hd"
+  ],
+  "media_types": [
+    "video"
+  ],
+  "domains": [
+    "vimeo.com"
+  ],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}
