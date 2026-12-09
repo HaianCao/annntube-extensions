@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "twitch",
+  "name": "Twitch",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://www.twitch.tv",
+  "kind": "source",
+  "description": "Stream and download VODs and clips directly via Twitch links.",
+  "tags": [
+    "gaming",
+    "vod",
+    "clips",
+    "streaming"
+  ],
+  "media_types": [
+    "video",
+    "short"
+  ],
+  "domains": [
+    "twitch.tv",
+    "clips.twitch.tv"
+  ],
+  "search_prefix": null,
+  "login_url": "https://www.twitch.tv/login",
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}
