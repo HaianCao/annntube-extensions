@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "dracula",
+  "name": "Dracula Studio",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "theme",
+  "description": "High-contrast purple & cyan dark palette inspired by Dracula.",
+  "tags": [
+    "theme",
+    "dark",
+    "dracula",
+    "purple",
+    "cyan"
+  ],
+  "media_types": [],
+  "color_scheme": "dark",
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "theme": "theme.json",
+    "icon": "icon.svg"
+  }
+}
