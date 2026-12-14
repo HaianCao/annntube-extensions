@@ -61,7 +61,17 @@ const SEARCH_EXTRACTOR_MAP = {
   nicosearch: "nicovideo:search",
 };
 
-for (const m of sourceManifests) {
+// JS plugins bring their own code instead of relying on a yt-dlp extractor.
+const ytdlpManifests = sourceManifests.filter((m) => !m.main_url);
+const jsManifests = sourceManifests.filter((m) => m.main_url);
+for (const m of jsManifests) {
+  if (!/^[0-9a-f]{64}$/.test(m.main_sha256 ?? "")) {
+    throw new Error(`JS extension '${m.id}' is missing a valid main_sha256`);
+  }
+}
+console.log(`[PASS] JS plugin metadata (${jsManifests.length} JS source extensions)`);
+
+for (const m of ytdlpManifests) {
   const hasMatch = extractors.some(
     (ex) => ex === m.id || ex.startsWith(`${m.id}:`) || ex.includes(m.id),
   );
@@ -79,14 +89,14 @@ for (const m of sourceManifests) {
   }
 }
 console.log(
-  `[PASS] yt-dlp extractor & search_prefix verification for all ${sourceManifests.length} source extensions`,
+  `[PASS] yt-dlp extractor & search_prefix verification for all ${ytdlpManifests.length} yt-dlp source extensions`,
 );
 
 // 4. Optional live smoke test (--live) — test all searchable sources and report summary
 if (liveMode) {
   let passed = 0;
   let failed = 0;
-  for (const m of sourceManifests) {
+  for (const m of ytdlpManifests) {
     if (!m.search_prefix) continue;
     const query = `${m.search_prefix}1:music`;
     try {
