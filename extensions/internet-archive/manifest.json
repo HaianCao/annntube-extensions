@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "internet-archive",
+  "name": "Internet Archive",
+  "version": "0.2.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://archive.org",
+  "kind": "source",
+  "description": "Search and stream public-domain films, documentaries and old TV from archive.org. Runs as a JS plugin, no yt-dlp needed to play.",
+  "tags": ["video", "public-domain", "documentary", "classic", "js"],
+  "media_types": ["video"],
+  "domains": ["archive.org"],
+  "search_prefix": null,
+  "login_url": null,
+  "permissions": ["network"],
+  "contributes": {
+    "main": "main.js",
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}
