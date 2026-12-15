@@ -1,5 +1,7 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "..");
 const extDir = path.join(root, "extensions");
@@ -9,6 +11,175 @@ const checkOnly = process.argv.includes("--check");
 const VALID_KINDS = new Set(["source", "theme", "language"]);
 const VALID_MEDIA_TYPES = new Set(["video", "short", "audio"]);
 const VALID_COLOR_SCHEMES = new Set(["dark", "light"]);
+const VALID_PERMISSIONS = new Set(["network", "storage"]);
+const VALID_PLATFORMS = new Set(["desktop", "mobile"]);
+// Where JS plugin scripts are served from once pushed. Override for local testing,
+// e.g. REGISTRY_BASE_URL=http://127.0.0.1:5500 npm run build
+const RAW_BASE_URL = (
+  process.env.REGISTRY_BASE_URL ??
+  "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main"
+).replace(/\/+$/, "");
+const MAX_SCRIPT_BYTES = 2 * 1024 * 1024;
+// yt-dlp options a source may ask for on retries (same list as the app's
+// ALLOWED_RETRY_ARGS): only ones that change how a site is read.
+const ALLOWED_RETRY_ARGS = new Set(["--no-js-runtimes", "--force-ipv4", "--force-ipv6", "--no-cache-dir"]);
+
+function validateIdTemplate(raw, dirName, field) {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== "string" || raw.length > 200 || /\s/.test(raw) || !raw.includes("{id}")) {
+    throw new Error(`${dirName}: ${field} must be an https link containing {id}`);
+  }
+  const filled = raw.replaceAll("{id}", "x");
+  if (/[{}]/.test(filled)) throw new Error(`${dirName}: ${field} may only use {id}`);
+  const url = new URL(filled);
+  if (url.protocol !== "https:" || url.username || url.password) {
+    throw new Error(`${dirName}: ${field} must be an https link`);
+  }
+  return { value: raw, host: url.hostname };
+}
+
+/** Site-specific yt-dlp settings; mirrors validate_ytdlp_options in the app. */
+function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== "object" || Array.isArray(raw)) throw new Error(`${dirName}: 'ytdlp' must be an object`);
+  if (kind !== "source" || isJs) throw new Error(`${dirName}: 'ytdlp' is only for yt-dlp source extensions`);
+  const out = {};
+  if (raw.resolve_attempts !== undefined) {
+    const n = raw.resolve_attempts;
+    if (!Number.isInteger(n) || n < 1 || n > 5) throw new Error(`${dirName}: resolve_attempts must be 1..5`);
+    out.resolve_attempts = n;
+  }
+  if (raw.format !== undefined && raw.format !== null) {
+    // Mirrors validate_format in the app: a yt-dlp selector, nothing more.
+    const f = raw.format;
+    if (typeof f !== "string" || !f || f.length > 500 || f.startsWith("-") || !/^[A-Za-z0-9\[\]<>=!?*^$~,./+_:\-()]+$/.test(f)) {
+      throw new Error(`${dirName}: invalid ytdlp.format`);
+    }
+    out.format = f;
+  }
+  const retry = validateStringList(raw.retry_args, dirName, "retry_args", (a) => ALLOWED_RETRY_ARGS.has(a), ALLOWED_RETRY_ARGS.size);
+  if (retry.length) out.retry_args = retry;
+  const watch = validateIdTemplate(raw.watch_url_template, dirName, "watch_url_template");
+  if (watch) {
+    if (!domains.some((d) => watch.host === d || watch.host.endsWith(`.${d}`))) {
+      throw new Error(`${dirName}: watch_url_template must point to one of its domains`);
+    }
+    out.watch_url_template = watch.value;
+  }
+  const thumb = validateIdTemplate(raw.thumbnail_template, dirName, "thumbnail_template");
+  if (thumb) out.thumbnail_template = thumb.value;
+  if (raw.shorts_url_template !== undefined && raw.shorts_url_template !== null) {
+    // Mirrors validate_query_template in the app: a page listing only Shorts.
+    const t = raw.shorts_url_template;
+    const bad = () => new Error(`${dirName}: shorts_url_template must be an https link on its domains with {query} or {hashtag}`);
+    if (typeof t !== "string" || t.length > 200 || /\s/.test(t) || !(t.includes("{query}") || t.includes("{hashtag}"))) throw bad();
+    const filled = t.replaceAll("{query}", "x").replaceAll("{hashtag}", "x");
+    if (/[{}]/.test(filled)) throw bad();
+    const url = new URL(filled);
+    if (url.protocol !== "https:" || url.username || url.password) throw bad();
+    if (!domains.some((d) => url.hostname === d || url.hostname.endsWith(`.${d}`))) throw bad();
+    out.shorts_url_template = t;
+  }
+  if (raw.shorts_hashtag_tries !== undefined && raw.shorts_hashtag_tries !== null) {
+    // Mirrors the app: 1..6 pages per topic, only with a {hashtag} template.
+    const n = raw.shorts_hashtag_tries;
+    if (!Number.isInteger(n) || n < 1 || n > 6 || !(out.shorts_url_template || "").includes("{hashtag}")) {
+      throw new Error(`${dirName}: shorts_hashtag_tries must be 1..6 with a {hashtag} shorts_url_template`);
+    }
+    out.shorts_hashtag_tries = n;
+  }
+  const ex = validateStringList(raw.skip_extractors, dirName, "skip_extractors", (e) => /^[A-Za-z0-9]{1,40}$/.test(e), 10);
+  if (ex.length) out.skip_extractors = ex;
+  const sk = validateStringList(raw.skip_url_contains, dirName, "skip_url_contains", (e) => e.length > 0 && e.length <= 40 && !/\s/.test(e), 10);
+  if (sk.length) out.skip_url_contains = sk;
+  return out;
+}
+
+/** Extra stream request headers; mirrors plugins/headers.rs in the app. */
+function validateStreamHeaders(raw, dirName, kind) {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== "object" || Array.isArray(raw)) throw new Error(`${dirName}: 'stream_headers' must be an object`);
+  const entries = Object.entries(raw);
+  if (!entries.length) return null;
+  if (kind !== "source") throw new Error(`${dirName}: 'stream_headers' is only for source extensions`);
+  if (entries.length > 12) throw new Error(`${dirName}: at most 12 stream_headers`);
+  const open = new Set(["origin", "accept", "accept-language"]);
+  const cred = new Set(["cookie", "authorization"]);
+  for (const [name, value] of entries) {
+    const n = name.trim().toLowerCase();
+    const okName = /^[a-z0-9-]{1,64}$/.test(n) && (open.has(n) || cred.has(n) || (n.startsWith("x-") && n.length > 2));
+    if (!okName) throw new Error(`${dirName}: stream_headers does not allow '${name}' (Origin, Accept, Accept-Language, Cookie, Authorization, X-…)`);
+    if (typeof value !== "string" || value.length > 4096 || /[\u0000-\u001f\u007f]/.test(value)) {
+      throw new Error(`${dirName}: invalid value for stream header '${name}'`);
+    }
+  }
+  return raw;
+}
+
+/** How a source marks its Shorts; mirrors validate_short_fields in the app. */
+function validateShortFields(m, dirName) {
+  const out = {};
+  if (m.short_search_suffix !== undefined && m.short_search_suffix !== null) {
+    const sfx = m.short_search_suffix;
+    if (typeof sfx !== "string" || !sfx.trim() || sfx.length > 24 || /[\u0000-\u001f]/.test(sfx)) {
+      throw new Error(`${dirName}: invalid short_search_suffix`);
+    }
+    out.short_search_suffix = sfx;
+  }
+  const ok = (v) => v.trim().length > 0 && v.length <= 40 && !/[\u0000-\u001f]/.test(v);
+  const urls = validateStringList(m.short_url_contains, dirName, "short_url_contains", ok, 10);
+  if (urls.length) out.short_url_contains = urls;
+  const titles = validateStringList(m.short_title_contains, dirName, "short_title_contains", ok, 10);
+  if (titles.length) out.short_title_contains = titles;
+  return out;
+}
+
+/** Smaller card thumbnails: a regular expression and its replacement. */
+function validateThumbnailRules(raw, dirName) {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw) || raw.length > 4) throw new Error(`${dirName}: at most 4 card_thumbnail_rules`);
+  return raw.map((r) => {
+    const ok =
+      r && typeof r.pattern === "string" && r.pattern.length > 0 && r.pattern.length <= 300 &&
+      typeof r.replace === "string" && r.replace.startsWith("https://") && r.replace.length <= 200;
+    if (!ok) throw new Error(`${dirName}: invalid card_thumbnail_rules entry`);
+    new RegExp(r.pattern);
+    return { pattern: r.pattern, replace: r.replace, ...(r.shorts ? { shorts: true } : {}) };
+  });
+}
+
+function validateStringList(raw, dirName, field, isValid, max) {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw) || raw.length > max) {
+    throw new Error(`${dirName}: '${field}' must be an array of at most ${max} items`);
+  }
+  for (const v of raw) {
+    if (typeof v !== "string" || !isValid(v)) {
+      throw new Error(`${dirName}: invalid ${field} entry '${v}'`);
+    }
+  }
+  return [...raw];
+}
+
+function readJsMain(pkgDir, relPath, dirName, id) {
+  const full = path.join(pkgDir, relPath);
+  if (!fs.existsSync(full)) throw new Error(`${dirName}: missing ${relPath}`);
+  const bytes = fs.readFileSync(full);
+  if (bytes.length > MAX_SCRIPT_BYTES) throw new Error(`${dirName}: ${relPath} exceeds 2 MB`);
+  const source = bytes.toString("utf8");
+  try {
+    new vm.Script(source, { filename: `${dirName}/${relPath}` });
+  } catch (err) {
+    throw new Error(`${dirName}: ${relPath} has a syntax error: ${err.message}`);
+  }
+  if (!/\b(?:async\s+)?function\s+(search|recommend|resolve)\s*\(/.test(source)) {
+    throw new Error(`${dirName}: ${relPath} must define search(), recommend() or resolve()`);
+  }
+  return {
+    main_url: `${RAW_BASE_URL}/extensions/${id}/${relPath.split(path.sep).join("/")}`,
+    main_sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+  };
+}
 
 function readOptionalText(pkgDir, relPath, maxChars) {
   if (!relPath) return null;
@@ -189,6 +360,24 @@ function validatePackage(dirName) {
   const changelog = readOptionalText(pkgDir, contributes.changelog ?? "CHANGELOG.md", 2000);
   const icon_svg = readSafeIconSvg(pkgDir, contributes.icon ?? "icon.svg", dirName);
 
+  const isHost = (h) => /^[a-z0-9.-]{3,253}$/.test(h) && h.includes(".");
+  const permissions = validateStringList(m.permissions, dirName, "permissions", (p) => VALID_PERMISSIONS.has(p), 4);
+  const hosts = validateStringList(m.hosts, dirName, "hosts", isHost, 20);
+  const platforms = validateStringList(m.platforms, dirName, "platforms", (p) => VALID_PLATFORMS.has(p), 2);
+  const mainRel = contributes.main ?? (fs.existsSync(path.join(pkgDir, "main.js")) ? "main.js" : null);
+  let js = null;
+  if (mainRel) {
+    if (kind !== "source") throw new Error(`${dirName}: only source extensions may ship main.js`);
+    js = readJsMain(pkgDir, mainRel, dirName, id);
+  } else if (permissions.length > 0 || hosts.length > 0) {
+    throw new Error(`${dirName}: permissions/hosts are only allowed for JS plugins (main.js)`);
+  }
+
+  const ytdlp = validateYtdlpOptions(m.ytdlp, dirName, kind, domains, Boolean(js));
+  const card_thumbnail_rules = validateThumbnailRules(m.card_thumbnail_rules, dirName);
+  const shortFields = validateShortFields(m, dirName);
+  const stream_headers = validateStreamHeaders(m.stream_headers, dirName, m.kind ?? "source");
+
   let theme_vars = null;
   if (kind === "theme") {
     const themeFile = path.join(pkgDir, contributes.theme ?? "theme.json");
@@ -236,6 +425,13 @@ function validatePackage(dirName) {
     locale_code,
     locale_name,
     locale_dict,
+    // Only JS plugins / platform-limited packages carry these, so older entries stay byte-identical.
+    ...(js ? { ...js, permissions, hosts } : {}),
+    ...(platforms.length > 0 ? { platforms } : {}),
+    ...(ytdlp ? { ytdlp } : {}),
+    ...(card_thumbnail_rules.length > 0 ? { card_thumbnail_rules } : {}),
+    ...shortFields,
+    ...(stream_headers ? { stream_headers } : {}),
   };
 }
 
