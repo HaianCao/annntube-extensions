@@ -118,7 +118,7 @@
     "min_app_version": "0.1.0",
     "id": "facebook",
     "name": "Facebook Watch",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://www.facebook.com/watch",
@@ -143,11 +143,56 @@
     "login_url": "https://www.facebook.com/login",
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"fb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#2E8BFF\"/><stop offset=\"100%\" stop-color=\"#145FD6\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"url(#fb)\"/><path d=\"M36 53V35h6.2l1-7.2H36v-4.6c0-2.1.6-3.5 3.6-3.5H44v-6.4c-.8-.1-3.3-.3-6.3-.3-6.2 0-10.5 3.8-10.5 10.7v4.1h-6.8V35h6.8v18z\" fill=\"#FFFFFF\"/></svg>",
     "readme": "# Facebook Watch\n\nStream and download public or signed-in videos and Reels from Facebook.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Instant playback by pasting any supported URL into the top Search bar.\n- Download directly into your local library for offline viewing.\n- Optional browser-session linking (2FA & Passkey safe; passwords are never stored).\n\n## Notes\nLink your browser session to watch private group or friends-only videos.\n\n## Supported Domains\n- `facebook.com`\n- `fb.watch`\n- `fb.com`",
-    "changelog": "# Changelog\n\n## v0.1.0\n- Initial release of the Facebook Watch extension package for AnnnTube.",
+    "changelog": "# Changelog\n\n## v0.2.0\n- Recognises Reels (/reel/ and /reels/ links) as Shorts; this used to be built into the app.\n\n## v0.1.0\n- Initial release of the Facebook Watch extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
-    "locale_dict": null
+    "locale_dict": null,
+    "short_url_contains": [
+      "/reel/",
+      "/reels/"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "min_app_version": "0.1.0",
+    "id": "internet-archive",
+    "name": "Internet Archive",
+    "version": "0.2.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://archive.org",
+    "kind": "source",
+    "description": "Search and stream public-domain films, documentaries and old TV from archive.org. Runs as a JS plugin, no yt-dlp needed to play.",
+    "tags": [
+      "video",
+      "public-domain",
+      "documentary",
+      "classic",
+      "js"
+    ],
+    "media_types": [
+      "video"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "archive.org"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#1f2937\"/><path d=\"M14 22 32 13l18 9z\" fill=\"#f9fafb\"/><rect x=\"15\" y=\"24\" width=\"34\" height=\"4\" rx=\"1\" fill=\"#f9fafb\"/><rect x=\"18\" y=\"30\" width=\"5\" height=\"16\" rx=\"1\" fill=\"#f9fafb\"/><rect x=\"29.5\" y=\"30\" width=\"5\" height=\"16\" rx=\"1\" fill=\"#f9fafb\"/><rect x=\"41\" y=\"30\" width=\"5\" height=\"16\" rx=\"1\" fill=\"#f9fafb\"/><rect x=\"13\" y=\"48\" width=\"38\" height=\"4\" rx=\"1\" fill=\"#f9fafb\"/></svg>",
+    "readme": "## Internet Archive\n\nSearch and stream public-domain films, documentaries, newsreels and classic TV from [archive.org](https://archive.org).\n\n- Search directly from the AnnnTube search bar\n- Plays MP4/WebM files straight from archive.org (no yt-dlp needed to play)\n- Picks up subtitle files (`.vtt` / `.srt`) when the item has them\n\nThis is a **JS plugin**: it runs inside AnnnTube's sandbox and may only talk to `archive.org`.",
+    "changelog": "## v0.2.0\n\n- Search results and playback now include the upload date, view count, description and language, shown by AnnnTube where available.\n- Search skips items that no longer have a playable video file.\n\n## v0.1.0\n\n- First release: search, stream and subtitles via the archive.org API.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/internet-archive/main.js",
+    "main_sha256": "dab7402faad81517f174bad8def971e690ac52a81dcd0354a2649ff3652346fd",
+    "permissions": [
+      "network"
+    ],
+    "hosts": []
   },
   {
     "schema_version": 1,
@@ -484,7 +529,7 @@
     "min_app_version": "0.1.0",
     "id": "youtube",
     "name": "YouTube",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://www.youtube.com",
@@ -512,10 +557,43 @@
     "login_url": "https://accounts.google.com/ServiceLogin?service=youtube",
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"yt\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FF2A4B\"/><stop offset=\"100%\" stop-color=\"#CC0022\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"url(#yt)\"/><path d=\"M25 20.5a2 2 0 0 1 3-1.73l18 10.5a2 2 0 0 1 0 3.46l-18 10.5A2 2 0 0 1 25 41.5z\" fill=\"#FFFFFF\"/></svg>",
     "readme": "# YouTube\n\nSearch, stream up to 1080p, watch Shorts, and download videos from YouTube.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Integrated into AnnnTube's balanced search tree and multi-source recommendations.\n- Download directly into your local library for offline viewing.\n- Optional browser-session linking (2FA & Passkey safe; passwords are never stored).\n\n## Notes\nLink your browser session in Extensions if you need access to age-restricted or members-only videos.\n\n## Supported Domains\n- `youtube.com`\n- `youtu.be`\n- `music.youtube.com`",
-    "changelog": "# Changelog\n\n## v0.1.0\n- Initial release of the YouTube extension package for AnnnTube.",
+    "changelog": "# Changelog\n\n## v0.2.0\n- Declares how YouTube marks Shorts (/shorts/ links, #shorts titles) and how to search for them.\n- Finds Shorts on YouTube's hashtag Shorts pages (e.g. youtube.com/hashtag/lofi/shorts), falling back to a \"#shorts\" search when a topic has no such page. A topic is tried as a whole, then as two-word and single-word hashtags (up to 4 pages), since a few words of a title are rarely a hashtag together.\n- Retries links YouTube refuses (403), alternating yt-dlp with and without a JavaScript runtime.\n- Smaller 320x180 card thumbnails, less memory while scrolling.\n- These used to be built into the app; they now come from this extension.\n\n## v0.1.0\n- Initial release of the YouTube extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
-    "locale_dict": null
+    "locale_dict": null,
+    "ytdlp": {
+      "resolve_attempts": 5,
+      "retry_args": [
+        "--no-js-runtimes"
+      ],
+      "watch_url_template": "https://www.youtube.com/watch?v={id}",
+      "thumbnail_template": "https://i.ytimg.com/vi/{id}/hqdefault.jpg",
+      "shorts_url_template": "https://www.youtube.com/hashtag/{hashtag}/shorts",
+      "shorts_hashtag_tries": 4,
+      "skip_extractors": [
+        "YoutubeTab"
+      ],
+      "skip_url_contains": [
+        "/channel/",
+        "/playlist?",
+        "/@",
+        "/user/"
+      ]
+    },
+    "card_thumbnail_rules": [
+      {
+        "pattern": "^https?://i\\.ytimg\\.com/(?:vi|vi_webp)/([\\w-]{11})/(?:maxresdefault|sddefault|hq720|hqdefault)\\.(?:jpg|webp)(?:\\?.*)?$",
+        "replace": "https://i.ytimg.com/vi/$1/mqdefault.jpg"
+      }
+    ],
+    "short_search_suffix": " #shorts",
+    "short_url_contains": [
+      "/shorts/"
+    ],
+    "short_title_contains": [
+      "#shorts",
+      "#short"
+    ]
   }
 ]
