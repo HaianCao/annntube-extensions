@@ -5,7 +5,7 @@
 **Official community extensions catalog for [AnnnTube](https://github.com/HaianCao/AnnnTube)**  
 *Declarative · Safe by Design · Auto-validated via CI*
 
-![Extensions](https://img.shields.io/badge/Extensions-11-ff2e63?style=flat-square)
+![Extensions](https://img.shields.io/badge/Extensions-12-ff2e63?style=flat-square)
 ![Schema](https://img.shields.io/badge/Schema-v1-7c3aed?style=flat-square)
 ![License](https://img.shields.io/badge/License-GPL--3.0-22c55e?style=flat-square)
 
@@ -26,6 +26,7 @@
 | **Twitch** (`twitch`) | `source` | URL | Optional | Stream and download VODs and clips via Twitch links. |
 | **Vimeo** (`vimeo`) | `source` | URL | — | Stream high-bitrate videos and download via Vimeo links. |
 | **Dailymotion** (`dailymotion`) | `source` | URL | — | Stream and download videos via Dailymotion links. |
+| **Internet Archive** (`internet-archive`) | `source` · JS | Yes | — | Search and stream public-domain films and documentaries from archive.org. |
 | **Dracula Studio** (`dracula`) | `theme` | — | — | High-contrast purple & cyan dark palette inspired by Dracula. |
 | **Japanese (日本語)** (`lang-ja`) | `language` | — | — | Community Japanese interface translation pack. |
 
@@ -42,6 +43,12 @@ extensions/
     icon.svg        # Vector icon (<= 8KB, sanitized — no scripts/foreignObject)
     README.md       # Displayed in AnnnTube Marketplace Details tab
     CHANGELOG.md    # Displayed in AnnnTube Marketplace Changelog tab
+  internet-archive/
+    manifest.json   # kind: "source" + permissions: ["network"]
+    main.js         # JS plugin code (search / resolve)
+    icon.svg
+    README.md
+    CHANGELOG.md
   dracula/
     manifest.json   # kind: "theme"
     theme.json      # Safe CSS variable overrides (--bg, --panel, --accent, ...)
@@ -54,6 +61,73 @@ extensions/
     icon.svg
     README.md
     CHANGELOG.md
+```
+
+---
+
+## Source Options
+
+Everything a site needs that differs from the app's defaults goes in its `manifest.json`; the app itself stays site-agnostic. All fields are optional and checked by `npm run build` and again by the app at install time.
+
+| Field | Purpose |
+|---|---|
+| `ytdlp.resolve_attempts` | 1–5. How many fresh links to fetch when the site refuses one (default 2). |
+| `ytdlp.retry_args` | Extra yt-dlp options on every other attempt. Only `--no-js-runtimes`, `--force-ipv4`, `--force-ipv6`, `--no-cache-dir`. |
+| `ytdlp.format` | A yt-dlp format selector replacing the app's own, e.g. `"bv*[height<=720]+ba/b"`. No spaces, cannot start with `-`. |
+| `ytdlp.watch_url_template`, `ytdlp.thumbnail_template` | `https://…{id}…` for results that come back as bare ids. The watch URL must be on one of your `domains`. |
+| `ytdlp.skip_extractors`, `ytdlp.skip_url_contains` | Drop search results that are channels or playlists. |
+| `card_thumbnail_rules` | Up to 4 `{ pattern, replace, shorts? }` regex rewrites to smaller card thumbnails. |
+| `ytdlp.shorts_url_template` | A page listing only Shorts, e.g. `"https://www.youtube.com/hashtag/{hashtag}/shorts"`. `{query}` is the search text, `{hashtag}` the text as one hashtag. Everything found there is a Short; when it finds nothing, `short_search_suffix` is used. |
+| `ytdlp.shorts_hashtag_tries` | 1–6 (default 1). With `{hashtag}`, how many pages to try per topic: the whole topic, then each two neighbouring words, then single words (longest first), stopping at the first with Shorts. |
+| `short_search_suffix` | Added to a query to find this site's Shorts, e.g. `" #shorts"`. |
+| `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to 62 s counts as a Short anyway. |
+| `stream_headers` | Up to 12 extra request headers for the streams: `Origin`, `Accept`, `Accept-Language` go everywhere; `Cookie`, `Authorization` and `X-…` only to your `domains`, your `hosts` and the stream's own host. Other headers (`Host`, `Range`, …) are refused. |
+
+What the app already handles for every source, so extensions do not need to: HLS playlists, CDNs that refuse or slow down open-ended ranges, links refused right after resolving or expiring mid-play, separate audio and video kept in sync, DRM-protected videos reported as such, image CDNs that block other sites' Referer.
+
+---
+
+## JS Plugins
+
+A `source` extension can ship its own code in `main.js` instead of relying on a yt-dlp extractor. AnnnTube runs it in a sandboxed QuickJS engine: no file system, no processes, 64 MB memory, and a time limit per call.
+
+Define any of these global functions (sync or `async`):
+
+```js
+async function search(query, { limit, offset, kind }) {
+  // kind: what the app wants — "all", "video" or "short" (the Shorts feed).
+  // return [{ title, url, thumbnail?, duration?, uploader?, tags?, kind?: "video" | "short" }]
+}
+async function recommend(seeds, { limit, offset, kind }) { /* optional; defaults to search() per seed */ }
+async function resolve(url) {
+  // return { streamUrl, title?, audioUrl?, referer?, userAgent?, headers?, subtitles?: [{ lang, label?, url }],
+  //          thumbnail?, duration?, uploader?, description?, uploadDate?, viewCount?, likeCount?, tags? }
+  // headers: extra request headers for the streams, same rules as `stream_headers` below.
+  // kind?: "video" | "short" — say it when you know; the app trusts it.
+}
+```
+
+Host API (each part needs a permission in `manifest.json`):
+
+| API | Permission | Notes |
+|---|---|---|
+| `annn.http.request({ url, method?, headers?, body?, timeoutMs? })`, `annn.http.get(url, opts?)`, `annn.http.getJson(url, opts?)` | `network` | Only to `domains` and the extra `hosts` you declare. Returns `{ status, url, headers, body }`. |
+| `annn.storage.get(key)`, `.set(key, value)`, `.remove(key)` | `storage` | Small per-plugin key/value store (256 KB). |
+| `annn.log(...)`, `console.log(...)` | — | Written to the app's log. |
+
+Rules:
+- `url` in search results must be on one of your `domains` so playback routes back to your plugin.
+- You decide what is a Short: give each result (and `resolve()`) a `kind`, and return Shorts when asked with `kind: "short"`. The app only guesses (by duration and your `short_*` markers) when you leave `kind` out.
+- With `resolve()`, playback and downloads use the links it returns (downloads go through ffmpeg and the app's proxy, so `headers`, HLS and separate audio work the same as in playback). Without it, both fall back to yt-dlp.
+- `npm run build` fills in `main_url` and `main_sha256`; AnnnTube refuses a script whose hash does not match.
+- Optional `"platforms": ["desktop"]` limits where the plugin can be installed.
+
+Test locally against the real site before opening a PR (from the AnnnTube repo):
+
+```bash
+cd src-tauri
+ANNN_PLUGIN_DIR=../../annntube-extensions/extensions/<id> ANNN_PLUGIN_QUERY="your query" \
+  cargo test live_plugin -- --ignored --nocapture
 ```
 
 ---
