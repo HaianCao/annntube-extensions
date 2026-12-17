@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -35,6 +35,15 @@
     "#shorts",
     "#short"
   ],
+  "channel_url_contains": [
+    "/@",
+    "/channel/",
+    "/c/",
+    "/user/"
+  ],
+  "playlist_url_contains": [
+    "/playlist?"
+  ],
   "login_url": "https://accounts.google.com/ServiceLogin?service=youtube",
   "ytdlp": {
     "resolve_attempts": 5,
@@ -53,6 +62,13 @@
       "/playlist?",
       "/@",
       "/user/"
+    ],
+    "channel_url_suffix": "/videos",
+    "collection_search": [
+      {
+        "kind": "playlist",
+        "url_template": "https://www.youtube.com/results?search_query={query}&sp=EgIQAw%253D%253D"
+      }
     ]
   },
   "card_thumbnail_rules": [
