@@ -88,6 +88,31 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     }
     out.shorts_hashtag_tries = n;
   }
+  if (raw.channel_url_suffix !== undefined && raw.channel_url_suffix !== null) {
+    // Mirrors the app: a path like "/videos" added to a channel's link.
+    const sfx = raw.channel_url_suffix;
+    if (typeof sfx !== "string" || !/^\/[A-Za-z0-9_\/-]{0,31}$/.test(sfx)) {
+      throw new Error(`${dirName}: channel_url_suffix must look like "/videos"`);
+    }
+    out.channel_url_suffix = sfx;
+  }
+  if (raw.collection_search !== undefined && raw.collection_search !== null) {
+    // Mirrors the app: up to 3 pages listing channels, playlists or series for a {query}.
+    const list = raw.collection_search;
+    if (!Array.isArray(list) || list.length > 3) throw new Error(`${dirName}: collection_search must be a list of up to 3 pages`);
+    out.collection_search = list.map((c) => {
+      const bad = () => new Error(`${dirName}: collection_search needs kind channel/playlist/series and an https url_template on its domains with {query}`);
+      if (!c || !["channel", "playlist", "series"].includes(c.kind)) throw bad();
+      const t = c.url_template;
+      if (typeof t !== "string" || t.length > 200 || /\s/.test(t) || !t.includes("{query}")) throw bad();
+      const filled = t.replaceAll("{query}", "x");
+      if (/[{}]/.test(filled)) throw bad();
+      const url = new URL(filled);
+      if (url.protocol !== "https:" || url.username || url.password) throw bad();
+      if (!domains.some((d) => url.hostname === d || url.hostname.endsWith(`.${d}`))) throw bad();
+      return { kind: c.kind, url_template: t };
+    });
+  }
   const ex = validateStringList(raw.skip_extractors, dirName, "skip_extractors", (e) => /^[A-Za-z0-9]{1,40}$/.test(e), 10);
   if (ex.length) out.skip_extractors = ex;
   const sk = validateStringList(raw.skip_url_contains, dirName, "skip_url_contains", (e) => e.length > 0 && e.length <= 40 && !/\s/.test(e), 10);
@@ -131,6 +156,17 @@ function validateShortFields(m, dirName) {
   if (urls.length) out.short_url_contains = urls;
   const titles = validateStringList(m.short_title_contains, dirName, "short_title_contains", ok, 10);
   if (titles.length) out.short_title_contains = titles;
+  const channels = validateStringList(m.channel_url_contains, dirName, "channel_url_contains", ok, 10);
+  if (channels.length) out.channel_url_contains = channels;
+  const playlists = validateStringList(m.playlist_url_contains, dirName, "playlist_url_contains", ok, 10);
+  if (playlists.length) out.playlist_url_contains = playlists;
+  const series = validateStringList(m.series_url_contains, dirName, "series_url_contains", ok, 10);
+  if (series.length) out.series_url_contains = series;
+  if (m.short_max_seconds !== undefined && m.short_max_seconds !== null) {
+    const n = m.short_max_seconds;
+    if (!Number.isInteger(n) || n < 1 || n > 600) throw new Error(`${dirName}: short_max_seconds must be 1..600`);
+    out.short_max_seconds = n;
+  }
   return out;
 }
 
