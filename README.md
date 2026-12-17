@@ -80,6 +80,10 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 | `ytdlp.shorts_url_template` | A page listing only Shorts, e.g. `"https://www.youtube.com/hashtag/{hashtag}/shorts"`. `{query}` is the search text, `{hashtag}` the text as one hashtag. Everything found there is a Short; when it finds nothing, `short_search_suffix` is used. |
 | `ytdlp.shorts_hashtag_tries` | 1–6 (default 1). With `{hashtag}`, how many pages to try per topic: the whole topic, then each two neighbouring words, then single words (longest first), stopping at the first with Shorts. |
 | `short_search_suffix` | Added to a query to find this site's Shorts, e.g. `" #shorts"`. |
+| `channel_url_contains`, `playlist_url_contains`, `series_url_contains` | Marks of a channel / playlist / series link, e.g. `["/@", "/channel/"]`, `["/playlist?"]`, `["/series/"]`. Such links open in the app as a list (`collection`) instead of playing, and such entries inside a list open as lists too. |
+| `ytdlp.collection_search` | Up to 3 pages that list channels, playlists or series for a search: `[{ "kind": "playlist", "url_template": "https://…?q={query}" }]`. Gives the app's "Playlists, channels & series" rows on Home and in search. |
+| `short_max_seconds` | How long a Short may be on this source (1–600, default 62). If `media_types` leaves out `"short"`, nothing counts as a Short by length (a 50 s trailer on a film site stays a video). |
+| `ytdlp.channel_url_suffix` | Added to a channel's link to reach the page that lists its videos, e.g. `"/videos"` where the channel's own page only lists tabs. |
 | `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to 62 s counts as a Short anyway. |
 | `stream_headers` | Up to 12 extra request headers for the streams: `Origin`, `Accept`, `Accept-Language` go everywhere; `Cookie`, `Authorization` and `X-…` only to your `domains`, your `hosts` and the stream's own host. Other headers (`Host`, `Range`, …) are refused. |
 
@@ -99,6 +103,21 @@ async function search(query, { limit, offset, kind }) {
   // return [{ title, url, thumbnail?, duration?, uploader?, tags?, kind?: "video" | "short" }]
 }
 async function recommend(seeds, { limit, offset, kind }) { /* optional; defaults to search() per seed */ }
+async function related(url, { limit, title }) {
+  // optional: videos to watch after `url`; same items as search(). Without it the app searches the title.
+}
+async function collection(url, { kind, limit, offset }) {
+  // optional: a list's entries, `limit` from `offset`, in your order.
+  // kind: "channel", "playlist" or "series" (what the link or entry was said to be).
+  // return { title?, description?, thumbnail?, itemCount?, items: [...same items as search()] }
+  //        or just the items. An entry may be a list itself (a series' seasons):
+  //        give it kind: "playlist" | "series" | "channel" and maybe itemCount.
+  //        Episodes may carry episode: 3; the player's "next" goes down the list.
+}
+async function searchCollections(query, { limit, offset }) {
+  // optional: channels, playlists or series matching `query` (or a Home topic):
+  // [{ title, url, thumbnail?, uploader?, kind: "playlist" | "series" | "channel", itemCount? }]
+}
 async function resolve(url) {
   // return { streamUrl, title?, audioUrl?, referer?, userAgent?, headers?, subtitles?: [{ lang, label?, url }],
   //          thumbnail?, duration?, uploader?, description?, uploadDate?, viewCount?, likeCount?, tags? }
@@ -117,6 +136,8 @@ Host API (each part needs a permission in `manifest.json`):
 
 Rules:
 - `url` in search results must be on one of your `domains` so playback routes back to your plugin.
+- A video's channel opens in the app when you give `channel_url` in its details and implement `collection()` (yt-dlp sources get it from yt-dlp); otherwise it opens in the browser.
+- Lists are one interface for every site: a YouTube playlist, a channel, a TV show with seasons, a course. The app only shows them and plays an entry; how they are found and what is inside is your extension's. Example for a film site: `searchCollections()` returns a show with `kind: "series"`, `collection()` of the show returns its seasons (`kind: "playlist"`), and `collection()` of a season returns episodes with `episode` numbers.
 - You decide what is a Short: give each result (and `resolve()`) a `kind`, and return Shorts when asked with `kind: "short"`. The app only guesses (by duration and your `short_*` markers) when you leave `kind` out.
 - With `resolve()`, playback and downloads use the links it returns (downloads go through ffmpeg and the app's proxy, so `headers`, HLS and separate audio work the same as in playback). Without it, both fall back to yt-dlp.
 - `npm run build` fills in `main_url` and `main_sha256`; AnnnTube refuses a script whose hash does not match.
