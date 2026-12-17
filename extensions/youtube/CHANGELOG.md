@@ -1,4 +1,11 @@
 # Changelog
 
+## v0.2.0
+- Declares how YouTube marks Shorts (/shorts/ links, #shorts titles) and how to search for them.
+- Finds Shorts on YouTube's hashtag Shorts pages (e.g. youtube.com/hashtag/lofi/shorts), falling back to a "#shorts" search when a topic has no such page. A topic is tried as a whole, then as two-word and single-word hashtags (up to 4 pages), since a few words of a title are rarely a hashtag together.
+- Retries links YouTube refuses (403), alternating yt-dlp with and without a JavaScript runtime.
+- Smaller 320x180 card thumbnails, less memory while scrolling.
+- These used to be built into the app; they now come from this extension.
+
 ## v0.1.0
 - Initial release of the YouTube extension package for AnnnTube.

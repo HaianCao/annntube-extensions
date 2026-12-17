@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -27,7 +27,40 @@
     "music.youtube.com"
   ],
   "search_prefix": "ytsearch",
+  "short_search_suffix": " #shorts",
+  "short_url_contains": [
+    "/shorts/"
+  ],
+  "short_title_contains": [
+    "#shorts",
+    "#short"
+  ],
   "login_url": "https://accounts.google.com/ServiceLogin?service=youtube",
+  "ytdlp": {
+    "resolve_attempts": 5,
+    "retry_args": [
+      "--no-js-runtimes"
+    ],
+    "watch_url_template": "https://www.youtube.com/watch?v={id}",
+    "thumbnail_template": "https://i.ytimg.com/vi/{id}/hqdefault.jpg",
+    "shorts_url_template": "https://www.youtube.com/hashtag/{hashtag}/shorts",
+    "shorts_hashtag_tries": 4,
+    "skip_extractors": [
+      "YoutubeTab"
+    ],
+    "skip_url_contains": [
+      "/channel/",
+      "/playlist?",
+      "/@",
+      "/user/"
+    ]
+  },
+  "card_thumbnail_rules": [
+    {
+      "pattern": "^https?://i\\.ytimg\\.com/(?:vi|vi_webp)/([\\w-]{11})/(?:maxresdefault|sddefault|hq720|hqdefault)\\.(?:jpg|webp)(?:\\?.*)?$",
+      "replace": "https://i.ytimg.com/vi/$1/mqdefault.jpg"
+    }
+  ],
   "contributes": {
     "readme": "README.md",
     "changelog": "CHANGELOG.md",
