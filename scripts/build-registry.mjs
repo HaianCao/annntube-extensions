@@ -113,6 +113,19 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
       return { kind: c.kind, url_template: t };
     });
   }
+  if (raw.locale_extractor_args !== undefined && raw.locale_extractor_args !== null) {
+    // Mirrors the app (validate_locale_extractor_args): one extractor:key=value
+    // setting that uses {lang} or {region}, nothing yt-dlp could read as an option.
+    const t = raw.locale_extractor_args;
+    const plain = typeof t === "string" ? t.replaceAll("{lang}", "").replaceAll("{region}", "") : "";
+    const ok =
+      typeof t === "string" &&
+      t.length <= 120 &&
+      plain.length !== t.length &&
+      /^[A-Za-z0-9_]+:[A-Za-z0-9_:=,;.-]*=[A-Za-z0-9_:=,;.-]*$/.test(plain);
+    if (!ok) throw new Error(`${dirName}: locale_extractor_args must look like "youtube:lang={lang}"`);
+    out.locale_extractor_args = t;
+  }
   const ex = validateStringList(raw.skip_extractors, dirName, "skip_extractors", (e) => /^[A-Za-z0-9]{1,40}$/.test(e), 10);
   if (ex.length) out.skip_extractors = ex;
   const sk = validateStringList(raw.skip_url_contains, dirName, "skip_url_contains", (e) => e.length > 0 && e.length <= 40 && !/\s/.test(e), 10);
