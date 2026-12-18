@@ -132,6 +132,7 @@ Host API (each part needs a permission in `manifest.json`):
 |---|---|---|
 | `annn.http.request({ url, method?, headers?, body?, timeoutMs? })`, `annn.http.get(url, opts?)`, `annn.http.getJson(url, opts?)` | `network` | Only to `domains` and the extra `hosts` you declare. Returns `{ status, url, headers, body }`. |
 | `annn.storage.get(key)`, `.set(key, value)`, `.remove(key)` | `storage` | Small per-plugin key/value store (256 KB). |
+| (with `annn.http`) | `local_network` | Lets requests reach this computer and the local network (a home media server, say). Without it the app refuses private, loopback and link-local addresses, also when one of your domains resolves to such an address. Users see this permission before installing. |
 | `annn.log(...)`, `console.log(...)` | — | Written to the app's log. |
 
 Rules:
