@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.4.0
+- Search, recommendations and lists follow your language: YouTube is asked in the language AnnnTube uses (or your system's), so local videos come up first. Titles that have a translation in that language show it.
+
 ## v0.3.0
 - Channel pages (youtube.com/@name, /channel/…) and playlists (/playlist?list=…) open in AnnnTube as a list of videos, with more loading as you go.
 - A video's channel name opens its videos in the app.
