@@ -11,7 +11,7 @@ const checkOnly = process.argv.includes("--check");
 const VALID_KINDS = new Set(["source", "theme", "language"]);
 const VALID_MEDIA_TYPES = new Set(["video", "short", "audio"]);
 const VALID_COLOR_SCHEMES = new Set(["dark", "light"]);
-const VALID_PERMISSIONS = new Set(["network", "storage"]);
+const VALID_PERMISSIONS = new Set(["network", "storage", "local_network"]);
 const VALID_PLATFORMS = new Set(["desktop", "mobile"]);
 // Where JS plugin scripts are served from once pushed. Override for local testing,
 // e.g. REGISTRY_BASE_URL=http://127.0.0.1:5500 npm run build
