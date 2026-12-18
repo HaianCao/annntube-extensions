@@ -293,7 +293,14 @@ function validateThemeVars(raw, dirName) {
     if (!/^--[a-z0-9-]{2,32}$/.test(k)) {
       throw new Error(`${dirName}: invalid CSS variable name '${k}'`);
     }
-    if (typeof v !== "string" || v.length === 0 || v.length > 64 || /[;{}<>]/.test(v)) {
+    // Nothing that loads (url(), image-set(), …) or could spell it (backslash escapes).
+    if (
+      typeof v !== "string" ||
+      v.length === 0 ||
+      v.length > 64 ||
+      /[;{}<>\\]/.test(v) ||
+      /(url|image|image-set|cross-fade|element|src)\s*\(/i.test(v)
+    ) {
       throw new Error(`${dirName}: invalid CSS variable value for '${k}'`);
     }
     out[k] = v.trim();
