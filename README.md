@@ -83,6 +83,7 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 | `channel_url_contains`, `playlist_url_contains`, `series_url_contains` | Marks of a channel / playlist / series link, e.g. `["/@", "/channel/"]`, `["/playlist?"]`, `["/series/"]`. Such links open in the app as a list (`collection`) instead of playing, and such entries inside a list open as lists too. |
 | `ytdlp.collection_search` | Up to 3 pages that list channels, playlists or series for a search: `[{ "kind": "playlist", "url_template": "https://…?q={query}" }]`. Gives the app's "Playlists, channels & series" rows on Home and in search. |
 | `short_max_seconds` | How long a Short may be on this source (1–600, default 62). If `media_types` leaves out `"short"`, nothing counts as a Short by length (a 50 s trailer on a film site stays a video). |
+| `ytdlp.locale_extractor_args` | yt-dlp `--extractor-args` that tailor listings (search, recommendations, lists) to the user, with `{lang}` (`vi`) and `{region}` (`VN`), e.g. `"youtube:lang={lang}"`. Left out when a value it uses is unknown; if the site refuses it (an unsupported language), the app lists without it. |
 | `ytdlp.channel_url_suffix` | Added to a channel's link to reach the page that lists its videos, e.g. `"/videos"` where the channel's own page only lists tabs. |
 | `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to 62 s counts as a Short anyway. |
 | `stream_headers` | Up to 12 extra request headers for the streams: `Origin`, `Accept`, `Accept-Language` go everywhere; `Cookie`, `Authorization` and `X-…` only to your `domains`, your `hosts` and the stream's own host. Other headers (`Host`, `Range`, …) are refused. |
@@ -98,15 +99,17 @@ A `source` extension can ship its own code in `main.js` instead of relying on a 
 Define any of these global functions (sync or `async`):
 
 ```js
-async function search(query, { limit, offset, kind }) {
+async function search(query, { limit, offset, kind, lang, region }) {
   // kind: what the app wants — "all", "video" or "short" (the Shorts feed).
+  // lang, region: the user's language and country ("vi", "VN"; either may be "").
+  //   Every listing hook gets them; use them to ask the site for local results.
   // return [{ title, url, thumbnail?, duration?, uploader?, tags?, kind?: "video" | "short" }]
 }
-async function recommend(seeds, { limit, offset, kind }) { /* optional; defaults to search() per seed */ }
-async function related(url, { limit, title }) {
+async function recommend(seeds, { limit, offset, kind, lang, region }) { /* optional; defaults to search() per seed */ }
+async function related(url, { limit, title, lang, region }) {
   // optional: videos to watch after `url`; same items as search(). Without it the app searches the title.
 }
-async function collection(url, { kind, limit, offset }) {
+async function collection(url, { kind, limit, offset, lang, region }) {
   // optional: a list's entries, `limit` from `offset`, in your order.
   // kind: "channel", "playlist" or "series" (what the link or entry was said to be).
   // return { title?, description?, thumbnail?, itemCount?, items: [...same items as search()] }
@@ -114,7 +117,7 @@ async function collection(url, { kind, limit, offset }) {
   //        give it kind: "playlist" | "series" | "channel" and maybe itemCount.
   //        Episodes may carry episode: 3; the player's "next" goes down the list.
 }
-async function searchCollections(query, { limit, offset }) {
+async function searchCollections(query, { limit, offset, lang, region }) {
   // optional: channels, playlists or series matching `query` (or a Home topic):
   // [{ title, url, thumbnail?, uploader?, kind: "playlist" | "series" | "channel", itemCount? }]
 }
