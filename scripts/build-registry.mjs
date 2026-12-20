@@ -126,6 +126,33 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     if (!ok) throw new Error(`${dirName}: locale_extractor_args must look like "youtube:lang={lang}"`);
     out.locale_extractor_args = t;
   }
+  if (raw.feed_url !== undefined && raw.feed_url !== null) {
+    // Mirrors the app: a yt-dlp feed name (":ytrec") or a page on the source's domains.
+    const f = raw.feed_url;
+    let ok = false;
+    if (typeof f === "string" && f.startsWith(":")) {
+      ok = /^:[A-Za-z0-9]{1,31}$/.test(f);
+    } else if (typeof f === "string" && f.length <= 300 && !/\s/.test(f)) {
+      try {
+        const u = new URL(f);
+        ok = u.protocol === "https:" && !u.username && !u.password && onDomains(u.hostname, domains);
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) throw new Error(`${dirName}: ytdlp.feed_url must be a yt-dlp feed like ":ytrec" or an https page on its domains`);
+    out.feed_url = f;
+  }
+  if (raw.feed_needs_login) {
+    if (!out.feed_url) throw new Error(`${dirName}: ytdlp.feed_needs_login needs a feed_url`);
+    out.feed_needs_login = true;
+  }
+  if (raw.related_url_rule !== undefined && raw.related_url_rule !== null) {
+    const [rule] = validateUrlRules([raw.related_url_rule], dirName, "ytdlp.related_url_rule");
+    const host = new URL(rule.replace.replaceAll("$", "")).hostname;
+    if (!onDomains(host, domains)) throw new Error(`${dirName}: ytdlp.related_url_rule must point to one of its domains`);
+    out.related_url_rule = rule;
+  }
   const ex = validateStringList(raw.skip_extractors, dirName, "skip_extractors", (e) => /^[A-Za-z0-9]{1,40}$/.test(e), 10);
   if (ex.length) out.skip_extractors = ex;
   const sk = validateStringList(raw.skip_url_contains, dirName, "skip_url_contains", (e) => e.length > 0 && e.length <= 40 && !/\s/.test(e), 10);
@@ -181,6 +208,24 @@ function validateShortFields(m, dirName) {
     out.short_max_seconds = n;
   }
   return out;
+}
+
+function onDomains(host, domains) {
+  return domains.some((d) => host === d || host.endsWith(`.${d}`));
+}
+
+/** Link rules (canonical_url_rules, ytdlp.related_url_rule); mirrors validate_url_rules in the app. */
+function validateUrlRules(raw, dirName, field = "canonical_url_rules") {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw) || raw.length > 8) throw new Error(`${dirName}: at most 8 ${field}`);
+  return raw.map((r) => {
+    const ok =
+      r && typeof r.pattern === "string" && r.pattern.length > 0 && r.pattern.length <= 300 && !/\s/.test(r.pattern) &&
+      typeof r.replace === "string" && r.replace.startsWith("https://") && r.replace.length <= 200 && !/\s/.test(r.replace);
+    if (!ok) throw new Error(`${dirName}: invalid ${field} entry`);
+    new RegExp(r.pattern);
+    return { pattern: r.pattern, replace: r.replace };
+  });
 }
 
 /** Smaller card thumbnails: a regular expression and its replacement. */
@@ -431,6 +476,7 @@ function validatePackage(dirName) {
 
   const ytdlp = validateYtdlpOptions(m.ytdlp, dirName, kind, domains, Boolean(js));
   const card_thumbnail_rules = validateThumbnailRules(m.card_thumbnail_rules, dirName);
+  const canonical_url_rules = validateUrlRules(m.canonical_url_rules, dirName);
   const shortFields = validateShortFields(m, dirName);
   const stream_headers = validateStreamHeaders(m.stream_headers, dirName, m.kind ?? "source");
 
@@ -488,6 +534,7 @@ function validatePackage(dirName) {
     ...(card_thumbnail_rules.length > 0 ? { card_thumbnail_rules } : {}),
     ...shortFields,
     ...(stream_headers ? { stream_headers } : {}),
+    ...(canonical_url_rules.length > 0 ? { canonical_url_rules } : {}),
   };
 }
 
