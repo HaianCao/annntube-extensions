@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.5.1
+- Needs AnnnTube 0.2.0. An older AnnnTube kept 0.5.0 without its new settings, so it had none of what 0.5.0 brings; this version installs them in full once AnnnTube is updated.
+
 ## v0.5.0
 - Related videos come from YouTube's own Mix of a video, with a search for the title when a video has none. AnnnTube's Home also uses them for videos you really watched.
 - With your account linked (browser cookies), AnnnTube's Home takes YouTube's own recommendations for you; without it, Home asks YouTube for what AnnnTube picks from your history.
