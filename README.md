@@ -84,6 +84,10 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 | `ytdlp.collection_search` | Up to 3 pages that list channels, playlists or series for a search: `[{ "kind": "playlist", "url_template": "https://…?q={query}" }]`. Gives the app's "Playlists, channels & series" rows on Home and in search. |
 | `short_max_seconds` | How long a Short may be on this source (1–600, default 62). If `media_types` leaves out `"short"`, nothing counts as a Short by length (a 50 s trailer on a film site stays a video). |
 | `ytdlp.locale_extractor_args` | yt-dlp `--extractor-args` that tailor listings (search, recommendations, lists) to the user, with `{lang}` (`vi`) and `{region}` (`VN`), e.g. `"youtube:lang={lang}"`. Left out when a value it uses is unknown; if the site refuses it (an unsupported language), the app lists without it. |
+| `ytdlp.feed_url` | The site's own recommendations, as a page yt-dlp lists: a yt-dlp feed such as `":ytrec"` or an https page on your `domains`. When it can be had, Home takes it for this source instead of what the app would ask for (see [Recommendations](#recommendations)). |
+| `ytdlp.feed_needs_login` | `true` when `feed_url` is the user's own and needs them signed in (browser cookies). Until they link their account, Home asks this source for what the app picks instead. Needs `feed_url`. |
+| `ytdlp.related_url_rule` | `{ pattern, replace }`: turns a video's link into a page yt-dlp lists of videos like it, the site's own pick, e.g. YouTube's Mix: `"https://www.youtube.com/watch?v=$1&list=RD$1"`. Must point to your `domains`. Used under the player, and on Home for videos the user really watched; a video it does not match, or whose page lists nothing else, gets a search for its title. |
+| `canonical_url_rules` | Up to 8 `{ pattern, replace }` regex rewrites from the site's other links to a video (short links, Shorts links, links with a start time) to its usual one, so a video watched or hidden is known by any of them. `pattern` should match the whole link (end it with `.*$`). |
 | `ytdlp.channel_url_suffix` | Added to a channel's link to reach the page that lists its videos, e.g. `"/videos"` where the channel's own page only lists tabs. |
 | `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to 62 s counts as a Short anyway. |
 | `stream_headers` | Up to 12 extra request headers for the streams: `Origin`, `Accept`, `Accept-Language` go everywhere; `Cookie`, `Authorization` and `X-…` only to your `domains`, your `hosts` and the stream's own host. Other headers (`Host`, `Range`, …) are refused. |
@@ -105,9 +109,20 @@ async function search(query, { limit, offset, kind, lang, region }) {
   //   Every listing hook gets them; use them to ask the site for local results.
   // return [{ title, url, thumbnail?, duration?, uploader?, tags?, kind?: "video" | "short" }]
 }
-async function recommend(seeds, { limit, offset, kind, lang, region }) { /* optional; defaults to search() per seed */ }
+async function recommend(seeds, { limit, offset, follow, kind, lang, region }) {
+  // optional: Home's videos from what the app picked. seeds: topics to search (an explore
+  // topic last); follow: [{ url, title }] videos of yours the user really watched.
+  // Without it the app searches each seed and asks related() for each video to follow.
+}
 async function related(url, { limit, title, lang, region }) {
   // optional: videos to watch after `url`; same items as search(). Without it the app searches the title.
+  // With it, Home also asks it for videos like the ones the user really watched.
+}
+async function feed({ limit, cursor, kind, lang, region }) {
+  // optional: the site's own recommendations; when you return some, Home takes them for your source.
+  // cursor: null for the first page, then the one you last returned (any string you like).
+  // return { items: [...same items as search()], cursor?: "next" } — no cursor (or just the items) ends it,
+  // and Home goes on with what the app picks. Return [] when they cannot be had (not signed in).
 }
 async function collection(url, { kind, limit, offset, lang, region }) {
   // optional: a list's entries, `limit` from `offset`, in your order.
@@ -156,6 +171,15 @@ ANNN_PLUGIN_DIR=../../annntube-extensions/extensions/<id> ANNN_PLUGIN_QUERY="you
 ```
 
 ---
+
+## Recommendations
+
+Home asks each source turned on for videos, in one of two ways:
+
+1. **The site's own recommendations**, when the extension has some (`ytdlp.feed_url`, or a JS `feed()`) and what they need is there: for a feed that needs the user signed in (`feed_needs_login`), their account linked.
+2. **What the app picks**, otherwise, or once that feed has run out. The app reads the user's history on the device and hands the source only what it gathered from it: a few topics to search, an explore topic, and links of the source's own videos the user really watched, for the source to list more like (`related`). A JS `recommend()` gets all of these and may answer them as it likes.
+
+The app then scores every video found, by every source, on one scale: how well it fits the user's topics and channels, how it was found and how high it came there (a site's own picks first), what the user opened of what Home showed before, and a little for how new and how widely watched it is. It fills the page best first while keeping it varied (no more than two videos of a channel, no copies, a share for explore topics). What the user hid or already watched never comes back.
 
 ## Contributing an Extension
 
