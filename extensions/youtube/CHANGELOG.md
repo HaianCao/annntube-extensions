@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.0
+- Related videos come from YouTube's own Mix of a video, with a search for the title when a video has none. AnnnTube's Home also uses them for videos you really watched.
+- With your account linked (browser cookies), AnnnTube's Home takes YouTube's own recommendations for you; without it, Home asks YouTube for what AnnnTube picks from your history.
+- youtu.be, /shorts/ and /live/ links, and links with a start time, are known as the same video, so one you watched or hid does not come back by another link.
+
 ## v0.4.0
 - Search, recommendations and lists follow your language: YouTube is asked in the language AnnnTube uses (or your system's), so local videos come up first. Titles that have a translation in that language show it.
 

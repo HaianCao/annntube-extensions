@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -70,7 +70,13 @@
         "kind": "playlist",
         "url_template": "https://www.youtube.com/results?search_query={query}&sp=EgIQAw%253D%253D"
       }
-    ]
+    ],
+    "feed_url": ":ytrec",
+    "feed_needs_login": true,
+    "related_url_rule": {
+      "pattern": "^https?://(?:(?:www\\.|m\\.|music\\.)?youtube\\.com/(?:watch\\?(?:[^#]*&)?v=|shorts/|live/)|youtu\\.be/)([\\w-]{11}).*$",
+      "replace": "https://www.youtube.com/watch?v=$1&list=RD$1"
+    }
   },
   "card_thumbnail_rules": [
     {
@@ -82,5 +88,11 @@
     "readme": "README.md",
     "changelog": "CHANGELOG.md",
     "icon": "icon.svg"
-  }
+  },
+  "canonical_url_rules": [
+    {
+      "pattern": "^https?://(?:(?:www\\.|m\\.|music\\.)?youtube\\.com/(?:watch\\?(?:[^#]*&)?v=|shorts/|live/)|youtu\\.be/)([\\w-]{11}).*$",
+      "replace": "https://www.youtube.com/watch?v=$1"
+    }
+  ]
 }
