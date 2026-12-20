@@ -192,6 +192,18 @@ The app then scores every video found, by every source, on one scale: how well i
    ```
 4. Open a Pull Request — GitHub Actions validates schema compliance, domain uniqueness, SVG/CSS safety, and `yt-dlp` extractor compatibility automatically.
 
+### Signed registry
+
+AnnnTube installs and updates extensions from this registry only when `registry.json.sig` is a valid signature of `registry.json` by the AnnnTube release key. Pull Requests are not signed; after merging one, a maintainer rebuilds and signs (the check on `main` fails until then):
+
+```bash
+npm run build
+npm run sign              # needs the release key (~/.annntube/update-signing-key.pem)
+npm test && npm run check-signature
+```
+
+Commit `registry.json` and `registry.json.sig` together. A registry you host yourself (Settings → extension source) needs no signature: the app asks you to confirm it instead.
+
 ## License
 
 [GNU General Public License v3.0](LICENSE)

@@ -26,6 +26,10 @@ jobs:
           "$HOME/.local/bin/yt-dlp" --version
       - name: Verify domains, themes, locales & yt-dlp extractors
         run: npm test
+      # A Pull Request cannot sign: a maintainer signs after merging.
+      - name: Verify the registry is signed by the release key
+        if: github.event_name != 'pull_request'
+        run: npm run check-signature
       - name: Live source smoke test (scheduled / manual)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: npm run test:live
