@@ -242,6 +242,78 @@ function validateThumbnailRules(raw, dirName) {
   });
 }
 
+const SETTING_TYPES = new Set(["text", "secret", "number", "toggle", "select"]);
+
+/** Whether `a` (x.y.z) is lower than `b`. */
+function versionBelow(a, b) {
+  const pa = a.split(".").map(Number);
+  const pb = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    if (pa[i] !== pb[i]) return pa[i] < pb[i];
+  }
+  return false;
+}
+
+/** The settings form of a JS source, held to the rules the app checks
+ * (src-tauri/src/plugins/settings.rs), so a bad one fails here first. */
+function validateSettings(raw, dirName, isJs, minAppVersion) {
+  if (raw === undefined) return [];
+  const fail = (msg) => {
+    throw new Error(`${dirName}: settings: ${msg}`);
+  };
+  if (!isJs) fail("only JS sources (main.js) can declare settings");
+  if (versionBelow(minAppVersion, "0.2.1")) fail('settings need "min_app_version": "0.2.1" or newer');
+  if (!Array.isArray(raw) || raw.length > 20) fail("must be a list of at most 20 fields");
+  const text = (t, max, what) => {
+    const all = typeof t === "string" ? [t] : t && typeof t === "object" ? Object.values(t) : null;
+    if (!all || all.some((v) => typeof v !== "string") || all.every((v) => !v.trim()) || all.some((v) => [...v].length > max)) {
+      fail(`${what} must be text of 1–${max} characters, or one per language`);
+    }
+  };
+  const fits = (f, v) => {
+    switch (f.type) {
+      case "text":
+        return typeof v === "string" && [...v].length <= 2000;
+      case "toggle":
+        return typeof v === "boolean";
+      case "number":
+        return typeof v === "number" && Number.isFinite(v) && !(f.min !== undefined && v < f.min) && !(f.max !== undefined && v > f.max);
+      case "select":
+        return typeof v === "string" && f.options.some((o) => o.value === v);
+      default:
+        return false;
+    }
+  };
+  const seen = new Set();
+  return raw.map((f) => {
+    if (!f || typeof f !== "object") fail("each field must be an object");
+    if (typeof f.key !== "string" || !/^[a-z0-9_]{1,32}$/.test(f.key)) fail(`key '${f.key}' must be 1–32 characters of a-z, 0-9 and _`);
+    if (seen.has(f.key)) fail(`'${f.key}' is declared twice`);
+    seen.add(f.key);
+    if (!SETTING_TYPES.has(f.type)) fail(`'${f.key}' has an unknown type '${f.type}' (${[...SETTING_TYPES].join(", ")})`);
+    text(f.label, 60, `label of '${f.key}'`);
+    if (f.description !== undefined) text(f.description, 300, `description of '${f.key}'`);
+    if (f.placeholder !== undefined && (typeof f.placeholder !== "string" || [...f.placeholder].length > 100)) fail(`placeholder of '${f.key}' is too long`);
+    for (const b of ["min", "max"]) {
+      if (f[b] !== undefined && !Number.isInteger(f[b])) fail(`${b} of '${f.key}' must be a whole number`);
+    }
+    if (f.type === "select") {
+      if (!Array.isArray(f.options) || f.options.length < 1 || f.options.length > 50) fail(`'${f.key}' needs 1–50 options`);
+      for (const o of f.options) {
+        if (!o || typeof o.value !== "string") fail(`an option of '${f.key}' has no value`);
+        text(o.label, 60, `an option label of '${f.key}'`);
+      }
+    }
+    if (f.type === "secret" && f.default !== undefined) fail(`secret '${f.key}' cannot have a default`);
+    if (f.default !== undefined && !fits(f, f.default)) fail(`the default of '${f.key}' does not fit it`);
+    const out = { key: f.key, type: f.type, label: f.label };
+    for (const k of ["description", "placeholder", "default", "options", "min", "max"]) {
+      if (f[k] !== undefined) out[k] = f[k];
+    }
+    return out;
+  });
+}
+
 function validateStringList(raw, dirName, field, isValid, max) {
   if (raw === undefined || raw === null) return [];
   if (!Array.isArray(raw) || raw.length > max) {
@@ -474,6 +546,7 @@ function validatePackage(dirName) {
     throw new Error(`${dirName}: permissions/hosts are only allowed for JS plugins (main.js)`);
   }
 
+  const settings = validateSettings(m.settings, dirName, Boolean(js), min_app_version);
   const ytdlp = validateYtdlpOptions(m.ytdlp, dirName, kind, domains, Boolean(js));
   const card_thumbnail_rules = validateThumbnailRules(m.card_thumbnail_rules, dirName);
   const canonical_url_rules = validateUrlRules(m.canonical_url_rules, dirName);
@@ -530,6 +603,7 @@ function validatePackage(dirName) {
     // Only JS plugins / platform-limited packages carry these, so older entries stay byte-identical.
     ...(js ? { ...js, permissions, hosts } : {}),
     ...(platforms.length > 0 ? { platforms } : {}),
+    ...(settings.length > 0 ? { settings } : {}),
     ...(ytdlp ? { ytdlp } : {}),
     ...(card_thumbnail_rules.length > 0 ? { card_thumbnail_rules } : {}),
     ...shortFields,

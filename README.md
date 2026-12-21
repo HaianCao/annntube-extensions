@@ -157,7 +157,39 @@ Host API (each part needs a permission in `manifest.json`):
 | `annn.base64.encode(text)`, `annn.base64.decode(b64)` | — | Base64 of UTF-8 text (unlike `btoa`, any character). `decode` also takes the URL-safe alphabet. |
 | `annn.crypto.sha256(text)`, `annn.crypto.hmacSha256(key, text)` | — | Hex digests, for sites that sign their API requests. |
 
-`requestAll`, the binary options, `URL`, base64 and `annn.crypto` need AnnnTube 0.2.1 or newer: set `"min_app_version": "0.2.1"` in a manifest that uses them.
+| `annn.settings.get(key)`, `annn.settings.all()` | — | What the user set in the form your manifest's `settings` declare (see below). |
+
+`requestAll`, the binary options, `URL`, base64, `annn.crypto` and `annn.settings` need AnnnTube 0.2.1 or newer: set `"min_app_version": "0.2.1"` in a manifest that uses them.
+
+### Settings
+
+A JS source can ask the user for things it needs: an API key, a server address, a quality to prefer. Declare the fields in `manifest.json`; AnnnTube shows them as a form in the extension's Settings tab and your script reads them with `annn.settings`:
+
+```json
+"settings": [
+  { "key": "server", "type": "text", "label": { "en": "Server", "vi": "Máy chủ" }, "placeholder": "https://media.example", "default": "" },
+  { "key": "api_key", "type": "secret", "label": "API key", "description": "From your account page." },
+  { "key": "page_size", "type": "number", "label": "Results per page", "min": 5, "max": 50, "default": 20 },
+  { "key": "hd", "type": "toggle", "label": "Prefer HD", "default": true },
+  { "key": "region", "type": "select", "label": "Region", "default": "us",
+    "options": [{ "value": "us", "label": "United States" }, { "value": "vn", "label": "Việt Nam" }] }
+]
+```
+
+```js
+async function search(query, { limit }) {
+  const key = annn.settings.get("api_key");
+  if (!key) throw new Error("Set your API key in the extension's Settings tab");
+  // ...
+}
+```
+
+- Types: `text`, `secret` (a key or token: never shown again once saved, no default), `number` (with optional whole-number `min` / `max`), `toggle`, `select` (1–50 `options`).
+- `label`, `description` and option labels are one string or one per language code; the app shows the user's language, else `en`, else the first.
+- Keys are 1–32 characters of `a-z`, `0-9` and `_`; at most 20 fields. `npm run build` checks all of this.
+- A field the user never set reads as its `default`, else `""` (text, secret), `false` (toggle) or `undefined`.
+- Values are kept on the user's computer next to the script, readable by anyone with access to it, and removed when the extension is uninstalled. The script only reads them.
+- Needs `"min_app_version": "0.2.1"`.
 
 Rules:
 - `url` in search results must be on one of your `domains` so playback routes back to your plugin.
