@@ -237,6 +237,14 @@ Home asks each source turned on for videos, in one of two ways:
 
 The app then scores every video found, by every source, on one scale: how well it fits the user's topics and channels, how it was found and how high it came there (a site's own picks first), what the user opened of what Home showed before, and a little for how new and how widely watched it is. It fills the page best first while keeping it varied (no more than two videos of a channel, no copies, a share for explore topics). What the user hid or already watched never comes back.
 
+## Translating AnnnTube
+
+A `language` extension's `locale.json` maps the app's string keys to text: `{ "code": "ja", "name": "日本語", "dict": { "nav.home": "ホーム", ... } }`. [`locale-reference.json`](locale-reference.json) holds every key with its English text, the one to translate from; a key left out shows in English.
+
+- Keep each `{placeholder}` of the English as it is (`"{n} views"` → `"{n} 回視聴"`); the app fills them in.
+- `npm run check-locales` shows each pack's coverage and lists what is not translated yet. `npm test` fails on a key the app does not have and on placeholders that differ from the English.
+- When the app gains strings, its maintainers refresh the reference from the AnnnTube repo: `node scripts/export-locale-reference.mjs` (it writes `../annntube-extensions/locale-reference.json`).
+
 ## Contributing an Extension
 
 1. Create a directory `extensions/<your-id>/` matching your extension's `id` (`a-z`, `0-9`, `-`, `_`, 2–32 chars).

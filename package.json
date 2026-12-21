@@ -8,9 +8,10 @@
   "scripts": {
     "build": "node scripts/build-registry.mjs",
     "check": "node scripts/build-registry.mjs --check",
-    "test": "node scripts/build-registry.mjs --check && node scripts/test-extensions.mjs",
+    "test": "node scripts/build-registry.mjs --check && node scripts/test-extensions.mjs && node scripts/check-locales.mjs",
     "test:live": "node scripts/test-extensions.mjs --live",
     "sign": "node scripts/sign-registry.mjs",
-    "check-signature": "node scripts/sign-registry.mjs --check"
+    "check-signature": "node scripts/sign-registry.mjs --check",
+    "check-locales": "node scripts/check-locales.mjs --missing"
   }
 }
