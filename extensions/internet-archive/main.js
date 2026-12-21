@@ -45,7 +45,11 @@ function fileUrl(id, name) {
 
 async function search(query, { limit = 18, offset = 0 } = {}) {
   const rows = Math.max(1, Math.min(limit, 50));
+  // archive.org pages by page number, and the app may ask from any offset
+  // (16, then 12 more): read the page holding `offset`, and the next one
+  // when the results run over it.
   const page = Math.floor(offset / rows) + 1;
+  const skip = offset % rows;
   // Match title/subject/creator (full-text matches are mostly noise) and skip
   // TV News captures, access-restricted items and items without video files.
   const terms = String(query).replace(/[^\p{L}\p{N}\s'-]/gu, " ").trim() || "film";
@@ -67,11 +71,15 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
     "fl[]=language",
     "sort[]=downloads desc",
     `rows=${rows}`,
-    `page=${page}`,
     "output=json",
   ].join("&");
-  const data = await annn.http.getJson(`${BASE}/advancedsearch.php?${params}`);
-  const docs = (data && data.response && data.response.docs) || [];
+  const pageDocs = async (n) => {
+    const data = await annn.http.getJson(`${BASE}/advancedsearch.php?${params}&page=${n}`);
+    return (data && data.response && data.response.docs) || [];
+  };
+  let docs = await pageDocs(page);
+  if (skip > 0 && docs.length === rows) docs = docs.concat(await pageDocs(page + 1));
+  docs = docs.slice(skip, skip + rows);
   return docs.map((d) => ({
     id: d.identifier,
     title: String(first(d.title) ?? d.identifier),
