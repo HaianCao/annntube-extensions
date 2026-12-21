@@ -5,6 +5,8 @@ import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "..");
 const extDir = path.join(root, "extensions");
+// Example extensions to learn from: held to the same rules, not published.
+const examplesDir = path.join(root, "examples");
 const outPath = path.join(root, "registry.json");
 const checkOnly = process.argv.includes("--check");
 
@@ -428,8 +430,8 @@ function validateThemeVars(raw, dirName) {
   return out;
 }
 
-function validatePackage(dirName) {
-  const pkgDir = path.join(extDir, dirName);
+function validatePackage(dirName, baseDir = extDir) {
+  const pkgDir = path.join(baseDir, dirName);
   const manifestPath = path.join(pkgDir, "manifest.json");
   if (!fs.existsSync(manifestPath)) {
     throw new Error(`${dirName}: missing manifest.json`);
@@ -629,6 +631,12 @@ for (const dir of dirs) {
   seenIds.add(valid.id);
   manifests.push(valid);
 }
+
+const examples = fs.existsSync(examplesDir)
+  ? fs.readdirSync(examplesDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()
+  : [];
+for (const dir of examples) validatePackage(dir, examplesDir);
+if (examples.length > 0) console.log(`Checked ${examples.length} example extension(s): ${examples.join(", ")}.`);
 
 const nextJson = JSON.stringify(manifests, null, 2) + "\n";
 

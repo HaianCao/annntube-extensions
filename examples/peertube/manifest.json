@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.2.1",
+  "id": "peertube",
+  "name": "PeerTube",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://joinpeertube.org",
+  "kind": "source",
+  "description": "Watch videos from PeerTube, the free and federated video platform. Pick an instance in Settings. An example of every hook a JS source can have.",
+  "tags": ["video", "open-source", "federated", "js", "example"],
+  "media_types": ["video"],
+  "domains": ["video.blender.org", "tilvids.com", "diode.zone", "makertube.net"],
+  "permissions": ["network"],
+  "settings": [
+    {
+      "key": "instance",
+      "type": "select",
+      "label": { "en": "Instance", "vi": "Máy chủ" },
+      "description": {
+        "en": "The PeerTube server to search and fill Home from. Links of any of them play.",
+        "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được."
+      },
+      "default": "video.blender.org",
+      "options": [
+        { "value": "video.blender.org", "label": "video.blender.org — Blender" },
+        { "value": "tilvids.com", "label": "tilvids.com — learning, tech" },
+        { "value": "diode.zone", "label": "diode.zone — electronics, making" },
+        { "value": "makertube.net", "label": "makertube.net — makers, DIY" }
+      ]
+    },
+    {
+      "key": "feed_sort",
+      "type": "select",
+      "label": { "en": "Home shows", "vi": "Trang chủ hiện" },
+      "default": "-trending",
+      "options": [
+        { "value": "-trending", "label": { "en": "Trending", "vi": "Thịnh hành" } },
+        { "value": "-publishedAt", "label": { "en": "Newest", "vi": "Mới nhất" } },
+        { "value": "-views", "label": { "en": "Most viewed", "vi": "Xem nhiều nhất" } }
+      ]
+    },
+    {
+      "key": "max_quality",
+      "type": "select",
+      "label": { "en": "Highest quality", "vi": "Chất lượng cao nhất" },
+      "default": "1080",
+      "options": [
+        { "value": "2160", "label": "2160p" },
+        { "value": "1080", "label": "1080p" },
+        { "value": "720", "label": "720p" },
+        { "value": "480", "label": "480p" }
+      ]
+    },
+    {
+      "key": "show_nsfw",
+      "type": "toggle",
+      "label": { "en": "Show sensitive videos", "vi": "Hiện video nhạy cảm" },
+      "default": false
+    }
+  ],
+  "contributes": {
+    "main": "main.js",
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}

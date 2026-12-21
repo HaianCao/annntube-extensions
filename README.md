@@ -200,13 +200,31 @@ Rules:
 - `npm run build` fills in `main_url` and `main_sha256`; AnnnTube refuses a script whose hash does not match.
 - Optional `"platforms": ["desktop"]` limits where the plugin can be installed.
 
-Test locally against the real site before opening a PR (from the AnnnTube repo):
+### Writing one, step by step
 
-```bash
-cd src-tauri
-ANNN_PLUGIN_DIR=../../annntube-extensions/extensions/<id> ANNN_PLUGIN_QUERY="your query" \
-  cargo test live_plugin -- --ignored --nocapture
-```
+[`examples/peertube`](examples/peertube) is a complete JS source to start from: every hook (search, Home's `feed`, `related`, channels and playlists through `searchCollections` and `collection`, `resolve` with subtitles), settings, `requestAll` and `URL`, commented. `npm test` checks the examples like the published extensions, but they are not in the registry.
+
+1. **Copy it** to `extensions/<your-id>/`, set `id` (the folder's name), `name`, `description`, `domains` and the `settings` you need, and rewrite `main.js` for your site. Keep what you do not need out: a hook you leave out falls back to the app's default.
+2. **Run it against the real site** with AnnnTube's runtime, from a checkout of the [AnnnTube repo](https://github.com/HaianCao/AnnnTube) next to this one. It checks the manifest, then calls every hook your script has as the app would, prints what each gave and fails on what the app would refuse (a link off your domains, a second page that repeats the first):
+
+   ```bash
+   cd AnnnTube/src-tauri
+   ANNN_PLUGIN_DIR=../../annntube-extensions/extensions/<id> ANNN_PLUGIN_QUERY="your query" \
+     cargo test --lib live_plugin -- --ignored --nocapture
+   # Other settings than the defaults:
+   ANNN_PLUGIN_SETTINGS='{"instance":"tilvids.com"}' ANNN_PLUGIN_DIR=... cargo test --lib live_plugin -- --ignored --nocapture
+   ```
+
+   `annn.log(...)` prints there too.
+3. **Try it in the app** from your own copy of the registry: serve this folder on `127.0.0.1`, build a registry that points there, and set it as the extension source in AnnnTube (Settings → Extensions Registry URL: the path of `registry.json`). Install your extension, then its **Log** tab shows what it printed and the errors it met, and its **Settings** tab the form your manifest declares.
+
+   ```bash
+   npx http-server -p 5500 -a 127.0.0.1 &
+   REGISTRY_BASE_URL=http://127.0.0.1:5500 npm run build
+   ```
+
+   Put the default registry back before committing (`npm run build`), and the registry in the app back to the default (empty).
+4. **Check and open a Pull Request**: `npm run build && npm test` (see [Contributing](#contributing-an-extension)).
 
 ---
 
