@@ -148,10 +148,16 @@ Host API (each part needs a permission in `manifest.json`):
 
 | API | Permission | Notes |
 |---|---|---|
-| `annn.http.request({ url, method?, headers?, body?, timeoutMs? })`, `annn.http.get(url, opts?)`, `annn.http.getJson(url, opts?)` | `network` | Only to `domains` and the extra `hosts` you declare. Returns `{ status, url, headers, body }`. |
+| `annn.http.request({ url, method?, headers?, body?, bodyBase64?, responseType?, timeoutMs? })`, `annn.http.get(url, opts?)`, `annn.http.getJson(url, opts?)` | `network` | Only to `domains` and the extra `hosts` you declare. Returns `{ status, url, headers, body }`. `bodyBase64` sends bytes; `responseType: "base64"` returns the body as base64, for binary responses. |
+| `annn.http.requestAll([opts or url, ...])` | `network` | Sends up to 6 requests at a time and returns their responses in the same order; one that fails is `{ status: 0, error }` instead of throwing. Counts toward the 60 requests a call may send. |
 | `annn.storage.get(key)`, `.set(key, value)`, `.remove(key)` | `storage` | Small per-plugin key/value store (256 KB). |
 | (with `annn.http`) | `local_network` | Lets requests reach this computer and the local network (a home media server, say). Without it the app refuses private, loopback and link-local addresses, also when one of your domains resolves to such an address. Users see this permission before installing. |
-| `annn.log(...)`, `console.log(...)` | — | Written to the app's log. |
+| `annn.log(...)`, `console.log(...)` | — | Written to the app's log, and to the extension's Log tab in AnnnTube. |
+| `URL`, `URLSearchParams`, `atob(s)`, `btoa(s)` | — | As in browsers. |
+| `annn.base64.encode(text)`, `annn.base64.decode(b64)` | — | Base64 of UTF-8 text (unlike `btoa`, any character). `decode` also takes the URL-safe alphabet. |
+| `annn.crypto.sha256(text)`, `annn.crypto.hmacSha256(key, text)` | — | Hex digests, for sites that sign their API requests. |
+
+`requestAll`, the binary options, `URL`, base64 and `annn.crypto` need AnnnTube 0.2.1 or newer: set `"min_app_version": "0.2.1"` in a manifest that uses them.
 
 Rules:
 - `url` in search results must be on one of your `domains` so playback routes back to your plugin.
