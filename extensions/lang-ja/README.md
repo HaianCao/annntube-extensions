@@ -3,6 +3,6 @@
 Community Japanese (`ja`) translation pack for AnnnTube.
 
 ## Features
-- Translates main navigation, library views, player controls, settings, and extensions marketplace into Japanese.
-- Automatically falls back to English for any untranslated keys.
+- Translates the whole interface into Japanese: navigation, library, player, downloads, compression, settings, extensions and error messages.
+- Falls back to English for any string added to the app before the pack catches up.
 - Switch anytime in **Settings → Display Language**.
