@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.2
+- Says when a video is being got ready to download, and names the server when an extension's request fails, instead of its whole address.
+
 ## v0.2.1
 - The search results heading and a source's search feature now read as plain words, and Home says when every video in the folder sits under Shorts.
 
