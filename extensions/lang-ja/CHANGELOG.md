@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.5
+- Texts for signing in to a source in the app, and for browsers whose cookies cannot be read.
+
 ## v0.2.4
 - Texts for files that cannot be played or copied, subtitles that could not be added or replaced, and compressing a video that is small enough already.
 

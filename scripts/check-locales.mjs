@@ -29,6 +29,9 @@ const RELEASED = new Set([
   "err.compress.ended",
   "err.ffmpeg.process",
   "err.subtitle.copy",
+  "ext.disconnect",
+  "ext.linkedAs",
+  "ext.notLinked",
   "player.webgpuOff",
   "source.local",
 ]);
