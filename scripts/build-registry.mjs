@@ -553,6 +553,14 @@ function validatePackage(dirName, baseDir = extDir) {
     }
     login_url = m.login_url;
   }
+  // Mirrors the app: the cookie the site sets once the user is signed in.
+  let login_cookie = null;
+  if (m.login_cookie !== null && m.login_cookie !== undefined) {
+    if (typeof m.login_cookie !== "string" || !/^[A-Za-z0-9._-]{1,64}$/.test(m.login_cookie) || !login_url) {
+      throw new Error(`${dirName}: login_cookie must be a cookie name and needs a login_url`);
+    }
+    login_cookie = m.login_cookie;
+  }
 
   const contributes = m.contributes && typeof m.contributes === "object" ? m.contributes : {};
   const readme = readOptionalText(pkgDir, contributes.readme ?? "README.md", 4000);
@@ -619,6 +627,7 @@ function validatePackage(dirName, baseDir = extDir) {
     domains,
     search_prefix,
     login_url,
+    ...(login_cookie ? { login_cookie } : {}),
     icon_svg,
     readme,
     changelog,
