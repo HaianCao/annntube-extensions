@@ -59,7 +59,6 @@ const SEARCH_EXTRACTOR_MAP = {
   ytsearch: "youtube:search",
   bilisearch: "bilibilisearch",
   scsearch: "soundcloud:search",
-  nicosearch: "nicovideo:search",
 };
 
 // JS plugins bring their own code instead of relying on a yt-dlp extractor.

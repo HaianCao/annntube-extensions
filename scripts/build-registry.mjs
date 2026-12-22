@@ -333,6 +333,10 @@ function readJsMain(pkgDir, relPath, dirName, id) {
   const full = path.join(pkgDir, relPath);
   if (!fs.existsSync(full)) throw new Error(`${dirName}: missing ${relPath}`);
   const bytes = fs.readFileSync(full);
+  // Users get the file from GitHub, where lines end with LF alone.
+  if (bytes.includes("\r\n")) {
+    throw new Error("a script has Windows line endings, so its hash would not match the published file");
+  }
   if (bytes.length > MAX_SCRIPT_BYTES) throw new Error(`${dirName}: ${relPath} exceeds 2 MB`);
   const source = bytes.toString("utf8");
   try {
@@ -353,7 +357,11 @@ function readOptionalText(pkgDir, relPath, maxChars) {
   if (!relPath) return null;
   const full = path.join(pkgDir, relPath);
   if (!fs.existsSync(full)) return null;
-  return fs.readFileSync(full, "utf8").replace(/\r\n/g, "\n").trim().slice(0, maxChars);
+  const text = fs.readFileSync(full, "utf8").replace(/\r\n/g, "\n").trim();
+  if (text.length > maxChars) {
+    throw new Error(`${path.basename(pkgDir)}: ${relPath} has ${text.length} characters, over the ${maxChars} allowed`);
+  }
+  return text;
 }
 
 function readSafeIconSvg(pkgDir, relPath, dirName) {

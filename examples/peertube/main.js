@@ -173,11 +173,13 @@ async function related(url, { limit = 12 } = {}) {
 // Channels and playlists for a search (or a Home topic), both at once.
 async function searchCollections(query, { limit = 12, offset = 0 } = {}) {
   const base = instance();
-  const q = new URLSearchParams({ search: query, start: offset, count: Math.min(limit, PAGE), searchTarget: "local" });
+  // Half a page of each, from half the offset, so no page skips or repeats any.
+  const half = Math.min(Math.ceil(limit / 2), PAGE);
+  const q = new URLSearchParams({ search: query, start: Math.floor(offset / 2), count: half, searchTarget: "local" });
   const [channels, playlists] = apiAll(base, ["/api/v1/search/video-channels?" + q, "/api/v1/search/video-playlists?" + q]);
   const a = ((channels && channels.data) || []).map((c) => toChannelItem(base, c));
   const b = ((playlists && playlists.data) || []).filter((p) => p.videosLength > 0).map((p) => toPlaylistItem(base, p));
-  // Taken in turns, so a page of channels does not push out every playlist.
+  // Taken in turns, so neither kind comes only after the other.
   const items = [];
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
     if (a[i]) items.push(a[i]);

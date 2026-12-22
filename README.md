@@ -89,7 +89,7 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 | `ytdlp.related_url_rule` | `{ pattern, replace }`: turns a video's link into a page yt-dlp lists of videos like it, the site's own pick, e.g. YouTube's Mix: `"https://www.youtube.com/watch?v=$1&list=RD$1"`. Must point to your `domains`. Used under the player, and on Home for videos the user really watched; a video it does not match, or whose page lists nothing else, gets a search for its title. |
 | `canonical_url_rules` | Up to 8 `{ pattern, replace }` regex rewrites from the site's other links to a video (short links, Shorts links, links with a start time) to its usual one, so a video watched or hidden is known by any of them. `pattern` should match the whole link (end it with `.*$`). |
 | `ytdlp.channel_url_suffix` | Added to a channel's link to reach the page that lists its videos, e.g. `"/videos"` where the channel's own page only lists tabs. |
-| `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to 62 s counts as a Short anyway. |
+| `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to `short_max_seconds` counts as a Short anyway. |
 | `stream_headers` | Up to 12 extra request headers for the streams: `Origin`, `Accept`, `Accept-Language` go everywhere; `Cookie`, `Authorization` and `X-…` only to your `domains`, your `hosts` and the stream's own host. Other headers (`Host`, `Range`, …) are refused. |
 
 What the app already handles for every source, so extensions do not need to: HLS playlists, CDNs that refuse or slow down open-ended ranges, links refused right after resolving or expiring mid-play, separate audio and video kept in sync, DRM-protected videos reported as such, image CDNs that block other sites' Referer.
@@ -139,7 +139,7 @@ async function searchCollections(query, { limit, offset, lang, region }) {
 async function resolve(url) {
   // return { streamUrl, title?, audioUrl?, referer?, userAgent?, headers?, subtitles?: [{ lang, label?, url }],
   //          thumbnail?, duration?, uploader?, description?, uploadDate?, viewCount?, likeCount?, tags? }
-  // headers: extra request headers for the streams, same rules as `stream_headers` below.
+  // headers: extra request headers for the streams, same rules as `stream_headers` above.
   // kind?: "video" | "short" — say it when you know; the app trusts it.
 }
 ```
@@ -156,7 +156,6 @@ Host API (each part needs a permission in `manifest.json`):
 | `URL`, `URLSearchParams`, `atob(s)`, `btoa(s)` | — | As in browsers. |
 | `annn.base64.encode(text)`, `annn.base64.decode(b64)` | — | Base64 of UTF-8 text (unlike `btoa`, any character). `decode` also takes the URL-safe alphabet. |
 | `annn.crypto.sha256(text)`, `annn.crypto.hmacSha256(key, text)` | — | Hex digests, for sites that sign their API requests. |
-
 | `annn.settings.get(key)`, `annn.settings.all()` | — | What the user set in the form your manifest's `settings` declare (see below). |
 
 `requestAll`, the binary options, `URL`, base64, `annn.crypto` and `annn.settings` need AnnnTube 0.2.1 or newer: set `"min_app_version": "0.2.1"` in a manifest that uses them.

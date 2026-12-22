@@ -1,2 +1,3 @@
 registry.json text eol=lf
 registry.json.sig text eol=lf
+*.js text eol=lf
