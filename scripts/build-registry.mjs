@@ -63,7 +63,7 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
   if (retry.length) out.retry_args = retry;
   const watch = validateIdTemplate(raw.watch_url_template, dirName, "watch_url_template");
   if (watch) {
-    if (!domains.some((d) => watch.host === d || watch.host.endsWith(`.${d}`))) {
+    if (!onDomains(watch.host, domains)) {
       throw new Error(`${dirName}: watch_url_template must point to one of its domains`);
     }
     out.watch_url_template = watch.value;
@@ -79,7 +79,7 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     if (/[{}]/.test(filled)) throw bad();
     const url = new URL(filled);
     if (url.protocol !== "https:" || url.username || url.password) throw bad();
-    if (!domains.some((d) => url.hostname === d || url.hostname.endsWith(`.${d}`))) throw bad();
+    if (!onDomains(url.hostname, domains)) throw bad();
     out.shorts_url_template = t;
   }
   if (raw.shorts_hashtag_tries !== undefined && raw.shorts_hashtag_tries !== null) {
@@ -111,7 +111,7 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
       if (/[{}]/.test(filled)) throw bad();
       const url = new URL(filled);
       if (url.protocol !== "https:" || url.username || url.password) throw bad();
-      if (!domains.some((d) => url.hostname === d || url.hostname.endsWith(`.${d}`))) throw bad();
+      if (!onDomains(url.hostname, domains)) throw bad();
       return { kind: c.kind, url_template: t };
     });
   }
@@ -340,8 +340,8 @@ function readJsMain(pkgDir, relPath, dirName, id) {
   } catch (err) {
     throw new Error(`${dirName}: ${relPath} has a syntax error: ${err.message}`);
   }
-  if (!/\b(?:async\s+)?function\s+(search|recommend|resolve)\s*\(/.test(source)) {
-    throw new Error(`${dirName}: ${relPath} must define search(), recommend() or resolve()`);
+  if (!/\bfunction\s+(search|recommend|resolve|related|collection|searchCollections|feed)\s*\(/.test(source)) {
+    throw new Error(`${dirName}: ${relPath} defines none of the functions the app calls`);
   }
   return {
     main_url: `${RAW_BASE_URL}/extensions/${id}/${relPath.split(path.sep).join("/")}`,
