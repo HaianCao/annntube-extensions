@@ -116,7 +116,7 @@ async function searchWithScript(m) {
     if (!status.startsWith("2")) throw new Error(`status ${status} from ${new URL(url).hostname}`);
     return JSON.parse(out.slice(0, cut));
   };
-  const context = vm.createContext({ annn: { http: { getJson }, log() {} } });
+  const context = vm.createContext({ annn: { http: { getJson }, account: { signedIn: false }, log() {} } });
   vm.runInContext(fs.readFileSync(path.join(root, "extensions", m.id, "main.js"), "utf8"), context);
   if (typeof context.search !== "function") return undefined;
   const items = await context.search("music", { limit: 3, offset: 0 });

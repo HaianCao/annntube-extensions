@@ -152,6 +152,7 @@ Host API (each part needs a permission in `manifest.json`):
 |---|---|---|
 | `annn.http.request({ url, method?, headers?, body?, bodyBase64?, responseType?, timeoutMs? })`, `annn.http.get(url, opts?)`, `annn.http.getJson(url, opts?)` | `network` | Only to `domains` and the extra `hosts` you declare. Returns `{ status, url, headers, body }`. `bodyBase64` sends bytes; `responseType: "base64"` returns the body as base64, for binary responses. |
 | `annn.http.requestAll([opts or url, ...])` | `network` | Sends up to 6 requests at a time and returns their responses in the same order; one that fails is `{ status: 0, error }` instead of throwing. Counts toward the 60 requests a call may send. |
+| `annn.account.signedIn`, and `account: true` in the options of a request | `account` | Sends the request as the user, once they signed in to your source in the app. See [The user's account](#the-users-account). |
 | `annn.storage.get(key)`, `.set(key, value)`, `.remove(key)` | `storage` | Small per-plugin key/value store (256 KB). |
 | (with `annn.http`) | `local_network` | Lets requests reach this computer and the local network (a home media server, say). Without it the app refuses private, loopback and link-local addresses, also when one of your domains resolves to such an address. Users see this permission before installing. |
 | `annn.log(...)`, `console.log(...)` | — | Written to the app's log, and to the extension's Log tab in AnnnTube. |
@@ -160,7 +161,7 @@ Host API (each part needs a permission in `manifest.json`):
 | `annn.crypto.sha256(text)`, `annn.crypto.hmacSha256(key, text)` | — | Hex digests, for sites that sign their API requests. |
 | `annn.settings.get(key)`, `annn.settings.all()` | — | What the user set in the form your manifest's `settings` declare (see below). |
 
-`requestAll`, the binary options, `URL`, base64, `annn.crypto` and `annn.settings` need AnnnTube 0.2.1 or newer: set `"min_app_version": "0.2.1"` in a manifest that uses them.
+`requestAll`, the binary options, `URL`, base64, `annn.crypto`, `annn.settings` and `annn.account` need AnnnTube 0.2.1 or newer: set `"min_app_version": "0.2.1"` in a manifest that uses them.
 
 ### Settings
 
@@ -191,6 +192,34 @@ async function search(query, { limit }) {
 - A field the user never set reads as its `default`, else `""` (text, secret), `false` (toggle) or `undefined`.
 - Values are kept on the user's computer next to the script, readable by anyone with access to it, and removed when the extension is uninstalled. The script only reads them.
 - Needs `"min_app_version": "0.2.1"`.
+
+### The user's account
+
+A JS source can use the account the user signed in to in the app, for the site's own recommendations or what only members see. In `manifest.json`:
+
+```json
+"min_app_version": "0.2.1",
+"login_url": "https://www.example.com/login",
+"login_cookie": "session",
+"permissions": ["network", "account"],
+"feed_needs_login": true
+```
+
+```js
+async function feed({ limit, cursor }) {
+  if (!annn.account.signedIn) return [];
+  const page = cursor || "1";
+  const r = annn.http.getJson(`https://www.example.com/api/recommended?page=${page}&limit=${limit}`, { account: true });
+  return { items: r.videos.map(toItem), cursor: r.more ? String(Number(page) + 1) : undefined };
+}
+```
+
+- The app adds the user's cookies itself. Your script never sees them: a `Cookie` header of its own is left out of such a request, and the response has no `Set-Cookie`.
+- They go only to your `domains`, over https, also after a redirect; not to your extra `hosts`.
+- `account: true` throws when the user is not signed in: look at `annn.account.signedIn` first. Leave it out of requests that do not need it.
+- `feed_needs_login` tells the app that `feed()` is of no use without the account: until the user signs in, Home asks your source for what the app picks instead. Leave it out when `feed()` has something for everyone.
+- Signing in inside the app works on Windows only so far. Elsewhere `signedIn` is `false`, also when the user picked a browser for its cookies: only yt-dlp can read those.
+- Users see this permission before installing, and an update that adds it waits for them.
 
 Rules:
 - `url` in search results must be on one of your `domains` so playback routes back to your plugin.

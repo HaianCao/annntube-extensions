@@ -13,7 +13,7 @@ const checkOnly = process.argv.includes("--check");
 const VALID_KINDS = new Set(["source", "theme", "language"]);
 const VALID_MEDIA_TYPES = new Set(["video", "short", "audio"]);
 const VALID_COLOR_SCHEMES = new Set(["dark", "light"]);
-const VALID_PERMISSIONS = new Set(["network", "storage", "local_network"]);
+const VALID_PERMISSIONS = new Set(["network", "storage", "local_network", "account"]);
 const VALID_PLATFORMS = new Set(["desktop", "mobile"]);
 // Where JS plugin scripts are served from once pushed. Override for local testing,
 // e.g. REGISTRY_BASE_URL=http://127.0.0.1:5500 npm run build
@@ -580,6 +580,16 @@ function validatePackage(dirName, baseDir = extDir) {
     throw new Error(`${dirName}: permissions/hosts are only allowed for JS plugins (main.js)`);
   }
 
+  // Mirrors the app: requests as the user need a sign-in the app knows of.
+  if (permissions.includes("account")) {
+    if (!permissions.includes("network") || !login_cookie) throw new Error(`${dirName}: the "account" permission needs "network" and a login_cookie`);
+    if (versionBelow(min_app_version, "0.2.1")) throw new Error(`${dirName}: the "account" permission needs "min_app_version": "0.2.1" or newer`);
+  }
+  const feed_needs_login = m.feed_needs_login === true;
+  if (feed_needs_login && !permissions.includes("account")) {
+    throw new Error(`${dirName}: feed_needs_login needs the "account" permission (a yt-dlp source uses ytdlp.feed_needs_login)`);
+  }
+
   const settings = validateSettings(m.settings, dirName, Boolean(js), min_app_version);
   const ytdlp = validateYtdlpOptions(m.ytdlp, dirName, kind, domains, Boolean(js));
   const card_thumbnail_rules = validateThumbnailRules(m.card_thumbnail_rules, dirName);
@@ -637,6 +647,7 @@ function validatePackage(dirName, baseDir = extDir) {
     locale_dict,
     // Only JS plugins / platform-limited packages carry these, so older entries stay byte-identical.
     ...(js ? { ...js, permissions, hosts } : {}),
+    ...(feed_needs_login ? { feed_needs_login } : {}),
     ...(platforms.length > 0 ? { platforms } : {}),
     ...(settings.length > 0 ? { settings } : {}),
     ...(ytdlp ? { ytdlp } : {}),
