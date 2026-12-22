@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "bilibili",
   "name": "Bilibili",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.bilibili.com",
@@ -25,6 +25,7 @@
   ],
   "search_prefix": "bilisearch",
   "login_url": "https://passport.bilibili.com/login",
+  "login_cookie": "SESSDATA",
   "contributes": {
     "readme": "README.md",
     "changelog": "CHANGELOG.md",

@@ -3,7 +3,7 @@
   "min_app_version": "0.2.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -45,6 +45,7 @@
     "/playlist?"
   ],
   "login_url": "https://accounts.google.com/ServiceLogin?service=youtube",
+  "login_cookie": "LOGIN_INFO",
   "ytdlp": {
     "resolve_attempts": 5,
     "retry_args": [

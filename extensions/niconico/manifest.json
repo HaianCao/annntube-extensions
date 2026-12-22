@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "niconico",
   "name": "Niconico",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.nicovideo.jp",
@@ -24,6 +24,7 @@
   ],
   "search_prefix": null,
   "login_url": "https://account.nicovideo.jp/login",
+  "login_cookie": "user_session",
   "permissions": [
     "network"
   ],

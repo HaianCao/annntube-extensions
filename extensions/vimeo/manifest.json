@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "vimeo",
   "name": "Vimeo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://vimeo.com",
@@ -22,7 +22,15 @@
     "vimeo.com"
   ],
   "search_prefix": null,
-  "login_url": null,
+  "login_url": "https://vimeo.com/log_in",
+  "login_cookie": "vimeo",
+  "ytdlp": {
+    "embed_url_rule": {
+      "pattern": "^https?://(?:www\\.)?vimeo\\.com/(?:channels/[\\w-]+/|groups/[\\w-]+/videos/)?(\\d+)/?(?:[?#].*)?$",
+      "replace": "https://player.vimeo.com/video/$1"
+    },
+    "embed_referer": "https://vimeo.com/"
+  },
   "contributes": {
     "readme": "README.md",
     "changelog": "CHANGELOG.md",

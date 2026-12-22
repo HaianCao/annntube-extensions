@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.2
+- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).
+
 ## v0.2.1
 - Titles and descriptions show quotes and other signs as written instead of codes such as &quot;.
 
