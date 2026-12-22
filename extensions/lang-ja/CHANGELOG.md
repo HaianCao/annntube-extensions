@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.4
+- Texts for files that cannot be played or copied, subtitles that could not be added or replaced, and compressing a video that is small enough already.
+
 ## v0.2.3
 - Texts for confirming a cleared history and an uninstall, a search that finds nothing, and an interface error.
 

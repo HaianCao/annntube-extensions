@@ -22,6 +22,17 @@ const strings = ref.strings;
 const keys = Object.keys(strings);
 const placeholders = (s) => [...new Set(s.match(/\{\w+\}/g) ?? [])].sort().join(" ");
 
+// Strings the app dropped after 0.2.0, which people still use: a pack keeps
+// them until the next version is out.
+const RELEASED = new Set([
+  "app.toastDlError",
+  "err.compress.ended",
+  "err.ffmpeg.process",
+  "err.subtitle.copy",
+  "player.webgpuOff",
+  "source.local",
+]);
+
 let failed = false;
 for (const dir of fs.readdirSync(extDir).sort()) {
   const manifestPath = path.join(extDir, dir, "manifest.json");
@@ -33,6 +44,7 @@ for (const dir of fs.readdirSync(extDir).sort()) {
 
   const errors = [];
   for (const [k, v] of Object.entries(dict)) {
+    if (RELEASED.has(k) && !(k in strings)) continue;
     if (!(k in strings)) errors.push(`'${k}' is not a string of the app`);
     else if (placeholders(v) !== placeholders(strings[k])) {
       errors.push(`'${k}' has ${placeholders(v) || "no placeholders"} but the English has ${placeholders(strings[k]) || "none"}`);
