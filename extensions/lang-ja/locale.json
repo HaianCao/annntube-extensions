@@ -232,6 +232,7 @@
     "ext.notLinked": "未連携",
     "ext.openLoginPage": "サインイン",
     "ext.openSettingsRegistry": "設定でレジストリを構成",
+    "ext.permAccount": "アプリでサインインしたアカウントで、このソースのサイトにリクエストを送信（パスワードや Cookie は見えません）",
     "ext.permLocalNetwork": "このパソコンとローカルネットワークへのアクセス（家庭用メディアサーバーなど）",
     "ext.permNetwork": "ネットワークアクセス（次のみ: {hosts}）",
     "ext.permNone": "権限は不要です（完全にサンドボックス内で動作）",

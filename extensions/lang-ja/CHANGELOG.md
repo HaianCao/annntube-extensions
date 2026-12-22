@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.6
+- Text for the permission to use the account you signed in to.
+
 ## v0.2.5
 - Texts for signing in to a source in the app, and for browsers whose cookies cannot be read.
 
