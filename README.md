@@ -71,6 +71,7 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 
 | Field | Purpose |
 |---|---|
+| `ytdlp.embed_url_rule`, `ytdlp.embed_referer` | For a site that shows a video's page to signed-in users only: `{ pattern, replace }` turning its link into the page of its embedded player, used while the user is not signed in and when the video's own page fails, and the page that player is said to be embedded in. Both on your `domains`. |
 | `ytdlp.resolve_attempts` | 1–5. How many fresh links to fetch when the site refuses one (default 2). |
 | `ytdlp.retry_args` | Extra yt-dlp options on every other attempt. Only `--no-js-runtimes`, `--force-ipv4`, `--force-ipv6`, `--no-cache-dir`. |
 | `ytdlp.format` | A yt-dlp format selector replacing the app's own, e.g. `"bv*[height<=720]+ba/b"`. No spaces, cannot start with `-`. |

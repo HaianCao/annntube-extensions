@@ -155,6 +155,22 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     if (!onDomains(host, domains)) throw new Error(`${dirName}: ytdlp.related_url_rule must point to one of its domains`);
     out.related_url_rule = rule;
   }
+  if (raw.embed_url_rule !== undefined && raw.embed_url_rule !== null) {
+    const [rule] = validateUrlRules([raw.embed_url_rule], dirName, "ytdlp.embed_url_rule");
+    const host = new URL(rule.replace.replaceAll("$", "")).hostname;
+    if (!onDomains(host, domains)) throw new Error(`${dirName}: ytdlp.embed_url_rule must point to one of its domains`);
+    out.embed_url_rule = rule;
+  }
+  if (raw.embed_referer !== undefined && raw.embed_referer !== null) {
+    const r = raw.embed_referer;
+    let ok = false;
+    if (out.embed_url_rule && typeof r === "string" && r.length <= 200 && !/\s/.test(r) && URL.canParse(r)) {
+      const u = new URL(r);
+      ok = u.protocol === "https:" && !u.username && !u.password && onDomains(u.hostname, domains);
+    }
+    if (!ok) throw new Error(`${dirName}: ytdlp.embed_referer must be an https page of its domains and needs an embed_url_rule`);
+    out.embed_referer = r;
+  }
   const ex = validateStringList(raw.skip_extractors, dirName, "skip_extractors", (e) => /^[A-Za-z0-9]{1,40}$/.test(e), 10);
   if (ex.length) out.skip_extractors = ex;
   const sk = validateStringList(raw.skip_url_contains, dirName, "skip_url_contains", (e) => e.length > 0 && e.length <= 40 && !/\s/.test(e), 10);
@@ -216,7 +232,7 @@ function onDomains(host, domains) {
   return domains.some((d) => host === d || host.endsWith(`.${d}`));
 }
 
-/** Link rules (canonical_url_rules, ytdlp.related_url_rule); mirrors validate_url_rules in the app. */
+/** Link rules (canonical_url_rules, ytdlp.related_url_rule, ytdlp.embed_url_rule); mirrors validate_url_rules in the app. */
 function validateUrlRules(raw, dirName, field = "canonical_url_rules") {
   if (raw === undefined || raw === null) return [];
   if (!Array.isArray(raw) || raw.length > 8) throw new Error(`${dirName}: at most 8 ${field}`);
