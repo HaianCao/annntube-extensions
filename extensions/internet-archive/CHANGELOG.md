@@ -1,3 +1,8 @@
+## v0.2.2
+
+- Error messages are in English instead of Vietnamese.
+- Descriptions with escaped HTML codes are shown as written.
+
 ## v0.2.1
 
 - Loading more results no longer repeats or skips items when the app asks from an offset that is not a whole number of pages.

@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.3
+- Texts for confirming a cleared history and an uninstall, a search that finds nothing, and an interface error.
+
 ## v0.2.2
 - Says when a video is being got ready to download, and names the server when an extension's request fails, instead of its whole address.
 

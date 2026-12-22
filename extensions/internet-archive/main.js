@@ -24,17 +24,18 @@ function stripHtml(html) {
     .replace(/<\/p>/gi, "\n\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    // Last, so "&amp;lt;" stays the text "&lt;" it stands for.
+    .replace(/&amp;/g, "&")
     .trim();
 }
 
 function identifierFromUrl(url) {
   const m = /archive\.org\/(?:details|embed|download)\/([^/?#]+)/.exec(url);
-  if (!m) throw new Error("Link Internet Archive không hợp lệ");
+  if (!m) throw new Error("Not an Internet Archive item link");
   return decodeURIComponent(m[1]);
 }
 
@@ -114,12 +115,12 @@ function pickVideo(files) {
 async function resolve(url) {
   const id = identifierFromUrl(url);
   const meta = await annn.http.getJson(`${BASE}/metadata/${encodeURIComponent(id)}`);
-  if (!meta || !Array.isArray(meta.files)) throw new Error("Không tìm thấy mục này trên Internet Archive");
+  if (!meta || !Array.isArray(meta.files)) throw new Error("This item was not found on the Internet Archive");
   if (String((meta.metadata || {})["access-restricted-item"]) === "true") {
-    throw new Error("Mục này bị giới hạn truy cập trên Internet Archive (cần tài khoản)");
+    throw new Error("The Internet Archive limits access to this item (it needs an account)");
   }
   const video = pickVideo(meta.files);
-  if (!video) throw new Error("Mục này không có file video phát được");
+  if (!video) throw new Error("This item has no video file that can be played");
   const md = meta.metadata || {};
   const subtitles = meta.files
     .filter((f) => /\.(vtt|srt)$/i.test(f.name))
