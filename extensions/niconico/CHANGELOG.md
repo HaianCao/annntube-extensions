@@ -1,4 +1,8 @@
 # Changelog
 
+## v0.2.0
+- Search works again: Niconico changed its search page, so searching now goes through its search API. This needs the network permission, limited to nicovideo.jp.
+- Results show the date, views, likes and comments.
+
 ## v0.1.0
 - Initial release of the Niconico extension package for AnnnTube.

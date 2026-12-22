@@ -9,6 +9,8 @@ Search, stream, and download videos from Niconico (nicovideo.jp).
 - Optional browser-session linking (2FA & Passkey safe; passwords are never stored).
 
 ## Notes
+Search uses Niconico's public search API, whose data can be a day old; results come most viewed first. Playing and downloading use yt-dlp.
+
 Link your browser session for higher quality playback on Niconico.
 
 ## Supported Domains

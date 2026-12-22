@@ -20,7 +20,7 @@
 | **YouTube** (`youtube`) | `source` | Yes | Optional | Search, stream up to 1080p, watch Shorts, and download videos. |
 | **Bilibili** (`bilibili`) | `source` | Yes | Optional | Search, stream, and download videos and anime from Bilibili. |
 | **SoundCloud** (`soundcloud`) | `source` | Yes | — | Search, stream audio tracks with cover art, and download. |
-| **Niconico** (`niconico`) | `source` | Yes | Optional | Search, stream, and download videos from Niconico. |
+| **Niconico** (`niconico`) | `source` · JS | Yes | Optional | Search, stream, and download videos from Niconico. |
 | **TikTok** (`tiktok`) | `source` | URL | Optional | Stream vertical Shorts and download clips via TikTok links. |
 | **Facebook Watch** (`facebook`) | `source` | URL | Optional | Stream and download videos and Reels from Facebook. |
 | **Twitch** (`twitch`) | `source` | URL | Optional | Stream and download VODs and clips via Twitch links. |
