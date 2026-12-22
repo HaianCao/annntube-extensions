@@ -12,11 +12,25 @@ const FIELDS = "contentId,title,description,tags,lengthSeconds,startTime,thumbna
 const MAX_LIMIT = 100;
 const MAX_OFFSET = 100000;
 
-function plainText(html) {
-  return String(html || "")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
+/** The API writes some signs of a text as HTML codes ("&quot;"). */
+function decode(text) {
+  return String(text || "")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    // Last, so "&amp;lt;" stays the text "&lt;" it stands for.
+    .replace(/&amp;/g, "&")
     .trim();
+}
+
+/** A description is HTML. */
+function plainText(html) {
+  return decode(
+    String(html || "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<[^>]+>/g, ""),
+  );
 }
 
 /** The large picture; videos of older years ("…/9/9") have only the small one. */
@@ -41,7 +55,7 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
   const qs = Object.keys(params).map((k) => `${k}=${encodeURIComponent(params[k])}`);
   const res = annn.http.getJson(`${API}?${qs.join("&")}`);
   return ((res && res.data) || []).map((v) => ({
-    title: v.title,
+    title: decode(v.title),
     url: "https://www.nicovideo.jp/watch/" + v.contentId,
     thumbnail: thumbnail(v.thumbnailUrl),
     duration: v.lengthSeconds || 0,
