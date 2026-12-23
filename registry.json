@@ -1,15 +1,15 @@
 [
   {
     "schema_version": 1,
-    "min_app_version": "0.1.0",
+    "min_app_version": "0.2.1",
     "id": "bilibili",
     "name": "Bilibili",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://www.bilibili.com",
     "kind": "source",
-    "description": "Search, stream, and download videos and anime from Bilibili.",
+    "description": "Search, stream, and download videos and anime from Bilibili, with your own recommendations once signed in.",
     "tags": [
       "anime",
       "video",
@@ -25,16 +25,25 @@
       "bilibili.com",
       "b23.tv"
     ],
-    "search_prefix": "bilisearch",
+    "search_prefix": null,
     "login_url": "https://passport.bilibili.com/login",
     "login_cookie": "SESSDATA",
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"bl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#23ADE5\"/><stop offset=\"100%\" stop-color=\"#008AC5\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"url(#bl)\"/><rect x=\"13\" y=\"21\" width=\"38\" height=\"27\" rx=\"7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\"/><line x1=\"21\" y1=\"13\" x2=\"27\" y2=\"20\" stroke=\"#FFFFFF\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><line x1=\"43\" y1=\"13\" x2=\"37\" y2=\"20\" stroke=\"#FFFFFF\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><line x1=\"23\" y1=\"31\" x2=\"23\" y2=\"37\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"41\" y1=\"31\" x2=\"41\" y2=\"37\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
-    "readme": "# Bilibili\n\nSearch, stream, and download videos and anime from Bilibili.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Integrated into AnnnTube's balanced search tree and multi-source recommendations.\n- Download directly into your local library for offline viewing.\n- Optional browser-session linking (2FA & Passkey safe; passwords are never stored).\n\n## Notes\nLink your browser session to unlock higher-resolution streams and account-gated anime.\n\n## Supported Domains\n- `bilibili.com`\n- `b23.tv`",
-    "changelog": "# Changelog\n\n## v0.1.1\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n\n## v0.1.0\n- Initial release of the Bilibili extension package for AnnnTube.",
+    "readme": "# Bilibili\n\nSearch, stream, and download videos and anime from Bilibili, with your own recommendations once signed in.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Integrated into AnnnTube's balanced search tree and multi-source recommendations.\n- Download directly into your local library for offline viewing.\n- Optional browser-session linking (2FA & Passkey safe; passwords are never stored).\n\n## Notes\nSearch and recommendations ask Bilibili itself; playing and downloading use yt-dlp. Searches are made without your account.\n\nSign in for your own recommendations, higher-resolution streams and account-gated anime.\n\n## Supported Domains\n- `bilibili.com`\n- `b23.tv`",
+    "changelog": "# Changelog\n\n## v0.2.0\n- Search works again and shows titles, pictures, length, views and dates: it now asks Bilibili itself instead of going through yt-dlp, which the site often refuses.\n- Once you are signed in, Home shows what Bilibili recommends to you. Until then it shows videos on the topics you watch.\n- Videos like the one you are watching come from Bilibili's own list.\n- Needs the network, storage and account permissions; your account's cookies go to bilibili.com only.\n\n## v0.1.1\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n\n## v0.1.0\n- Initial release of the Bilibili extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
-    "locale_dict": null
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/bilibili/main.js",
+    "main_sha256": "698d95695a59aa7ac98bd19b89e6bea6c82e0c93c0d45ac8cf81942b0d6d1f03",
+    "permissions": [
+      "network",
+      "storage",
+      "account"
+    ],
+    "hosts": [],
+    "feed_needs_login": true
   },
   {
     "schema_version": 1,
