@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.0
+- Home shows videos like those you watched on Niconico, and what the site picks for you once you are signed in, filled up with popular ones from several genres.
+- Videos like the one you are watching come from Niconico's own list.
+- Needs the account permission; your account's cookies go to nicovideo.jp only.
+
 ## v0.2.2
 - Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).
 

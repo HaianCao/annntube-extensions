@@ -856,10 +856,10 @@
   },
   {
     "schema_version": 1,
-    "min_app_version": "0.1.0",
+    "min_app_version": "0.2.1",
     "id": "niconico",
     "name": "Niconico",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://www.nicovideo.jp",
@@ -884,15 +884,16 @@
     "login_cookie": "user_session",
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#232328\"/><rect x=\"13\" y=\"20\" width=\"38\" height=\"27\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\"/><line x1=\"22\" y1=\"13\" x2=\"29\" y2=\"20\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"42\" y1=\"13\" x2=\"35\" y2=\"20\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><polygon points=\"27,27 40,33.5 27,40\" fill=\"#FFFFFF\"/></svg>",
     "readme": "# Niconico\n\nSearch, stream, and download videos from Niconico (nicovideo.jp).\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Integrated into AnnnTube's balanced search tree and multi-source recommendations.\n- Download directly into your local library for offline viewing.\n- Optional browser-session linking (2FA & Passkey safe; passwords are never stored).\n\n## Notes\nSearch uses Niconico's public search API, whose data can be a day old; results come most viewed first. Playing and downloading use yt-dlp.\n\nLink your browser session for higher quality playback on Niconico.\n\n## Supported Domains\n- `nicovideo.jp`\n- `nico.ms`",
-    "changelog": "# Changelog\n\n## v0.2.2\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n\n## v0.2.1\n- Titles and descriptions show quotes and other signs as written instead of codes such as &quot;.\n\n## v0.2.0\n- Search works again: Niconico changed its search page, so searching now goes through its search API. This needs the network permission, limited to nicovideo.jp.\n- Results show the date, views, likes and comments.\n\n## v0.1.0\n- Initial release of the Niconico extension package for AnnnTube.",
+    "changelog": "# Changelog\n\n## v0.3.0\n- Home shows videos like those you watched on Niconico, and what the site picks for you once you are signed in, filled up with popular ones from several genres.\n- Videos like the one you are watching come from Niconico's own list.\n- Needs the account permission; your account's cookies go to nicovideo.jp only.\n\n## v0.2.2\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n\n## v0.2.1\n- Titles and descriptions show quotes and other signs as written instead of codes such as &quot;.\n\n## v0.2.0\n- Search works again: Niconico changed its search page, so searching now goes through its search API. This needs the network permission, limited to nicovideo.jp.\n- Results show the date, views, likes and comments.\n\n## v0.1.0\n- Initial release of the Niconico extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
     "locale_dict": null,
     "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/niconico/main.js",
-    "main_sha256": "6fc04df181f9dc9814bffce7b30c52122ef727bbf3eece8b1c571d10de3f96fa",
+    "main_sha256": "bbe95fe55f3584c2a22f0f75a629c6334d91edeff003c13d6e4987c6d58329d3",
     "permissions": [
-      "network"
+      "network",
+      "account"
     ],
     "hosts": []
   },

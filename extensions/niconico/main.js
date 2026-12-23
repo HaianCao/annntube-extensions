@@ -1,4 +1,4 @@
-// Niconico source for AnnnTube: search through the site's own search API.
+// Niconico source for AnnnTube: search and popular videos through the site's own search API.
 //
 // yt-dlp reads Niconico's search page, which stopped working when the page
 // changed; the API below is documented and meant for other programs:
@@ -7,10 +7,16 @@
 // yt-dlp, which still reads the videos themselves.
 
 const API = "https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search";
+const SITE_API = "https://nvapi.nicovideo.jp/v1";
 const FIELDS = "contentId,title,description,tags,lengthSeconds,startTime,thumbnailUrl,viewCounter,likeCounter,commentCounter";
 // The API's own limits.
 const MAX_LIMIT = 100;
 const MAX_OFFSET = 100000;
+/** How many of the user's topics are searched for one page of Home. */
+const MAX_TOPICS = 3;
+const POPULAR_DAYS = 10;
+/** Music, games, anime, animals, cooking and technology, as the site names them. */
+const GENRES = ["音楽・サウンド", "ゲーム", "アニメ", "動物", "料理", "技術・工作"];
 
 /** The API writes some signs of a text as HTML codes ("&quot;"). */
 function decode(text) {
@@ -38,23 +44,8 @@ function thumbnail(url) {
   return /\/\d+\.\d+$/.test(url || "") ? url + ".L" : url || null;
 }
 
-async function search(query, { limit = 18, offset = 0 } = {}) {
-  // A leading "-" excludes a word and quotes must be in pairs; what a user
-  // types is only words.
-  const words = String(query).replace(/["\\]/g, " ").replace(/(^|\s)-+/g, "$1").trim();
-  if (!words || offset > MAX_OFFSET) return [];
-  const params = {
-    q: words,
-    targets: "title,tags",
-    fields: FIELDS,
-    _sort: "-viewCounter",
-    _offset: offset,
-    _limit: Math.max(1, Math.min(limit, MAX_LIMIT)),
-    _context: "annntube",
-  };
-  const qs = Object.keys(params).map((k) => `${k}=${encodeURIComponent(params[k])}`);
-  const res = annn.http.getJson(`${API}?${qs.join("&")}`);
-  return ((res && res.data) || []).map((v) => ({
+function toItem(v) {
+  return {
     title: decode(v.title),
     url: "https://www.nicovideo.jp/watch/" + v.contentId,
     thumbnail: thumbnail(v.thumbnailUrl),
@@ -66,5 +57,143 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
     viewCount: v.viewCounter,
     likeCount: v.likeCounter,
     commentCount: v.commentCounter,
-  }));
+  };
+}
+
+/** A link to the search API with `params`. */
+function snapshotUrl(params) {
+  const all = { fields: FIELDS, _context: "annntube", ...params };
+  return `${API}?${Object.keys(all).map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(all[k])}`).join("&")}`;
+}
+
+/** The videos in one answer of the search API; none when it failed. */
+function found(res) {
+  return res.status === 200 ? (JSON.parse(res.body).data || []).map(toItem) : [];
+}
+
+/** Gives for a query the link to `limit` results from `offset`, or null. */
+function searchUrlFor(limit, offset) {
+  return (query) => {
+    // A leading "-" excludes a word and quotes must be in pairs; what a user
+    // types is only words.
+    const words = String(query).replace(/["\\]/g, " ").replace(/(^|\s)-+/g, "$1").trim();
+    if (!words || offset > MAX_OFFSET) return null;
+    return snapshotUrl({
+      q: words,
+      targets: "title,tags",
+      _sort: "-viewCounter",
+      _offset: offset,
+      _limit: Math.max(1, Math.min(limit, MAX_LIMIT)),
+    });
+  };
+}
+
+async function search(query, { limit = 18, offset = 0 } = {}) {
+  const url = searchUrlFor(limit, offset)(query);
+  if (!url) return [];
+  const res = annn.http.getJson(url);
+  return ((res && res.data) || []).map(toItem);
+}
+
+/** The options of a request to the site's own API, as its pages send them. */
+function siteRequest(path, account) {
+  const opts = { url: `${SITE_API}${path}`, headers: { "X-Frontend-Id": "6", "X-Frontend-Version": "0" } };
+  return account ? { ...opts, account: true } : opts;
+}
+
+/** The videos in one answer of the site's recommendations; none when it failed. */
+function recommended(res) {
+  if (res.status !== 200) return [];
+  const data = JSON.parse(res.body).data;
+  return ((data && data.items) || [])
+    .map((it) => it.content)
+    .filter((v) => v && v.id && v.title && !v.isPaymentRequired && !v.requireSensitiveMasking)
+    .map((v) => ({
+      title: v.title,
+      url: "https://www.nicovideo.jp/watch/" + v.id,
+      thumbnail: (v.thumbnail && (v.thumbnail.largeUrl || v.thumbnail.url)) || null,
+      duration: v.duration || 0,
+      uploader: (v.owner && v.owner.name) || null,
+      kind: "video",
+      description: v.shortDescription || null,
+      uploadDate: v.registeredAt || null,
+      viewCount: v.count && v.count.view,
+      likeCount: v.count && v.count.like,
+      commentCount: v.count && v.count.comment,
+    }));
+}
+
+function likeVideo(url, limit) {
+  const id = /\/watch\/([a-z]{2}\d+|\d+)|nico\.ms\/([a-z]{2}\d+)/.exec(url);
+  if (!id) return null;
+  const count = Math.max(1, Math.min(limit, 25));
+  return siteRequest(`/recommend?recipeId=video_watch_recommendation&videoId=${id[1] || id[2]}&limit=${count}&site=nicovideo&_frontendId=6`);
+}
+
+async function related(url, { limit = 18, title } = {}) {
+  const request = likeVideo(url, limit);
+  const found = request ? recommended(annn.http.request(request)) : [];
+  return found.length || !title ? found.slice(0, limit) : search(title, { limit });
+}
+
+/** The request for the most watched videos of the last days in one genre. */
+function popularIn(genre, limit, offset) {
+  // The API's times are Japan's, and its data is up to a day old.
+  const since = new Date(Date.now() - POPULAR_DAYS * 86400000).toISOString().slice(0, 10);
+  return snapshotUrl({
+    q: "",
+    targets: "title",
+    "filters[startTime][gte]": `${since}T00:00:00+09:00`,
+    "filters[genre][0]": genre,
+    _sort: "-viewCounter",
+    _offset: offset,
+    _limit: limit,
+  });
+}
+
+/** One of each list in turn, without repeats. */
+function inTurn(lists, limit) {
+  const seen = new Set();
+  const out = [];
+  for (let i = 0; out.length < limit && lists.some((l) => i < l.length); i++) {
+    for (const it of lists.map((l) => l[i])) {
+      if (it && !seen.has(it.url) && out.length < limit) {
+        seen.add(it.url);
+        out.push(it);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Home's videos: more like those the user watched here, what the site picks
+ * for them when signed in, and what is found on their topics. Few topics find
+ * anything in other languages than Japanese, so popular videos fill up, a few
+ * of each genre: by views alone, one running joke takes the whole list.
+ */
+async function recommend(seeds, { limit = 18, offset = 0, follow = [], kind } = {}) {
+  if (kind === "short") return [];
+  const like = follow.map((v) => likeVideo(v.url, 25)).filter(Boolean).slice(0, 2);
+  const own = annn.account.signedIn
+    ? [siteRequest("/recommend?recipeId=video_top_recommend&limit=10&site=nicovideo&_frontendId=6", true)]
+    : [];
+  const topics = seeds.map(searchUrlFor(6, offset)).filter(Boolean).slice(0, MAX_TOPICS);
+  const each = Math.ceil(limit / GENRES.length) + 1;
+  const popular = GENRES.map((genre) => popularIn(genre, each, Math.floor((offset * each) / Math.max(1, limit))));
+
+  const answers = annn.http.requestAll([...like, ...own, ...topics, ...popular]);
+  const lists = answers.map((res, i) => {
+    try {
+      return i < like.length + own.length ? recommended(res) : found(res);
+    } catch (e) {
+      // One list that cannot be read leaves the others.
+      annn.log(`recommend: ${e}`);
+      return [];
+    }
+  });
+  const chosen = inTurn(lists.slice(0, like.length + own.length + topics.length), limit);
+  const urls = new Set(chosen.map((it) => it.url));
+  const fill = inTurn(lists.slice(-GENRES.length), limit).filter((it) => !urls.has(it.url));
+  return [...chosen, ...fill].slice(0, limit);
 }
