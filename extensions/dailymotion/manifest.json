@@ -3,12 +3,12 @@
   "min_app_version": "0.1.0",
   "id": "dailymotion",
   "name": "Dailymotion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.dailymotion.com",
   "kind": "source",
-  "description": "Stream and download videos directly via Dailymotion links.",
+  "description": "Search, stream, and download videos from Dailymotion.",
   "tags": [
     "video",
     "news",
@@ -24,8 +24,12 @@
   "search_prefix": null,
   "login_url": null,
   "contributes": {
+    "main": "main.js",
     "readme": "README.md",
     "changelog": "CHANGELOG.md",
     "icon": "icon.svg"
-  }
+  },
+  "permissions": [
+    "network"
+  ]
 }
