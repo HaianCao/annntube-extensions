@@ -3,7 +3,7 @@
   "min_app_version": "0.2.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -14,7 +14,8 @@
     "shorts",
     "1080p",
     "music",
-    "subtitles"
+    "subtitles",
+    "starter"
   ],
   "media_types": [
     "video",

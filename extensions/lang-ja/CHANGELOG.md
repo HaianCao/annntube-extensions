@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.7
+- Texts for the welcome page and the guided tour, the small window above other apps, and picture enhancement that sets itself.
+
 ## v0.2.6
 - Text for the permission to use the account you signed in to.
 

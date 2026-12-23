@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.5.3
+- Marked as a good first source, for AnnnTube's guided tour.
+
 ## v0.5.2
 - Sign in and out right in AnnnTube (0.2.1 or later).
 
