@@ -43,7 +43,7 @@ A theme may also have a `decor.json`, with its pictures as `art/<name>.svg`
 
 Places: `logo` (a hat on it), `topbar` (a strip under the bar, repeated), `sidebar` (stands above the library note), `ground` (along the bottom, behind the page), and `window-top-left`, `window-top-right`, `window-bottom-left` and `window-bottom-right` (at a corner of the window, reaching out over the desktop; Windows only). The first two are up to 32 px high, the others up to 240.
 
-`sway` bends a picture as wind does a branch: least at its foot, and at a corner of the window at the point that lies on the corner. A picture may also move by itself, with CSS `@keyframes` in a `<style>` inside the SVG. Keep such a picture small and of few parts, for it is drawn anew many times a second, and begin with a good pose: users who ask for less movement see only that.
+`sway` bends a picture as wind does a branch, from its `root`: `[x, y]`, 0–100 of the picture, or else the middle of its foot. A picture may also move by itself, with CSS `@keyframes` in a `<style>` inside the SVG. Keep such a picture small and of few parts, for it is drawn anew many times a second, and begin with a good pose: users who ask for less movement see only that.
 
 Pieces at the same place lie on each other in the order given, so a light can `glow` behind a lamp that stands still. Leave the buttons at the top right of the window free.
 

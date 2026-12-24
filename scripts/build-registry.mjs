@@ -509,6 +509,10 @@ function readDecor(pkgDir, rel, dirName) {
     within("piece size", p.size, 4, ["logo", "topbar"].includes(p.place) ? 32 : 240);
     within("y", p.y ?? 50, 0, 100);
     within("spread", p.spread ?? 0, 0, 400);
+    if (p.root !== undefined) {
+      if (!Array.isArray(p.root) || p.root.length !== 2) fail("root must be [x, y]");
+      p.root.forEach((n) => within("root", n, 0, 100));
+    }
     if (p.spread && p.place !== "sidebar") fail("only a picture in the sidebar can spread");
     within("x", p.x ?? 50, 0, 100);
     within("opacity", p.opacity ?? 100, 0, 100);

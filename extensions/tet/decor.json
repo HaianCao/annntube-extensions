@@ -12,7 +12,7 @@
     { "art": "drum", "place": "ground", "size": 235, "x": 58, "opacity": 26, "motion": "turn" },
     { "art": "village", "place": "ground", "size": 160, "repeat": true, "opacity": 88 },
     { "art": "yard", "place": "ground", "size": 200, "x": 88 },
-    { "art": "branch", "place": "window-top-right", "size": 235, "x": 91, "y": 18, "motion": "sway" }
+    { "art": "branch", "place": "window-top-right", "size": 235, "x": 88, "y": 18, "motion": "sway", "root": [91, 74] }
   ],
   "passers": [{ "art": "lac", "size": 125, "seconds": [16, 22], "every": [30, 90], "top": [8, 42] }]
 }
