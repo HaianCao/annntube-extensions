@@ -1,0 +1,21 @@
+{
+  "particles": [
+    { "art": ["snow"], "count": 42, "size": [3, 9], "speed": [12, 34], "sway": 26, "opacity": [25, 75] },
+    { "art": ["snow"], "count": 8, "size": [8, 14], "speed": [26, 46], "sway": 30, "opacity": [50, 85], "front": true }
+  ],
+  "pieces": [
+    { "art": "hat", "place": "logo", "size": 21 },
+    { "art": "bulbs-glow", "place": "topbar", "size": 30, "motion": "glow" },
+    { "art": "bulbs", "place": "topbar", "size": 30 },
+    { "art": "halo", "place": "sidebar", "size": 236, "spread": 380, "y": 28, "motion": "glow" },
+    { "art": "lamplight", "place": "sidebar", "size": 236, "motion": "glow" },
+    { "art": "lamp", "place": "sidebar", "size": 236 },
+    { "art": "snowman", "place": "sidebar", "size": 236, "motion": "sway", "tap": true },
+    { "art": "lampshine", "place": "sidebar", "size": 236, "motion": "glow" },
+    { "art": "street", "place": "ground", "size": 190, "repeat": true, "opacity": 65 },
+    { "art": "drift", "place": "window-top-right", "size": 180, "x": 85, "y": 31 }
+  ],
+  "passers": [
+    { "art": "sleigh", "size": 80, "seconds": [18, 26], "every": [60, 180], "top": [10, 45] }
+  ]
+}

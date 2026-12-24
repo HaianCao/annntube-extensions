@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "snowy-noel",
+  "name": "Snowy Noel",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "theme",
+  "description": "Christmas Eve in an old town: street lamps, lit windows, and a drift of snow on the corner of the window.",
+  "tags": ["theme", "dark", "christmas", "noel", "winter", "snow", "cozy"],
+  "media_types": [],
+  "color_scheme": "dark",
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "theme": "theme.json",
+    "decor": "decor.json",
+    "icon": "icon.svg"
+  }
+}

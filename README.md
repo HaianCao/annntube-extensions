@@ -46,6 +46,7 @@ themselves unless one asks for a new permission.
 | | |
 |---|---|
 | **Dracula Studio** | A dark theme in purple and cyan |
+| **Snowy Noel** | A Christmas theme: a warm street lamp in a snowy night |
 | **日本語** | The whole interface in Japanese |
 
 ## Safe to add
