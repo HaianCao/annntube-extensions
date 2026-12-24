@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.9
+- Texts for the guide's steps about following a channel and Watch Later.
+
 ## v0.2.8
 - Texts for a library folder that is not there, and for a title that could not be saved when adding a video, for sources that open by link only, for the effects of themes and the themes of extensions in Settings, for Watch later and what you follow, and a shorter hint for adding videos.
 
