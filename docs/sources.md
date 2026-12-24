@@ -132,6 +132,7 @@ async function search(query, { limit }) {
 ```
 
 - Types: `text`, `secret` (a key or token: never shown again once saved, no default), `number` (with optional whole-number `min` / `max`), `toggle`, `select` (1–50 `options`).
+- The extension's own `description` is one string, in English; `description_i18n` next to it holds the same in other languages, by language code: `{ "vi": "…", "zh-CN": "…" }`, 200 characters at most each. The app shows the user's language when it is there.
 - `label`, `description` and option labels are one string or one per language code; the app shows the user's language, else `en`, else the first.
 - Keys are 1–32 characters of `a-z`, `0-9` and `_`; at most 20 fields. `npm run build` checks all of this.
 - A field the user never set reads as its `default`, else `""` (text, secret), `false` (toggle) or `undefined`.

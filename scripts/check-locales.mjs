@@ -5,6 +5,8 @@
 // - a key the app does not have fails (a typo, or a string the app dropped);
 // - a translation whose {placeholders} differ from the English fails, since
 //   the app would show a raw {name} or leave a value out;
+// - a text left the same as the English is listed, to look at: some words are
+//   the same in both languages, others were forgotten;
 // - what is not translated yet is listed: the app shows English there.
 //
 //   node scripts/check-locales.mjs            # summary
@@ -36,6 +38,9 @@ const RELEASED = new Set([
   "source.local",
 ]);
 
+// Names, which no language translates.
+const SAME_EVERYWHERE = new Set(["theme.annn-studio"]);
+
 let failed = false;
 for (const dir of fs.readdirSync(extDir).sort()) {
   const manifestPath = path.join(extDir, dir, "manifest.json");
@@ -62,6 +67,8 @@ for (const dir of fs.readdirSync(extDir).sort()) {
     console.log(`  ${missing.length} not translated yet (shown in English)${showMissing ? ":" : "; --missing lists them"}`);
     if (showMissing) for (const k of missing) console.log(`    "${k}": ${JSON.stringify(strings[k])}`);
   }
+  const same = keys.filter((k) => dict[k] === strings[k] && !SAME_EVERYWHERE.has(k));
+  if (same.length) console.log(`  the same as the English: ${same.map((k) => `${k} (${strings[k]})`).join(", ")}`);
   failed ||= errors.length > 0;
 }
 if (failed) process.exit(1);

@@ -555,6 +555,16 @@ function validatePackage(dirName, baseDir = extDir) {
   if (!author || author.length > 48) throw new Error(`${dirName}: invalid author`);
   const description = String(m.description ?? "").trim();
   if (!description || description.length > 200) throw new Error(`${dirName}: invalid description`);
+  // The same in other languages, by language code.
+  const description_i18n = m.description_i18n ?? {};
+  if (typeof description_i18n !== "object" || Array.isArray(description_i18n) || Object.keys(description_i18n).length > 50) {
+    throw new Error(`${dirName}: description_i18n must be one text per language code`);
+  }
+  for (const [lang, d] of Object.entries(description_i18n)) {
+    if (!/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(lang) || typeof d !== "string" || !d.trim() || [...d].length > 200) {
+      throw new Error(`${dirName}: invalid description_i18n for '${lang}' (1–200 characters)`);
+    }
+  }
 
   const kind = String(m.kind ?? "source").trim();
   if (!VALID_KINDS.has(kind)) {
@@ -714,6 +724,7 @@ function validatePackage(dirName, baseDir = extDir) {
     homepage,
     kind,
     description,
+    ...(Object.keys(description_i18n).length > 0 ? { description_i18n } : {}),
     tags,
     media_types,
     color_scheme,
