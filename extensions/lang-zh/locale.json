@@ -20,7 +20,7 @@
     "app.crashedDesc": "你的视频和数据没有受到影响。重新加载即可继续。",
     "app.dropSub": "文件会安全地复制到你的 AnnnTube 媒体库文件夹",
     "app.dropTitle": "将媒体文件拖放到这里",
-    "app.ffmpegMissing": "未找到 ffmpeg / ffprobe，缩略图和 AV1 压缩已停用。请将 FFmpeg 安装到 PATH，或放在应用旁边。",
+    "app.ffmpegMissing": "未找到 ffmpeg，缩略图和 AV1 压缩已停用。请将 FFmpeg 安装到 PATH，或放在应用旁边。",
     "app.importFiles": "选择要复制到媒体库的视频文件",
     "app.onlineVideo": "在线视频",
     "app.reload": "重新加载",

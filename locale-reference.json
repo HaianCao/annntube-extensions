@@ -20,7 +20,7 @@
     "app.crashedDesc": "Your videos and data are not affected. Reload to go on.",
     "app.dropSub": "Files will be safely copied into your AnnnTube library folder",
     "app.dropTitle": "Drop media files here",
-    "app.ffmpegMissing": "ffmpeg / ffprobe not found — thumbnails and AV1 compression are disabled. Install FFmpeg to PATH or place it beside the app.",
+    "app.ffmpegMissing": "ffmpeg not found — thumbnails and AV1 compression are disabled. Install FFmpeg to PATH or place it beside the app.",
     "app.importFiles": "Choose video files to copy into the library",
     "app.onlineVideo": "Online video",
     "app.reload": "Reload",

@@ -20,7 +20,7 @@
     "app.crashedDesc": "動画とデータに影響はありません。再読み込みして続けてください。",
     "app.dropSub": "ファイルは AnnnTube のライブラリフォルダに安全にコピーされます",
     "app.dropTitle": "メディアファイルをここにドロップ",
-    "app.ffmpegMissing": "ffmpeg / ffprobe が見つかりません — サムネイルと AV1 圧縮は無効です。FFmpeg を PATH に入れるか、アプリと同じフォルダに置いてください。",
+    "app.ffmpegMissing": "ffmpeg が見つかりません — サムネイルと AV1 圧縮は無効です。FFmpeg を PATH に入れるか、アプリと同じフォルダに置いてください。",
     "app.importFiles": "ライブラリにコピーする動画ファイルを選択",
     "app.onlineVideo": "オンライン動画",
     "app.reload": "再読み込み",

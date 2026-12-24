@@ -78,10 +78,11 @@ function picture(base, list, width, path) {
   return best ? best.fileUrl || abs(base, best.path) : abs(base, path);
 }
 
-/** Pictures as wide as a card; some servers add a square one for podcasts. */
+/** Pictures about as wide as a card on a sharp screen: 1280 ones take four
+ * times the memory. Some servers add a square one for podcasts. */
 function thumbnail(base, v) {
   const wide = (v.thumbnails || []).filter((p) => !(p.width <= p.height));
-  return picture(base, wide.length ? wide : v.thumbnails, 1280, v.previewPath || v.thumbnailPath);
+  return picture(base, wide.length ? wide : v.thumbnails, 900, v.previewPath || v.thumbnailPath);
 }
 
 /** A video of the API as an item of search(), feed(), related() and collection(). */

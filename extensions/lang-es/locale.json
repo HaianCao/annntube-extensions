@@ -20,7 +20,7 @@
     "app.crashedDesc": "Tus vídeos y datos no se han visto afectados. Recarga para continuar.",
     "app.dropSub": "Los archivos se copiarán a tu carpeta de la biblioteca de AnnnTube",
     "app.dropTitle": "Suelta aquí los archivos multimedia",
-    "app.ffmpegMissing": "No se encuentra ffmpeg / ffprobe: las miniaturas y la compresión AV1 están desactivadas. Instala FFmpeg en el PATH o colócalo junto a la app.",
+    "app.ffmpegMissing": "No se encuentra ffmpeg: las miniaturas y la compresión AV1 están desactivadas. Instala FFmpeg en el PATH o colócalo junto a la app.",
     "app.importFiles": "Elige los archivos de vídeo que quieres copiar a la biblioteca",
     "app.onlineVideo": "Vídeo en línea",
     "app.reload": "Recargar",
