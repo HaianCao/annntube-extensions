@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "lang-ko",
+  "name": "Korean (한국어)",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "language",
+  "description": "Korean (한국어) community interface translation pack for AnnnTube.",
+  "tags": [
+    "language",
+    "korean",
+    "i18n",
+    "ko"
+  ],
+  "media_types": [],
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg",
+    "language": "locale.json"
+  }
+}

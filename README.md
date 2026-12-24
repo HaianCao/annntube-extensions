@@ -55,6 +55,7 @@ themselves unless one asks for a new permission.
 | **Snowy Noel** | A Christmas theme: a warm street lamp in a snowy night |
 | **Tết** | The Vietnamese New Year: Lạc birds, the bronze drum, peach blossom and a village with its New Year's poles |
 | **日本語** | The whole interface in Japanese |
+| **한국어** | The whole interface in Korean |
 
 ## Safe to add
 
