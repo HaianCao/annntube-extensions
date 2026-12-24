@@ -504,6 +504,7 @@ function readDecor(pkgDir, rel, dirName) {
   const pieces = list("pieces", 12);
   for (const p of pieces) {
     use(p.art);
+    if (String(p.place).startsWith("window-") && pieces.filter((x) => x.place === p.place).length > 1) fail("one picture for each corner of the window");
     if (!DECOR_PLACES.has(p.place)) fail(`unknown place '${p.place}'`);
     if (!DECOR_MOTIONS.has(p.motion ?? "none")) fail(`unknown motion '${p.motion}'`);
     within("piece size", p.size, 4, ["logo", "topbar"].includes(p.place) ? 32 : 240);
