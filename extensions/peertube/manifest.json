@@ -8,10 +8,10 @@
   "license": "GPL-3.0",
   "homepage": "https://joinpeertube.org",
   "kind": "source",
-  "description": "Watch videos from PeerTube, the free and federated video platform. Pick an instance in Settings. An example of every hook a JS source can have.",
-  "tags": ["video", "open-source", "federated", "js", "example"],
+  "description": "Videos about making, learning, open source and animation from PeerTube, the free network of video sites without ads.",
+  "tags": ["video", "open-source", "federated", "learning", "js"],
   "media_types": ["video"],
-  "domains": ["video.blender.org", "tilvids.com", "diode.zone", "makertube.net"],
+  "domains": ["makertube.net", "tilvids.com", "video.blender.org", "diode.zone", "video.infosec.exchange"],
   "permissions": ["network"],
   "settings": [
     {
@@ -22,21 +22,23 @@
         "en": "The PeerTube server to search and fill Home from. Links of any of them play.",
         "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được."
       },
-      "default": "video.blender.org",
+      "default": "all",
       "options": [
+        { "value": "all", "label": { "en": "Several at once", "vi": "Nhiều máy chủ cùng lúc" } },
         { "value": "video.blender.org", "label": "video.blender.org — Blender" },
         { "value": "tilvids.com", "label": "tilvids.com — learning, tech" },
         { "value": "diode.zone", "label": "diode.zone — electronics, making" },
-        { "value": "makertube.net", "label": "makertube.net — makers, DIY" }
+        { "value": "makertube.net", "label": "makertube.net — makers, DIY" },
+        { "value": "video.infosec.exchange", "label": "video.infosec.exchange — security" }
       ]
     },
     {
       "key": "feed_sort",
       "type": "select",
       "label": { "en": "Home shows", "vi": "Trang chủ hiện" },
-      "default": "-trending",
+      "default": "-hot",
       "options": [
-        { "value": "-trending", "label": { "en": "Trending", "vi": "Thịnh hành" } },
+        { "value": "-hot", "label": { "en": "Popular now", "vi": "Đang được xem nhiều" } },
         { "value": "-publishedAt", "label": { "en": "Newest", "vi": "Mới nhất" } },
         { "value": "-views", "label": { "en": "Most viewed", "vi": "Xem nhiều nhất" } }
       ]

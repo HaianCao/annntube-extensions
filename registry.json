@@ -905,6 +905,163 @@
   },
   {
     "schema_version": 1,
+    "min_app_version": "0.2.1",
+    "id": "peertube",
+    "name": "PeerTube",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://joinpeertube.org",
+    "kind": "source",
+    "description": "Videos about making, learning, open source and animation from PeerTube, the free network of video sites without ads.",
+    "tags": [
+      "video",
+      "open-source",
+      "federated",
+      "learning",
+      "js"
+    ],
+    "media_types": [
+      "video"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "makertube.net",
+      "tilvids.com",
+      "video.blender.org",
+      "diode.zone",
+      "video.infosec.exchange"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#211f20\"/><path d=\"M20 12v20l15-10z\" fill=\"#f2690d\"/><path d=\"M20 32v20l15-10z\" fill=\"#a1a1a1\"/><path d=\"M35 22v20l15-10z\" fill=\"#f1f1f1\"/></svg>",
+    "readme": "## PeerTube\n\nWatch videos from [PeerTube](https://joinpeertube.org), the free, federated video platform.\n\n- Search and Home (popular now, newest or most viewed) over four servers at once, what to watch next\n- Channels and playlists open as lists in the app\n- Plays the instance's own files or HLS stream, with subtitles; no yt-dlp needed\n- Pick one server only (diode.zone too), Home's order, the highest quality and whether to show sensitive videos in **Settings**\n\nIt reaches only the servers it lists in Settings, and shows only videos they host themselves.",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/peertube/main.js",
+    "main_sha256": "eb49d9bb32be5b5e15541b8903db79b343343c1d910134e8ae0a7b8bd19d7d56",
+    "permissions": [
+      "network"
+    ],
+    "hosts": [],
+    "settings": [
+      {
+        "key": "instance",
+        "type": "select",
+        "label": {
+          "en": "Instance",
+          "vi": "Máy chủ"
+        },
+        "description": {
+          "en": "The PeerTube server to search and fill Home from. Links of any of them play.",
+          "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được."
+        },
+        "default": "all",
+        "options": [
+          {
+            "value": "all",
+            "label": {
+              "en": "Several at once",
+              "vi": "Nhiều máy chủ cùng lúc"
+            }
+          },
+          {
+            "value": "video.blender.org",
+            "label": "video.blender.org — Blender"
+          },
+          {
+            "value": "tilvids.com",
+            "label": "tilvids.com — learning, tech"
+          },
+          {
+            "value": "diode.zone",
+            "label": "diode.zone — electronics, making"
+          },
+          {
+            "value": "makertube.net",
+            "label": "makertube.net — makers, DIY"
+          },
+          {
+            "value": "video.infosec.exchange",
+            "label": "video.infosec.exchange — security"
+          }
+        ]
+      },
+      {
+        "key": "feed_sort",
+        "type": "select",
+        "label": {
+          "en": "Home shows",
+          "vi": "Trang chủ hiện"
+        },
+        "default": "-hot",
+        "options": [
+          {
+            "value": "-hot",
+            "label": {
+              "en": "Popular now",
+              "vi": "Đang được xem nhiều"
+            }
+          },
+          {
+            "value": "-publishedAt",
+            "label": {
+              "en": "Newest",
+              "vi": "Mới nhất"
+            }
+          },
+          {
+            "value": "-views",
+            "label": {
+              "en": "Most viewed",
+              "vi": "Xem nhiều nhất"
+            }
+          }
+        ]
+      },
+      {
+        "key": "max_quality",
+        "type": "select",
+        "label": {
+          "en": "Highest quality",
+          "vi": "Chất lượng cao nhất"
+        },
+        "default": "1080",
+        "options": [
+          {
+            "value": "2160",
+            "label": "2160p"
+          },
+          {
+            "value": "1080",
+            "label": "1080p"
+          },
+          {
+            "value": "720",
+            "label": "720p"
+          },
+          {
+            "value": "480",
+            "label": "480p"
+          }
+        ]
+      },
+      {
+        "key": "show_nsfw",
+        "type": "toggle",
+        "label": {
+          "en": "Show sensitive videos",
+          "vi": "Hiện video nhạy cảm"
+        },
+        "default": false
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
     "min_app_version": "0.1.0",
     "id": "snowy-noel",
     "name": "Snowy Noel",

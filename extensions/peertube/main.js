@@ -1,4 +1,4 @@
-// PeerTube — an example JS source for AnnnTube.
+// PeerTube — a JS source for AnnnTube, and the example to start your own from.
 //
 // It shows every hook a source can have, on a site with an open API and no
 // key: search, feed (Home), related (what to watch next), searchCollections
@@ -6,19 +6,25 @@
 // user's settings (annn.settings), parallel requests (annn.http.requestAll)
 // and URL / URLSearchParams.
 //
-// PeerTube is many servers ("instances"). The user picks one in the
-// extension's Settings tab; every instance the extension may reach is listed
-// in `domains` in manifest.json, because a script can only talk to those.
-// Results stay on the chosen instance (searchTarget=local, isLocal=true), so
-// every link the app gets back is on a declared domain and plays here.
+// PeerTube is many servers ("instances"). Search and Home ask all of those
+// below, or the one the user picks in the extension's Settings tab (diode.zone
+// only there: it often answers too late to wait for). Every instance is also
+// listed in `domains` in manifest.json, because a script can only talk to
+// those. Results stay on the instance asked (searchTarget=local, isLocal=true),
+// so every link the app gets back is on a declared domain and plays here.
 
+const INSTANCES = ["makertube.net", "tilvids.com", "video.blender.org", "video.infosec.exchange"];
+
+const WAIT_MS = 6000; // One slow instance does not hold up the others for longer.
 const PAGE = 25; // PeerTube returns at most 100 a request; 25 keeps calls quick.
 
 // ---------- settings ----------
 
-function instance() {
+/** The instances to ask, as URLs: all, or the one picked in Settings. */
+function instances() {
   // The default comes from manifest.json when the user never changed it.
-  return "https://" + (annn.settings.get("instance") || "video.blender.org");
+  const picked = annn.settings.get("instance") || "all";
+  return (picked === "all" ? INSTANCES : [picked]).map((host) => "https://" + host);
 }
 
 /** Query parameters every listing shares: hide NSFW unless the user allows it. */
@@ -37,12 +43,15 @@ function api(base, path, params) {
   return annn.http.getJson(u.href, { headers: { Accept: "application/json" } });
 }
 
-/** Several API paths at once (up to 6 in parallel); failed ones give null. */
+/** Several API paths of one instance at once; failed ones give null. */
 function apiAll(base, paths) {
-  const res = annn.http.requestAll(
-    paths.map((p) => ({ url: new URL(p, base).href, headers: { Accept: "application/json" } })),
-  );
-  return res.map((r) => {
+  return getAll(paths.map((p) => new URL(p, base).href));
+}
+
+/** Several addresses at once (up to 6 in parallel); failed ones give null, and
+ * so do those that take longer than `timeoutMs`. */
+function getAll(urls, timeoutMs) {
+  return annn.http.requestAll(urls.map((url) => ({ url, timeoutMs, headers: { Accept: "application/json" } }))).map((r) => {
     if (r.status < 200 || r.status >= 300) {
       annn.log("request failed", r.status, r.error || "");
       return null;
@@ -61,6 +70,20 @@ function abs(base, path) {
   return path ? new URL(path, base).href : undefined;
 }
 
+/** The address of the largest picture up to `width`. Newer servers list every
+ * size with a `fileUrl`; older ones give one `path`. */
+function picture(base, list, width, path) {
+  const all = (list || []).filter((p) => p.fileUrl || p.path).sort((a, b) => a.width - b.width);
+  const best = all.filter((p) => p.width <= width).pop() || all[0];
+  return best ? best.fileUrl || abs(base, best.path) : abs(base, path);
+}
+
+/** Pictures as wide as a card; some servers add a square one for podcasts. */
+function thumbnail(base, v) {
+  const wide = (v.thumbnails || []).filter((p) => !(p.width <= p.height));
+  return picture(base, wide.length ? wide : v.thumbnails, 1280, v.previewPath || v.thumbnailPath);
+}
+
 /** A video of the API as an item of search(), feed(), related() and collection(). */
 function toItem(base, v) {
   const channel = v.channel || {};
@@ -68,7 +91,7 @@ function toItem(base, v) {
     id: v.uuid,
     title: v.name,
     url: v.url || abs(base, "/w/" + v.shortUUID),
-    thumbnail: abs(base, v.previewPath || v.thumbnailPath),
+    thumbnail: thumbnail(base, v),
     duration: v.duration || 0,
     uploader: channel.displayName || (v.account && v.account.displayName),
     tags: v.tags || [],
@@ -90,7 +113,7 @@ function toPlaylistItem(base, p) {
   return {
     title: p.displayName,
     url: p.url,
-    thumbnail: abs(base, p.thumbnailPath),
+    thumbnail: thumbnail(base, p),
     uploader: p.ownerAccount && p.ownerAccount.displayName,
     kind: "playlist",
     itemCount: p.videosLength,
@@ -98,11 +121,10 @@ function toPlaylistItem(base, p) {
 }
 
 function toChannelItem(base, c) {
-  const avatar = (c.avatars || []).slice().sort((a, b) => b.width - a.width)[0];
   return {
     title: c.displayName,
     url: c.url,
-    thumbnail: abs(base, avatar && avatar.path),
+    thumbnail: picture(base, c.avatars, 600),
     kind: "channel",
     channelFollowers: c.followersCount,
   };
@@ -123,27 +145,49 @@ function parseLink(url) {
 
 // ---------- hooks ----------
 
-async function search(query, { limit = 18, offset = 0 } = {}) {
-  const base = instance();
-  const r = api(
-    base,
-    "/api/v1/search/videos",
-    listParams({ search: query, start: offset, count: Math.min(limit, PAGE), searchTarget: "local", sort: "-match" }),
-  );
-  return (r.data || []).map((v) => toItem(base, v));
+/** The same path on every instance asked: [{ base, data, total }]. An instance
+ * that is down or slow is left out; only when all are is it an error. */
+function askInstances(path) {
+  const bases = instances();
+  const answers = getAll(bases.map((base) => base + path), WAIT_MS)
+    .map((r, i) => r && { base: bases[i], data: r.data || [], total: r.total || 0 })
+    .filter(Boolean);
+  if (answers.length === 0) throw new Error("The PeerTube servers did not answer");
+  return answers;
 }
 
-// Home: the instance's own picks, in the order the user chose in Settings.
-// The cursor is just the next offset; no cursor ends the feed.
+/** One of each list in turn, so no instance fills the page. */
+function inTurns(lists) {
+  const out = [];
+  for (let i = 0; i < Math.max(0, ...lists.map((l) => l.length)); i++) {
+    for (const l of lists) if (l[i]) out.push(l[i]);
+  }
+  return out;
+}
+
+/** How many to ask each instance for, and from where, for a page of all. */
+function share(limit, offset) {
+  const n = instances().length;
+  return { count: Math.min(Math.ceil(limit / n), PAGE), start: Math.ceil(offset / n) };
+}
+
+async function search(query, { limit = 18, offset = 0 } = {}) {
+  const found = askInstances(
+    "/api/v1/search/videos?" + listParams({ search: query, ...share(limit, offset), searchTarget: "local", sort: "-match" }),
+  );
+  return inTurns(found.map((r) => r.data.map((v) => toItem(r.base, v)))).slice(0, limit);
+}
+
+// Home: the instances' own picks, in the order the user chose in Settings.
+// The cursor is just the next start on each instance; no cursor ends the feed.
 async function feed({ limit = 18, cursor } = {}) {
-  const base = instance();
   const start = Number(cursor) || 0;
-  const count = Math.min(limit, PAGE);
-  const sort = annn.settings.get("feed_sort") || "-trending";
-  const r = api(base, "/api/v1/videos", listParams({ start, count, sort, isLocal: "true" }));
-  const items = (r.data || []).map((v) => toItem(base, v));
-  const next = start + items.length;
-  return { items, cursor: items.length === count && next < (r.total || 0) ? String(next) : undefined };
+  const { count } = share(limit, 0);
+  const sort = annn.settings.get("feed_sort") || "-hot";
+  const found = askInstances("/api/v1/videos?" + listParams({ start, count, sort, isLocal: "true" }));
+  const items = inTurns(found.map((r) => r.data.map((v) => toItem(r.base, v))));
+  const more = found.some((r) => start + count < r.total);
+  return { items, cursor: more ? String(start + count) : undefined };
 }
 
 // What to watch next: videos sharing the tags of this one, and the rest of
@@ -152,7 +196,7 @@ async function related(url, { limit = 12 } = {}) {
   const { base, id } = parseLink(url);
   const v = api(base, "/api/v1/videos/" + id);
   const tags = (v.tags || []).slice(0, 5);
-  const byTags = listParams({ count: PAGE, isLocal: "true", sort: "-trending" });
+  const byTags = listParams({ count: PAGE, isLocal: "true", sort: "-hot" });
   for (const t of tags) byTags.append("tagsOneOf", t);
   const paths = ["/api/v1/videos?" + byTags];
   if (v.channel && v.channel.name) {
@@ -170,22 +214,19 @@ async function related(url, { limit = 12 } = {}) {
   return out.slice(0, limit);
 }
 
-// Channels and playlists for a search (or a Home topic), both at once.
+// Channels and playlists for a search (or a Home topic), all at once.
 async function searchCollections(query, { limit = 12, offset = 0 } = {}) {
-  const base = instance();
+  const bases = instances();
   // Half a page of each, from half the offset, so no page skips or repeats any.
-  const half = Math.min(Math.ceil(limit / 2), PAGE);
-  const q = new URLSearchParams({ search: query, start: Math.floor(offset / 2), count: half, searchTarget: "local" });
-  const [channels, playlists] = apiAll(base, ["/api/v1/search/video-channels?" + q, "/api/v1/search/video-playlists?" + q]);
-  const a = ((channels && channels.data) || []).map((c) => toChannelItem(base, c));
-  const b = ((playlists && playlists.data) || []).filter((p) => p.videosLength > 0).map((p) => toPlaylistItem(base, p));
-  // Taken in turns, so neither kind comes only after the other.
-  const items = [];
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    if (a[i]) items.push(a[i]);
-    if (b[i]) items.push(b[i]);
-  }
-  return items.slice(0, limit);
+  const q = new URLSearchParams({ search: query, ...share(Math.ceil(limit / 2), Math.floor(offset / 2)), searchTarget: "local" });
+  const kinds = ["video-channels", "video-playlists"];
+  const found = getAll(kinds.flatMap((k) => bases.map((b) => b + "/api/v1/search/" + k + "?" + q)), WAIT_MS);
+  const channels = found.slice(0, bases.length);
+  const playlists = found.slice(bases.length);
+  return inTurns([
+    inTurns(channels.map((r, i) => ((r && r.data) || []).map((c) => toChannelItem(bases[i], c)))),
+    inTurns(playlists.map((r, i) => ((r && r.data) || []).filter((p) => p.videosLength > 0).map((p) => toPlaylistItem(bases[i], p)))),
+  ]).slice(0, limit);
 }
 
 // A channel's or playlist's videos, `limit` from `offset`, with its name and
@@ -200,7 +241,7 @@ async function collection(url, { limit = 24, offset = 0 } = {}) {
     return {
       title: info && info.displayName,
       description: info && info.description,
-      thumbnail: info ? abs(base, info.thumbnailPath) : undefined,
+      thumbnail: info ? thumbnail(base, info) : undefined,
       itemCount: info && info.videosLength,
       // A playlist entry wraps its video; a removed video comes back as null.
       items: (videos.data || []).filter((e) => e.video).map((e) => toItem(base, e.video)),
@@ -210,11 +251,10 @@ async function collection(url, { limit = 24, offset = 0 } = {}) {
   page.set("sort", "-publishedAt");
   const [info, videos] = apiAll(base, ["/api/v1/" + kind + "/" + link.id, "/api/v1/" + kind + "/" + link.id + "/videos?" + page]);
   if (!videos) throw new Error("Could not load the channel");
-  const banner = info && (info.banners || []).slice().sort((a, b) => b.width - a.width)[0];
   return {
     title: info && info.displayName,
     description: info && info.description,
-    thumbnail: banner ? abs(base, banner.path) : undefined,
+    thumbnail: info ? picture(base, info.banners, 1920) : undefined,
     itemCount: videos.total,
     items: (videos.data || []).map((v) => toItem(base, v)),
   };

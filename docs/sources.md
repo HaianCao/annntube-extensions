@@ -6,7 +6,7 @@ A source is a folder under `extensions/` with a `manifest.json`, an `icon.svg`
 - **Declarative**: yt-dlp already knows the site. The manifest says how to use
   it, and there is no code. [`extensions/vimeo`](../extensions/vimeo) is a small one.
 - **Script**: `main.js` finds and opens the videos itself, in a sandbox.
-  [`examples/peertube`](../examples/peertube) shows every hook.
+  [`extensions/peertube`](../extensions/peertube) shows every hook.
 
 On this page: [what a manifest can say](#source-options) ·
 [scripts](#js-plugins) · [settings](#settings) · [the user's account](#the-users-account) ·
@@ -177,7 +177,7 @@ Rules:
 
 ## Writing one, step by step
 
-[`examples/peertube`](../examples/peertube) is a complete JS source to start from: every hook (search, Home's `feed`, `related`, channels and playlists through `searchCollections` and `collection`, `resolve` with subtitles), settings, `requestAll` and `URL`, commented. `npm test` checks the examples like the published extensions, but they are not in the registry.
+[`extensions/peertube`](../extensions/peertube) is a complete JS source to start from: every hook (search, Home's `feed`, `related`, channels and playlists through `searchCollections` and `collection`, `resolve` with subtitles), settings, `requestAll` and `URL`, commented.
 
 1. **Copy it** to `extensions/<your-id>/`, set `id` (the folder's name), `name`, `description`, `domains` and the `settings` you need, and rewrite `main.js` for your site. Keep what you do not need out: a hook you leave out falls back to the app's default.
 2. **Run it against the real site** with AnnnTube's runtime, from a checkout of the [AnnnTube repo](https://github.com/HaianCao/AnnnTube) next to this one. It checks the manifest, then calls every hook your script has as the app would, prints what each gave and fails on what the app would refuse (a link off your domains, a second page that repeats the first):

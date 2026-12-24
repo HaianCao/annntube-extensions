@@ -37,7 +37,8 @@ themselves unless one asks for a new permission.
 | **Facebook Watch** | by link | optional | Videos and Reels |
 | **Twitch** | by link | optional | Past streams and clips |
 | **Vimeo** | by link | optional | Films by their makers |
-| **Dailymotion** | by link | | Videos |
+| **Dailymotion** | ✓ | | Videos |
+| **PeerTube** | ✓ | | Making, learning and open source |
 
 "By link" means you paste a video's address into the search box.
 
@@ -63,7 +64,7 @@ themselves unless one asks for a new permission.
 | You want | You write | Start from |
 |---|---|---|
 | A site [yt-dlp knows](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) | One manifest, no code | [`extensions/vimeo`](extensions/vimeo) |
-| Any other site | A script with `search` and `resolve` | [`examples/peertube`](examples/peertube) |
+| Any other site | A script with `search` and `resolve` | [`extensions/peertube`](extensions/peertube) |
 | New colours | A list of colours | [`extensions/dracula`](extensions/dracula) |
 | Your language | The app's texts, translated | [`extensions/lang-ja`](extensions/lang-ja) |
 
