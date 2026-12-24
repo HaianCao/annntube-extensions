@@ -38,6 +38,7 @@ themselves unless one asks for a new permission.
 | **Twitch** | by link | optional | Past streams and clips |
 | **Vimeo** | by link | optional | Films by their makers |
 | **Dailymotion** | ✓ | | Videos |
+| **Podcasts** | ✓ | | Shows and episodes to listen to |
 | **TED** | ✓ | | Talks, with subtitles |
 | **PeerTube** | ✓ | | Making, learning and open source |
 | **NASA** | ✓ | | Space, rockets and the Earth |

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.2.1",
+  "id": "podcasts",
+  "name": "Podcasts",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://podcasts.apple.com",
+  "kind": "source",
+  "description": "Listen to podcasts from all over the world: what your country listens to, search by show or episode, and new episodes.",
+  "tags": ["audio", "podcast", "news", "stories", "js"],
+  "media_types": ["audio"],
+  "domains": ["podcasts.apple.com"],
+  "hosts": ["itunes.apple.com", "rss.marketingtools.apple.com"],
+  "permissions": ["network"],
+  "settings": [
+    {
+      "key": "country",
+      "type": "select",
+      "label": { "en": "Country", "vi": "Quốc gia" },
+      "description": { "en": "Whose shows Home and search bring.", "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào." },
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": { "en": "Same as this computer", "vi": "Theo máy tính" } },
+        { "value": "vn", "label": "Việt Nam" },
+        { "value": "us", "label": "United States" },
+        { "value": "gb", "label": "United Kingdom" },
+        { "value": "au", "label": "Australia" },
+        { "value": "jp", "label": "日本" },
+        { "value": "kr", "label": "대한민국" },
+        { "value": "tw", "label": "台灣" },
+        { "value": "fr", "label": "France" },
+        { "value": "de", "label": "Deutschland" },
+        { "value": "es", "label": "España" }
+      ]
+    }
+  ],
+  "contributes": { "main": "main.js", "readme": "README.md", "changelog": "CHANGELOG.md", "icon": "icon.svg" }
+}

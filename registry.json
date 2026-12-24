@@ -1106,6 +1106,114 @@
   },
   {
     "schema_version": 1,
+    "min_app_version": "0.2.1",
+    "id": "podcasts",
+    "name": "Podcasts",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://podcasts.apple.com",
+    "kind": "source",
+    "description": "Listen to podcasts from all over the world: what your country listens to, search by show or episode, and new episodes.",
+    "tags": [
+      "audio",
+      "podcast",
+      "news",
+      "stories",
+      "js"
+    ],
+    "media_types": [
+      "audio"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "podcasts.apple.com"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#6d3bd1\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M17 41a20 20 0 1 1 30 0\" opacity=\".55\"/><path d=\"M23 34a11 11 0 1 1 18 0\"/></g><circle cx=\"32\" cy=\"28\" r=\"5\" fill=\"#fff\"/><path d=\"M27 38a5 5 0 0 1 10 0l-1.500 12a3.500 3.500 0 0 1-7 0z\" fill=\"#fff\"/></svg>",
+    "readme": "## Podcasts\n\nListen to podcasts, found through Apple's open podcast directory.\n\n- Home shows new episodes of the shows most heard in your country; pick another one in **Settings**\n- Search by episode, or by show: a show opens as a list of its latest episodes, up to 200\n- Links from podcasts.apple.com play\n- No account. Episodes for subscribers only do not play\n\nThe sound comes from each show's own server, which sees your address as it would in any podcast app. It is not made by Apple.",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/podcasts/main.js",
+    "main_sha256": "20742373667ea70c38e93647dfeb2ac895ce63052619eb74e06d64fcb9296522",
+    "permissions": [
+      "network"
+    ],
+    "hosts": [
+      "itunes.apple.com",
+      "rss.marketingtools.apple.com"
+    ],
+    "settings": [
+      {
+        "key": "country",
+        "type": "select",
+        "label": {
+          "en": "Country",
+          "vi": "Quốc gia"
+        },
+        "description": {
+          "en": "Whose shows Home and search bring.",
+          "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào."
+        },
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": {
+              "en": "Same as this computer",
+              "vi": "Theo máy tính"
+            }
+          },
+          {
+            "value": "vn",
+            "label": "Việt Nam"
+          },
+          {
+            "value": "us",
+            "label": "United States"
+          },
+          {
+            "value": "gb",
+            "label": "United Kingdom"
+          },
+          {
+            "value": "au",
+            "label": "Australia"
+          },
+          {
+            "value": "jp",
+            "label": "日本"
+          },
+          {
+            "value": "kr",
+            "label": "대한민국"
+          },
+          {
+            "value": "tw",
+            "label": "台灣"
+          },
+          {
+            "value": "fr",
+            "label": "France"
+          },
+          {
+            "value": "de",
+            "label": "Deutschland"
+          },
+          {
+            "value": "es",
+            "label": "España"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
     "min_app_version": "0.1.0",
     "id": "snowy-noel",
     "name": "Snowy Noel",
