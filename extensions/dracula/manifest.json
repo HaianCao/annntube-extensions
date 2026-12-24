@@ -9,13 +9,7 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "theme",
   "description": "High-contrast purple & cyan dark palette inspired by Dracula.",
-  "description_i18n": {
-    "vi": "Bảng màu tối tương phản cao, tím và xanh lơ, lấy cảm hứng từ Dracula.",
-    "ja": "Dracula に着想を得た、紫とシアンの高コントラストなダークテーマ。",
-    "ko": "Dracula에서 영감을 받은 보라색과 청록색의 고대비 어두운 테마.",
-    "zh-CN": "受 Dracula 启发的高对比度深色主题，以紫色和青色为主。",
-    "es": "Paleta oscura de alto contraste, en morado y cian, inspirada en Dracula."
-  },
+  "description_i18n": { "vi": "Bảng màu tối tương phản cao, tím và xanh lơ, lấy cảm hứng từ Dracula." },
   "tags": [
     "theme",
     "dark",

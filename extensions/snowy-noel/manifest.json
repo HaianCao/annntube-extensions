@@ -9,13 +9,7 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "theme",
   "description": "Christmas Eve in an old town: street lamps, lit windows, and a drift of snow on the corner of the window.",
-  "description_i18n": {
-    "vi": "Đêm Giáng sinh ở phố cổ: đèn đường, cửa sổ sáng đèn và một đụn tuyết ở góc cửa sổ.",
-    "ja": "古い街のクリスマスイブ。街灯と明かりのともる窓、ウィンドウの隅に積もった雪。",
-    "ko": "오래된 마을의 크리스마스이브: 가로등, 불 켜진 창문, 창 모서리에 쌓인 눈.",
-    "zh-CN": "老城的平安夜：街灯、亮着灯的窗户，还有窗口一角的积雪。",
-    "es": "Nochebuena en un pueblo antiguo: farolas, ventanas iluminadas y nieve acumulada en la esquina de la ventana."
-  },
+  "description_i18n": { "vi": "Đêm Giáng sinh ở phố cổ: đèn đường, cửa sổ sáng đèn và một đụn tuyết ở góc cửa sổ." },
   "tags": ["theme", "dark", "christmas", "noel", "winter", "snow", "cozy"],
   "media_types": [],
   "color_scheme": "dark",

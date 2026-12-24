@@ -11,11 +11,7 @@
     "kind": "source",
     "description": "Music that artists put up themselves: what is played most, artists and playlists.",
     "description_i18n": {
-      "vi": "Nhạc do chính nghệ sĩ đăng: bài được nghe nhiều nhất, nghệ sĩ và danh sách phát.",
-      "ja": "アーティスト自身が公開した音楽。よく聴かれている曲、アーティスト、プレイリスト。",
-      "ko": "아티스트가 직접 올린 음악: 가장 많이 재생된 곡, 아티스트, 재생목록.",
-      "zh-CN": "由音乐人自己发布的音乐：热门曲目、音乐人和播放列表。",
-      "es": "Música publicada por los propios artistas: lo más escuchado, artistas y listas."
+      "vi": "Nhạc do chính nghệ sĩ đăng: bài được nghe nhiều nhất, nghệ sĩ và danh sách phát."
     },
     "tags": [
       "audio",
@@ -52,11 +48,7 @@
         "type": "select",
         "label": {
           "en": "Kind of music on Home",
-          "vi": "Thể loại ở Trang chủ",
-          "ja": "ホームの音楽ジャンル",
-          "ko": "홈의 음악 장르",
-          "zh-CN": "首页的音乐类型",
-          "es": "Género musical en Inicio"
+          "vi": "Thể loại ở Trang chủ"
         },
         "default": "all",
         "options": [
@@ -64,22 +56,14 @@
             "value": "all",
             "label": {
               "en": "All",
-              "vi": "Tất cả",
-              "ja": "すべて",
-              "ko": "전체",
-              "zh-CN": "全部",
-              "es": "Todos"
+              "vi": "Tất cả"
             }
           },
           {
             "value": "Electronic",
             "label": {
               "en": "Electronic",
-              "vi": "Điện tử",
-              "ja": "エレクトロニック",
-              "ko": "일렉트로닉",
-              "zh-CN": "电子",
-              "es": "Electrónica"
+              "vi": "Điện tử"
             }
           },
           {
@@ -122,11 +106,7 @@
             "value": "Classical",
             "label": {
               "en": "Classical",
-              "vi": "Cổ điển",
-              "ja": "クラシック",
-              "ko": "클래식",
-              "zh-CN": "古典",
-              "es": "Clásica"
+              "vi": "Cổ điển"
             }
           }
         ]
@@ -136,11 +116,7 @@
         "type": "select",
         "label": {
           "en": "Played most",
-          "vi": "Nghe nhiều nhất",
-          "ja": "よく聴かれている曲の期間",
-          "ko": "많이 재생된 기간",
-          "zh-CN": "热门时段",
-          "es": "Lo más escuchado"
+          "vi": "Nghe nhiều nhất"
         },
         "default": "week",
         "options": [
@@ -148,33 +124,21 @@
             "value": "week",
             "label": {
               "en": "This week",
-              "vi": "Tuần này",
-              "ja": "今週",
-              "ko": "이번 주",
-              "zh-CN": "本周",
-              "es": "Esta semana"
+              "vi": "Tuần này"
             }
           },
           {
             "value": "month",
             "label": {
               "en": "This month",
-              "vi": "Tháng này",
-              "ja": "今月",
-              "ko": "이번 달",
-              "zh-CN": "本月",
-              "es": "Este mes"
+              "vi": "Tháng này"
             }
           },
           {
             "value": "allTime",
             "label": {
               "en": "Of all time",
-              "vi": "Từ trước đến nay",
-              "ja": "全期間",
-              "ko": "전체 기간",
-              "zh-CN": "历史总计",
-              "es": "De siempre"
+              "vi": "Từ trước đến nay"
             }
           }
         ]
@@ -193,11 +157,7 @@
     "kind": "source",
     "description": "Search, stream, and download videos and anime from Bilibili, with your own recommendations once signed in.",
     "description_i18n": {
-      "vi": "Tìm, xem và tải video, anime từ Bilibili, có gợi ý riêng của bạn khi đã đăng nhập.",
-      "ja": "Bilibili の動画やアニメを検索、再生、ダウンロード。サインインすると自分向けのおすすめも表示されます。",
-      "ko": "Bilibili의 동영상과 애니메이션을 검색하고 재생하고 다운로드합니다. 로그인하면 맞춤 추천도 볼 수 있습니다.",
-      "zh-CN": "搜索、播放和下载 Bilibili 的视频与动画，登录后还能看到为你推荐的内容。",
-      "es": "Busca, reproduce y descarga vídeos y anime de Bilibili, con tus propias recomendaciones al iniciar sesión."
+      "vi": "Tìm, xem và tải video, anime từ Bilibili, có gợi ý riêng của bạn khi đã đăng nhập."
     },
     "tags": [
       "anime",
@@ -246,11 +206,7 @@
     "kind": "source",
     "description": "Search, stream, and download videos from Dailymotion.",
     "description_i18n": {
-      "vi": "Tìm, xem và tải video từ Dailymotion.",
-      "ja": "Dailymotion の動画を検索、再生、ダウンロード。",
-      "ko": "Dailymotion의 동영상을 검색하고 재생하고 다운로드합니다.",
-      "zh-CN": "搜索、播放和下载 Dailymotion 的视频。",
-      "es": "Busca, reproduce y descarga vídeos de Dailymotion."
+      "vi": "Tìm, xem và tải video từ Dailymotion."
     },
     "tags": [
       "video",
@@ -293,11 +249,7 @@
     "kind": "theme",
     "description": "High-contrast purple & cyan dark palette inspired by Dracula.",
     "description_i18n": {
-      "vi": "Bảng màu tối tương phản cao, tím và xanh lơ, lấy cảm hứng từ Dracula.",
-      "ja": "Dracula に着想を得た、紫とシアンの高コントラストなダークテーマ。",
-      "ko": "Dracula에서 영감을 받은 보라색과 청록색의 고대비 어두운 테마.",
-      "zh-CN": "受 Dracula 启发的高对比度深色主题，以紫色和青色为主。",
-      "es": "Paleta oscura de alto contraste, en morado y cian, inspirada en Dracula."
+      "vi": "Bảng màu tối tương phản cao, tím và xanh lơ, lấy cảm hứng từ Dracula."
     },
     "tags": [
       "theme",
@@ -344,11 +296,7 @@
     "kind": "source",
     "description": "Stream and download public or signed-in videos and Reels from Facebook.",
     "description_i18n": {
-      "vi": "Xem và tải video, Reels công khai hoặc cần đăng nhập từ Facebook.",
-      "ja": "Facebook の公開動画やサインインが必要な動画、リールを再生、ダウンロード。",
-      "ko": "Facebook의 공개 동영상이나 로그인이 필요한 동영상, 릴스를 재생하고 다운로드합니다.",
-      "zh-CN": "播放和下载 Facebook 上公开的或需要登录的视频与 Reels。",
-      "es": "Reproduce y descarga vídeos y Reels de Facebook, públicos o con tu sesión iniciada."
+      "vi": "Xem và tải video, Reels công khai hoặc cần đăng nhập từ Facebook."
     },
     "tags": [
       "video",
@@ -392,11 +340,7 @@
     "kind": "source",
     "description": "Search and stream public-domain films, documentaries and old TV from archive.org. Runs as a JS plugin, no yt-dlp needed to play.",
     "description_i18n": {
-      "vi": "Tìm và xem phim, phim tài liệu và chương trình truyền hình cũ thuộc phạm vi công cộng từ archive.org.",
-      "ja": "archive.org にあるパブリックドメインの映画、ドキュメンタリー、昔のテレビ番組を検索、再生。",
-      "ko": "archive.org에 있는 퍼블릭 도메인 영화, 다큐멘터리, 옛 TV 프로그램을 검색하고 재생합니다.",
-      "zh-CN": "搜索和播放 archive.org 上公有领域的电影、纪录片和老电视节目。",
-      "es": "Busca y reproduce películas, documentales y televisión antigua de dominio público de archive.org."
+      "vi": "Tìm và xem phim, phim tài liệu và chương trình truyền hình cũ thuộc phạm vi công cộng từ archive.org."
     },
     "tags": [
       "video",
@@ -440,11 +384,7 @@
     "kind": "language",
     "description": "Spanish (Español) community interface translation pack for AnnnTube.",
     "description_i18n": {
-      "vi": "Bản dịch giao diện AnnnTube sang tiếng Tây Ban Nha.",
-      "ja": "AnnnTube の画面をスペイン語にする言語パック。",
-      "ko": "AnnnTube 화면을 스페인어로 바꾸는 언어 팩.",
-      "zh-CN": "AnnnTube 界面的西班牙语语言包。",
-      "es": "Traducción al español de la interfaz de AnnnTube."
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Tây Ban Nha."
     },
     "tags": [
       "language",
@@ -1114,11 +1054,7 @@
     "kind": "language",
     "description": "Japanese (日本語) community interface translation pack for AnnnTube.",
     "description_i18n": {
-      "vi": "Bản dịch giao diện AnnnTube sang tiếng Nhật.",
-      "ja": "AnnnTube の画面を日本語にする言語パック。",
-      "ko": "AnnnTube 화면을 일본어로 바꾸는 언어 팩.",
-      "zh-CN": "AnnnTube 界面的日语语言包。",
-      "es": "Traducción al japonés de la interfaz de AnnnTube."
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Nhật."
     },
     "tags": [
       "language",
@@ -1797,11 +1733,7 @@
     "kind": "language",
     "description": "Korean (한국어) community interface translation pack for AnnnTube.",
     "description_i18n": {
-      "vi": "Bản dịch giao diện AnnnTube sang tiếng Hàn.",
-      "ja": "AnnnTube の画面を韓国語にする言語パック。",
-      "ko": "AnnnTube 화면을 한국어로 바꾸는 언어 팩.",
-      "zh-CN": "AnnnTube 界面的韩语语言包。",
-      "es": "Traducción al coreano de la interfaz de AnnnTube."
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Hàn."
     },
     "tags": [
       "language",
@@ -2471,11 +2403,7 @@
     "kind": "language",
     "description": "Simplified Chinese (简体中文) community interface translation pack for AnnnTube.",
     "description_i18n": {
-      "vi": "Bản dịch giao diện AnnnTube sang tiếng Trung giản thể.",
-      "ja": "AnnnTube の画面を簡体字中国語にする言語パック。",
-      "ko": "AnnnTube 화면을 중국어 간체로 바꾸는 언어 팩.",
-      "zh-CN": "AnnnTube 界面的简体中文语言包。",
-      "es": "Traducción al chino simplificado de la interfaz de AnnnTube."
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Trung giản thể."
     },
     "tags": [
       "language",
@@ -3145,11 +3073,7 @@
     "kind": "source",
     "description": "Rocket launches, spacewalks and planets from NASA's own video library, with captions where it has them.",
     "description_i18n": {
-      "vi": "Phóng tên lửa, đi bộ ngoài không gian và các hành tinh, từ kho video của chính NASA, có phụ đề ở những video có sẵn.",
-      "ja": "ロケットの打ち上げ、宇宙遊泳、惑星など、NASA 公式ライブラリの動画。字幕がある動画では字幕も表示できます。",
-      "ko": "로켓 발사, 우주 유영, 행성 등 NASA 공식 자료실의 동영상. 자막이 있는 동영상은 자막도 볼 수 있습니다.",
-      "zh-CN": "来自 NASA 官方资料库的视频：火箭发射、太空行走和行星，部分视频带有字幕。",
-      "es": "Lanzamientos, paseos espaciales y planetas de la videoteca de la propia NASA, con subtítulos cuando los hay."
+      "vi": "Phóng tên lửa, đi bộ ngoài không gian và các hành tinh, từ kho video của chính NASA, có phụ đề ở những video có sẵn."
     },
     "tags": [
       "video",
@@ -3196,11 +3120,7 @@
     "kind": "source",
     "description": "Search, stream, and download videos from Niconico (nicovideo.jp).",
     "description_i18n": {
-      "vi": "Tìm, xem và tải video từ Niconico (nicovideo.jp).",
-      "ja": "ニコニコ動画（nicovideo.jp）の動画を検索、再生、ダウンロード。",
-      "ko": "니코니코 동화(nicovideo.jp)의 동영상을 검색하고 재생하고 다운로드합니다.",
-      "zh-CN": "搜索、播放和下载 Niconico（nicovideo.jp）的视频。",
-      "es": "Busca, reproduce y descarga vídeos de Niconico (nicovideo.jp)."
+      "vi": "Tìm, xem và tải video từ Niconico (nicovideo.jp)."
     },
     "tags": [
       "anime",
@@ -3246,11 +3166,7 @@
     "kind": "source",
     "description": "Videos about making, learning, open source and animation from PeerTube, the free network of video sites without ads.",
     "description_i18n": {
-      "vi": "Video về chế tạo, học tập, mã nguồn mở và hoạt hình từ PeerTube, mạng lưới tự do gồm các trang video không quảng cáo.",
-      "ja": "広告のない自由な動画サイトのネットワーク PeerTube から、ものづくり、学び、オープンソース、アニメーションの動画。",
-      "ko": "광고 없는 자유로운 동영상 사이트 네트워크 PeerTube의 만들기, 배움, 오픈 소스, 애니메이션 동영상.",
-      "zh-CN": "来自 PeerTube 的视频，内容涵盖手工制作、学习、开源和动画。PeerTube 是由无广告视频网站组成的自由网络。",
-      "es": "Vídeos sobre creación, aprendizaje, código abierto y animación de PeerTube, la red libre de sitios de vídeo sin anuncios."
+      "vi": "Video về chế tạo, học tập, mã nguồn mở và hoạt hình từ PeerTube, mạng lưới tự do gồm các trang video không quảng cáo."
     },
     "tags": [
       "video",
@@ -3291,19 +3207,11 @@
         "type": "select",
         "label": {
           "en": "Instance",
-          "vi": "Máy chủ",
-          "ja": "サーバー",
-          "ko": "서버",
-          "zh-CN": "服务器",
-          "es": "Servidor"
+          "vi": "Máy chủ"
         },
         "description": {
           "en": "The PeerTube server to search and fill Home from. Links of any of them play.",
-          "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được.",
-          "ja": "検索とホームのおすすめに使う PeerTube サーバー。リンクはどのサーバーのものでも再生できます。",
-          "ko": "검색과 홈 추천에 쓸 PeerTube 서버입니다. 링크는 어느 서버의 것이든 재생됩니다.",
-          "zh-CN": "用于搜索和首页推荐的 PeerTube 服务器。任何服务器的链接都能播放。",
-          "es": "Servidor de PeerTube para la búsqueda y para Inicio. Se reproducen enlaces de cualquiera de ellos."
+          "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được."
         },
         "default": "all",
         "options": [
@@ -3311,11 +3219,7 @@
             "value": "all",
             "label": {
               "en": "Several at once",
-              "vi": "Nhiều máy chủ cùng lúc",
-              "ja": "複数のサーバーを同時に",
-              "ko": "여러 서버 동시에",
-              "zh-CN": "同时使用多个服务器",
-              "es": "Varios a la vez"
+              "vi": "Nhiều máy chủ cùng lúc"
             }
           },
           {
@@ -3326,44 +3230,28 @@
             "value": "tilvids.com",
             "label": {
               "en": "tilvids.com — learning, tech",
-              "vi": "tilvids.com — học tập, công nghệ",
-              "ja": "tilvids.com — 学び、テクノロジー",
-              "ko": "tilvids.com — 배움, 기술",
-              "zh-CN": "tilvids.com — 学习、科技",
-              "es": "tilvids.com — aprendizaje, tecnología"
+              "vi": "tilvids.com — học tập, công nghệ"
             }
           },
           {
             "value": "diode.zone",
             "label": {
               "en": "diode.zone — electronics, making",
-              "vi": "diode.zone — điện tử, chế tạo",
-              "ja": "diode.zone — 電子工作、ものづくり",
-              "ko": "diode.zone — 전자, 만들기",
-              "zh-CN": "diode.zone — 电子、制作",
-              "es": "diode.zone — electrónica, creación"
+              "vi": "diode.zone — điện tử, chế tạo"
             }
           },
           {
             "value": "makertube.net",
             "label": {
               "en": "makertube.net — makers, DIY",
-              "vi": "makertube.net — chế tạo, tự làm",
-              "ja": "makertube.net — ものづくり、DIY",
-              "ko": "makertube.net — 메이커, DIY",
-              "zh-CN": "makertube.net — 创客、DIY",
-              "es": "makertube.net — creadores, bricolaje"
+              "vi": "makertube.net — chế tạo, tự làm"
             }
           },
           {
             "value": "video.infosec.exchange",
             "label": {
               "en": "video.infosec.exchange — security",
-              "vi": "video.infosec.exchange — bảo mật",
-              "ja": "video.infosec.exchange — セキュリティ",
-              "ko": "video.infosec.exchange — 보안",
-              "zh-CN": "video.infosec.exchange — 安全",
-              "es": "video.infosec.exchange — seguridad"
+              "vi": "video.infosec.exchange — bảo mật"
             }
           }
         ]
@@ -3373,11 +3261,7 @@
         "type": "select",
         "label": {
           "en": "Home shows",
-          "vi": "Trang chủ hiện",
-          "ja": "ホームに表示",
-          "ko": "홈에 표시",
-          "zh-CN": "首页显示",
-          "es": "Inicio muestra"
+          "vi": "Trang chủ hiện"
         },
         "default": "-hot",
         "options": [
@@ -3385,33 +3269,21 @@
             "value": "-hot",
             "label": {
               "en": "Popular now",
-              "vi": "Đang được xem nhiều",
-              "ja": "いま人気",
-              "ko": "지금 인기",
-              "zh-CN": "当前热门",
-              "es": "Popular ahora"
+              "vi": "Đang được xem nhiều"
             }
           },
           {
             "value": "-publishedAt",
             "label": {
               "en": "Newest",
-              "vi": "Mới nhất",
-              "ja": "新着",
-              "ko": "최신",
-              "zh-CN": "最新",
-              "es": "Más recientes"
+              "vi": "Mới nhất"
             }
           },
           {
             "value": "-views",
             "label": {
               "en": "Most viewed",
-              "vi": "Xem nhiều nhất",
-              "ja": "再生回数順",
-              "ko": "조회수 높은 순",
-              "zh-CN": "播放最多",
-              "es": "Más vistos"
+              "vi": "Xem nhiều nhất"
             }
           }
         ]
@@ -3421,11 +3293,7 @@
         "type": "select",
         "label": {
           "en": "Highest quality",
-          "vi": "Chất lượng cao nhất",
-          "ja": "最高画質",
-          "ko": "최고 화질",
-          "zh-CN": "最高画质",
-          "es": "Calidad máxima"
+          "vi": "Chất lượng cao nhất"
         },
         "default": "1080",
         "options": [
@@ -3452,11 +3320,7 @@
         "type": "toggle",
         "label": {
           "en": "Show sensitive videos",
-          "vi": "Hiện video nhạy cảm",
-          "ja": "センシティブな動画を表示",
-          "ko": "민감한 동영상 표시",
-          "zh-CN": "显示敏感视频",
-          "es": "Mostrar vídeos sensibles"
+          "vi": "Hiện video nhạy cảm"
         },
         "default": false
       }
@@ -3474,11 +3338,7 @@
     "kind": "source",
     "description": "Listen to podcasts from all over the world: what your country listens to, search by show or episode, and new episodes.",
     "description_i18n": {
-      "vi": "Nghe podcast khắp thế giới: chương trình được nghe nhiều ở nước bạn, tìm theo chương trình hoặc tập, và các tập mới.",
-      "ja": "世界中のポッドキャスト。自分の国の人気番組、番組やエピソードの検索、新着エピソード。",
-      "ko": "전 세계 팟캐스트: 우리나라에서 많이 듣는 프로그램, 프로그램이나 에피소드 검색, 새 에피소드.",
-      "zh-CN": "收听世界各地的播客：你所在国家的热门节目、按节目或单集搜索，以及最新单集。",
-      "es": "Pódcast de todo el mundo: lo que se escucha en tu país, búsqueda por programa o episodio y episodios nuevos."
+      "vi": "Nghe podcast khắp thế giới: chương trình được nghe nhiều ở nước bạn, tìm theo chương trình hoặc tập, và các tập mới."
     },
     "tags": [
       "audio",
@@ -3518,19 +3378,11 @@
         "type": "select",
         "label": {
           "en": "Country",
-          "vi": "Quốc gia",
-          "ja": "国",
-          "ko": "국가",
-          "zh-CN": "国家/地区",
-          "es": "País"
+          "vi": "Quốc gia"
         },
         "description": {
           "en": "Whose shows Home and search bring.",
-          "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào.",
-          "ja": "ホームと検索で使うポッドキャストの国。",
-          "ko": "홈과 검색에서 어느 나라의 팟캐스트를 보여줄지 정합니다.",
-          "zh-CN": "首页和搜索显示哪个国家/地区的播客。",
-          "es": "De qué país son los pódcast de Inicio y de la búsqueda."
+          "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào."
         },
         "default": "auto",
         "options": [
@@ -3538,11 +3390,7 @@
             "value": "auto",
             "label": {
               "en": "Same as this computer",
-              "vi": "Theo máy tính",
-              "ja": "このパソコンと同じ",
-              "ko": "이 컴퓨터와 동일",
-              "zh-CN": "与此电脑相同",
-              "es": "El mismo que este ordenador"
+              "vi": "Theo máy tính"
             }
           },
           {
@@ -3601,11 +3449,7 @@
     "kind": "source",
     "description": "Live radio from all over the world: the stations of your country, and any other by name or kind.",
     "description_i18n": {
-      "vi": "Đài phát thanh trực tiếp khắp thế giới: đài của nước bạn và mọi đài khác, tìm theo tên hoặc thể loại.",
-      "ja": "世界中のラジオを生放送で。自分の国の放送局のほか、名前やジャンルで他の局も探せます。",
-      "ko": "전 세계 라디오 생방송: 우리나라 방송국은 물론 이름이나 장르로 다른 방송국도 찾을 수 있습니다.",
-      "zh-CN": "世界各地的广播直播：你所在国家的电台，以及可按名称或类型查找的其他电台。",
-      "es": "Radio en directo de todo el mundo: las emisoras de tu país y cualquier otra, por nombre o género."
+      "vi": "Đài phát thanh trực tiếp khắp thế giới: đài của nước bạn và mọi đài khác, tìm theo tên hoặc thể loại."
     },
     "tags": [
       "audio",
@@ -3643,19 +3487,11 @@
         "type": "select",
         "label": {
           "en": "Country",
-          "vi": "Quốc gia",
-          "ja": "国",
-          "ko": "국가",
-          "zh-CN": "国家/地区",
-          "es": "País"
+          "vi": "Quốc gia"
         },
         "description": {
           "en": "Whose stations Home shows first.",
-          "vi": "Trang chủ hiện đài của nước nào trước.",
-          "ja": "ホームで最初に表示する放送局の国。",
-          "ko": "홈에 어느 나라의 방송국을 먼저 보여줄지 정합니다.",
-          "zh-CN": "首页优先显示哪个国家/地区的电台。",
-          "es": "De qué país son las emisoras que Inicio muestra primero."
+          "vi": "Trang chủ hiện đài của nước nào trước."
         },
         "default": "auto",
         "options": [
@@ -3663,11 +3499,7 @@
             "value": "auto",
             "label": {
               "en": "Same as this computer",
-              "vi": "Theo máy tính",
-              "ja": "このパソコンと同じ",
-              "ko": "이 컴퓨터와 동일",
-              "zh-CN": "与此电脑相同",
-              "es": "El mismo que este ordenador"
+              "vi": "Theo máy tính"
             }
           },
           {
@@ -3726,11 +3558,7 @@
     "kind": "theme",
     "description": "Christmas Eve in an old town: street lamps, lit windows, and a drift of snow on the corner of the window.",
     "description_i18n": {
-      "vi": "Đêm Giáng sinh ở phố cổ: đèn đường, cửa sổ sáng đèn và một đụn tuyết ở góc cửa sổ.",
-      "ja": "古い街のクリスマスイブ。街灯と明かりのともる窓、ウィンドウの隅に積もった雪。",
-      "ko": "오래된 마을의 크리스마스이브: 가로등, 불 켜진 창문, 창 모서리에 쌓인 눈.",
-      "zh-CN": "老城的平安夜：街灯、亮着灯的窗户，还有窗口一角的积雪。",
-      "es": "Nochebuena en un pueblo antiguo: farolas, ventanas iluminadas y nieve acumulada en la esquina de la ventana."
+      "vi": "Đêm Giáng sinh ở phố cổ: đèn đường, cửa sổ sáng đèn và một đụn tuyết ở góc cửa sổ."
     },
     "tags": [
       "theme",
@@ -3924,11 +3752,7 @@
     "kind": "source",
     "description": "Search, stream audio tracks with cover art, and download from SoundCloud.",
     "description_i18n": {
-      "vi": "Tìm, nghe bản nhạc kèm ảnh bìa và tải từ SoundCloud.",
-      "ja": "SoundCloud の曲を検索、ジャケット画像付きで再生、ダウンロード。",
-      "ko": "SoundCloud의 곡을 검색하고 커버 이미지와 함께 듣고 다운로드합니다.",
-      "zh-CN": "搜索、播放（带封面）和下载 SoundCloud 的音乐。",
-      "es": "Busca, escucha pistas con su portada y descarga de SoundCloud."
+      "vi": "Tìm, nghe bản nhạc kèm ảnh bìa và tải từ SoundCloud."
     },
     "tags": [
       "music",
@@ -3965,11 +3789,7 @@
     "kind": "source",
     "description": "TED Talks with subtitles in many languages: the newest ones, talks by topic, and playlists.",
     "description_i18n": {
-      "vi": "Các bài nói TED có phụ đề nhiều thứ tiếng: bài mới nhất, theo chủ đề và danh sách phát.",
-      "ja": "多言語字幕付きの TED トーク。最新のトーク、トピック別、プレイリスト。",
-      "ko": "여러 언어 자막이 있는 TED 강연: 최신 강연, 주제별 강연, 재생목록.",
-      "zh-CN": "带多语言字幕的 TED 演讲：最新演讲、按主题浏览和播放列表。",
-      "es": "Charlas TED con subtítulos en muchos idiomas: las más nuevas, por tema y listas."
+      "vi": "Các bài nói TED có phụ đề nhiều thứ tiếng: bài mới nhất, theo chủ đề và danh sách phát."
     },
     "tags": [
       "video",
@@ -4014,11 +3834,7 @@
     "kind": "theme",
     "description": "Vietnamese Tet: a playful kid under a peach tree, Lac birds and the bronze drum, square cakes on the fire and a village with its New Year's pole.",
     "description_i18n": {
-      "vi": "Tết Việt Nam: chú dê con tinh nghịch dưới gốc đào, chim Lạc và trống đồng, nồi bánh chưng trên bếp và ngôi làng có cây nêu.",
-      "ja": "ベトナムの旧正月テト。桃の木の下のやんちゃな子ヤギ、ラック鳥と銅鼓、火にかけたバインチュン、ネウの竿が立つ村。",
-      "ko": "베트남 설날 뗏: 복숭아나무 아래 장난꾸러기 새끼 염소, 락 새와 청동 북, 불 위의 바인쯩, 네우 장대가 선 마을.",
-      "zh-CN": "越南春节：桃树下顽皮的小山羊、雒鸟与铜鼓、灶上的粽子，还有立着年竿的村庄。",
-      "es": "El Tet vietnamita: una cabrita juguetona bajo un melocotonero, aves Lac y el tambor de bronce, pasteles al fuego y una aldea con su poste de Año Nuevo."
+      "vi": "Tết Việt Nam: chú dê con tinh nghịch dưới gốc đào, chim Lạc và trống đồng, nồi bánh chưng trên bếp và ngôi làng có cây nêu."
     },
     "tags": [
       "theme",
@@ -4219,11 +4035,7 @@
     "kind": "source",
     "description": "Stream vertical Shorts and download clips directly via TikTok links.",
     "description_i18n": {
-      "vi": "Xem video ngắn dạng dọc và tải clip bằng link TikTok.",
-      "ja": "TikTok のリンクから縦型ショート動画を再生、ダウンロード。",
-      "ko": "TikTok 링크로 세로형 짧은 동영상을 재생하고 다운로드합니다.",
-      "zh-CN": "通过 TikTok 链接播放竖屏短视频并下载。",
-      "es": "Reproduce vídeos cortos verticales y descarga clips con enlaces de TikTok."
+      "vi": "Xem video ngắn dạng dọc và tải clip bằng link TikTok."
     },
     "tags": [
       "shorts",
@@ -4263,11 +4075,7 @@
     "kind": "source",
     "description": "Stream and download VODs and clips directly via Twitch links.",
     "description_i18n": {
-      "vi": "Xem và tải buổi phát lại, clip bằng link Twitch.",
-      "ja": "Twitch のリンクから過去の配信やクリップを再生、ダウンロード。",
-      "ko": "Twitch 링크로 다시보기와 클립을 재생하고 다운로드합니다.",
-      "zh-CN": "通过 Twitch 链接播放和下载直播回放与剪辑。",
-      "es": "Reproduce y descarga emisiones pasadas y clips con enlaces de Twitch."
+      "vi": "Xem và tải buổi phát lại, clip bằng link Twitch."
     },
     "tags": [
       "gaming",
@@ -4307,11 +4115,7 @@
     "kind": "source",
     "description": "Stream high-bitrate videos and download directly via Vimeo links.",
     "description_i18n": {
-      "vi": "Xem video chất lượng cao và tải bằng link Vimeo.",
-      "ja": "Vimeo のリンクから高画質の動画を再生、ダウンロード。",
-      "ko": "Vimeo 링크로 고화질 동영상을 재생하고 다운로드합니다.",
-      "zh-CN": "通过 Vimeo 链接播放和下载高码率视频。",
-      "es": "Reproduce vídeos de alta calidad y descárgalos con enlaces de Vimeo."
+      "vi": "Xem video chất lượng cao và tải bằng link Vimeo."
     },
     "tags": [
       "video",
@@ -4356,11 +4160,7 @@
     "kind": "source",
     "description": "Search, stream up to 1080p, watch Shorts, and download videos from YouTube.",
     "description_i18n": {
-      "vi": "Tìm, xem tới 1080p, lướt video ngắn và tải video từ YouTube.",
-      "ja": "YouTube の動画を検索、最大 1080p で再生、ショートの視聴、ダウンロード。",
-      "ko": "YouTube 동영상을 검색하고 최대 1080p로 재생하며 쇼츠 시청과 다운로드도 할 수 있습니다.",
-      "zh-CN": "搜索并以最高 1080p 播放 YouTube 视频，观看短视频，也可下载。",
-      "es": "Busca, reproduce hasta 1080p, mira cortos y descarga vídeos de YouTube."
+      "vi": "Tìm, xem tới 1080p, lướt video ngắn và tải video từ YouTube."
     },
     "tags": [
       "video",

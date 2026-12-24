@@ -9,13 +9,7 @@
   "homepage": "https://www.nicovideo.jp",
   "kind": "source",
   "description": "Search, stream, and download videos from Niconico (nicovideo.jp).",
-  "description_i18n": {
-    "vi": "Tìm, xem và tải video từ Niconico (nicovideo.jp).",
-    "ja": "ニコニコ動画（nicovideo.jp）の動画を検索、再生、ダウンロード。",
-    "ko": "니코니코 동화(nicovideo.jp)의 동영상을 검색하고 재생하고 다운로드합니다.",
-    "zh-CN": "搜索、播放和下载 Niconico（nicovideo.jp）的视频。",
-    "es": "Busca, reproduce y descarga vídeos de Niconico (nicovideo.jp)."
-  },
+  "description_i18n": { "vi": "Tìm, xem và tải video từ Niconico (nicovideo.jp)." },
   "tags": [
     "anime",
     "japan",

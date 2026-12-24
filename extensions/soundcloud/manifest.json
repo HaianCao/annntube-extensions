@@ -9,13 +9,7 @@
   "homepage": "https://soundcloud.com",
   "kind": "source",
   "description": "Search, stream audio tracks with cover art, and download from SoundCloud.",
-  "description_i18n": {
-    "vi": "Tìm, nghe bản nhạc kèm ảnh bìa và tải từ SoundCloud.",
-    "ja": "SoundCloud の曲を検索、ジャケット画像付きで再生、ダウンロード。",
-    "ko": "SoundCloud의 곡을 검색하고 커버 이미지와 함께 듣고 다운로드합니다.",
-    "zh-CN": "搜索、播放（带封面）和下载 SoundCloud 的音乐。",
-    "es": "Busca, escucha pistas con su portada y descarga de SoundCloud."
-  },
+  "description_i18n": { "vi": "Tìm, nghe bản nhạc kèm ảnh bìa và tải từ SoundCloud." },
   "tags": [
     "music",
     "audio",

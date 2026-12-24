@@ -9,13 +9,7 @@
   "homepage": "https://www.facebook.com/watch",
   "kind": "source",
   "description": "Stream and download public or signed-in videos and Reels from Facebook.",
-  "description_i18n": {
-    "vi": "Xem và tải video, Reels công khai hoặc cần đăng nhập từ Facebook.",
-    "ja": "Facebook の公開動画やサインインが必要な動画、リールを再生、ダウンロード。",
-    "ko": "Facebook의 공개 동영상이나 로그인이 필요한 동영상, 릴스를 재생하고 다운로드합니다.",
-    "zh-CN": "播放和下载 Facebook 上公开的或需要登录的视频与 Reels。",
-    "es": "Reproduce y descarga vídeos y Reels de Facebook, públicos o con tu sesión iniciada."
-  },
+  "description_i18n": { "vi": "Xem và tải video, Reels công khai hoặc cần đăng nhập từ Facebook." },
   "tags": [
     "video",
     "reels",

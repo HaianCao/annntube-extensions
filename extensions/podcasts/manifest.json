@@ -9,13 +9,7 @@
   "homepage": "https://podcasts.apple.com",
   "kind": "source",
   "description": "Listen to podcasts from all over the world: what your country listens to, search by show or episode, and new episodes.",
-  "description_i18n": {
-    "vi": "Nghe podcast khắp thế giới: chương trình được nghe nhiều ở nước bạn, tìm theo chương trình hoặc tập, và các tập mới.",
-    "ja": "世界中のポッドキャスト。自分の国の人気番組、番組やエピソードの検索、新着エピソード。",
-    "ko": "전 세계 팟캐스트: 우리나라에서 많이 듣는 프로그램, 프로그램이나 에피소드 검색, 새 에피소드.",
-    "zh-CN": "收听世界各地的播客：你所在国家的热门节目、按节目或单集搜索，以及最新单集。",
-    "es": "Pódcast de todo el mundo: lo que se escucha en tu país, búsqueda por programa o episodio y episodios nuevos."
-  },
+  "description_i18n": { "vi": "Nghe podcast khắp thế giới: chương trình được nghe nhiều ở nước bạn, tìm theo chương trình hoặc tập, và các tập mới." },
   "tags": ["audio", "podcast", "news", "stories", "js"],
   "media_types": ["audio"],
   "domains": ["podcasts.apple.com"],
@@ -25,11 +19,11 @@
     {
       "key": "country",
       "type": "select",
-      "label": { "en": "Country", "vi": "Quốc gia", "ja": "国", "ko": "국가", "zh-CN": "国家/地区", "es": "País" },
-      "description": { "en": "Whose shows Home and search bring.", "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào.", "ja": "ホームと検索で使うポッドキャストの国。", "ko": "홈과 검색에서 어느 나라의 팟캐스트를 보여줄지 정합니다.", "zh-CN": "首页和搜索显示哪个国家/地区的播客。", "es": "De qué país son los pódcast de Inicio y de la búsqueda." },
+      "label": { "en": "Country", "vi": "Quốc gia" },
+      "description": { "en": "Whose shows Home and search bring.", "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào." },
       "default": "auto",
       "options": [
-        { "value": "auto", "label": { "en": "Same as this computer", "vi": "Theo máy tính", "ja": "このパソコンと同じ", "ko": "이 컴퓨터와 동일", "zh-CN": "与此电脑相同", "es": "El mismo que este ordenador" } },
+        { "value": "auto", "label": { "en": "Same as this computer", "vi": "Theo máy tính" } },
         { "value": "vn", "label": "Việt Nam" },
         { "value": "us", "label": "United States" },
         { "value": "gb", "label": "United Kingdom" },

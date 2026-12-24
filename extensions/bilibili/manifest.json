@@ -9,13 +9,7 @@
   "homepage": "https://www.bilibili.com",
   "kind": "source",
   "description": "Search, stream, and download videos and anime from Bilibili, with your own recommendations once signed in.",
-  "description_i18n": {
-    "vi": "Tìm, xem và tải video, anime từ Bilibili, có gợi ý riêng của bạn khi đã đăng nhập.",
-    "ja": "Bilibili の動画やアニメを検索、再生、ダウンロード。サインインすると自分向けのおすすめも表示されます。",
-    "ko": "Bilibili의 동영상과 애니메이션을 검색하고 재생하고 다운로드합니다. 로그인하면 맞춤 추천도 볼 수 있습니다.",
-    "zh-CN": "搜索、播放和下载 Bilibili 的视频与动画，登录后还能看到为你推荐的内容。",
-    "es": "Busca, reproduce y descarga vídeos y anime de Bilibili, con tus propias recomendaciones al iniciar sesión."
-  },
+  "description_i18n": { "vi": "Tìm, xem và tải video, anime từ Bilibili, có gợi ý riêng của bạn khi đã đăng nhập." },
   "tags": [
     "anime",
     "video",

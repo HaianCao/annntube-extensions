@@ -9,13 +9,7 @@
   "homepage": "https://vimeo.com",
   "kind": "source",
   "description": "Stream high-bitrate videos and download directly via Vimeo links.",
-  "description_i18n": {
-    "vi": "Xem video chất lượng cao và tải bằng link Vimeo.",
-    "ja": "Vimeo のリンクから高画質の動画を再生、ダウンロード。",
-    "ko": "Vimeo 링크로 고화질 동영상을 재생하고 다운로드합니다.",
-    "zh-CN": "通过 Vimeo 链接播放和下载高码率视频。",
-    "es": "Reproduce vídeos de alta calidad y descárgalos con enlaces de Vimeo."
-  },
+  "description_i18n": { "vi": "Xem video chất lượng cao và tải bằng link Vimeo." },
   "tags": [
     "video",
     "film",

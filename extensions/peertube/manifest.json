@@ -9,13 +9,7 @@
   "homepage": "https://joinpeertube.org",
   "kind": "source",
   "description": "Videos about making, learning, open source and animation from PeerTube, the free network of video sites without ads.",
-  "description_i18n": {
-    "vi": "Video về chế tạo, học tập, mã nguồn mở và hoạt hình từ PeerTube, mạng lưới tự do gồm các trang video không quảng cáo.",
-    "ja": "広告のない自由な動画サイトのネットワーク PeerTube から、ものづくり、学び、オープンソース、アニメーションの動画。",
-    "ko": "광고 없는 자유로운 동영상 사이트 네트워크 PeerTube의 만들기, 배움, 오픈 소스, 애니메이션 동영상.",
-    "zh-CN": "来自 PeerTube 的视频，内容涵盖手工制作、学习、开源和动画。PeerTube 是由无广告视频网站组成的自由网络。",
-    "es": "Vídeos sobre creación, aprendizaje, código abierto y animación de PeerTube, la red libre de sitios de vídeo sin anuncios."
-  },
+  "description_i18n": { "vi": "Video về chế tạo, học tập, mã nguồn mở và hoạt hình từ PeerTube, mạng lưới tự do gồm các trang video không quảng cáo." },
   "tags": ["video", "open-source", "federated", "learning", "js"],
   "media_types": ["video"],
   "domains": ["makertube.net", "tilvids.com", "video.blender.org", "diode.zone", "video.infosec.exchange"],
@@ -24,33 +18,33 @@
     {
       "key": "instance",
       "type": "select",
-      "label": { "en": "Instance", "vi": "Máy chủ", "ja": "サーバー", "ko": "서버", "zh-CN": "服务器", "es": "Servidor" },
-      "description": { "en": "The PeerTube server to search and fill Home from. Links of any of them play.", "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được.", "ja": "検索とホームのおすすめに使う PeerTube サーバー。リンクはどのサーバーのものでも再生できます。", "ko": "검색과 홈 추천에 쓸 PeerTube 서버입니다. 링크는 어느 서버의 것이든 재생됩니다.", "zh-CN": "用于搜索和首页推荐的 PeerTube 服务器。任何服务器的链接都能播放。", "es": "Servidor de PeerTube para la búsqueda y para Inicio. Se reproducen enlaces de cualquiera de ellos." },
+      "label": { "en": "Instance", "vi": "Máy chủ" },
+      "description": { "en": "The PeerTube server to search and fill Home from. Links of any of them play.", "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được." },
       "default": "all",
       "options": [
-        { "value": "all", "label": { "en": "Several at once", "vi": "Nhiều máy chủ cùng lúc", "ja": "複数のサーバーを同時に", "ko": "여러 서버 동시에", "zh-CN": "同时使用多个服务器", "es": "Varios a la vez" } },
+        { "value": "all", "label": { "en": "Several at once", "vi": "Nhiều máy chủ cùng lúc" } },
         { "value": "video.blender.org", "label": "video.blender.org — Blender" },
-        { "value": "tilvids.com", "label": { "en": "tilvids.com — learning, tech", "vi": "tilvids.com — học tập, công nghệ", "ja": "tilvids.com — 学び、テクノロジー", "ko": "tilvids.com — 배움, 기술", "zh-CN": "tilvids.com — 学习、科技", "es": "tilvids.com — aprendizaje, tecnología" } },
-        { "value": "diode.zone", "label": { "en": "diode.zone — electronics, making", "vi": "diode.zone — điện tử, chế tạo", "ja": "diode.zone — 電子工作、ものづくり", "ko": "diode.zone — 전자, 만들기", "zh-CN": "diode.zone — 电子、制作", "es": "diode.zone — electrónica, creación" } },
-        { "value": "makertube.net", "label": { "en": "makertube.net — makers, DIY", "vi": "makertube.net — chế tạo, tự làm", "ja": "makertube.net — ものづくり、DIY", "ko": "makertube.net — 메이커, DIY", "zh-CN": "makertube.net — 创客、DIY", "es": "makertube.net — creadores, bricolaje" } },
-        { "value": "video.infosec.exchange", "label": { "en": "video.infosec.exchange — security", "vi": "video.infosec.exchange — bảo mật", "ja": "video.infosec.exchange — セキュリティ", "ko": "video.infosec.exchange — 보안", "zh-CN": "video.infosec.exchange — 安全", "es": "video.infosec.exchange — seguridad" } }
+        { "value": "tilvids.com", "label": { "en": "tilvids.com — learning, tech", "vi": "tilvids.com — học tập, công nghệ" } },
+        { "value": "diode.zone", "label": { "en": "diode.zone — electronics, making", "vi": "diode.zone — điện tử, chế tạo" } },
+        { "value": "makertube.net", "label": { "en": "makertube.net — makers, DIY", "vi": "makertube.net — chế tạo, tự làm" } },
+        { "value": "video.infosec.exchange", "label": { "en": "video.infosec.exchange — security", "vi": "video.infosec.exchange — bảo mật" } }
       ]
     },
     {
       "key": "feed_sort",
       "type": "select",
-      "label": { "en": "Home shows", "vi": "Trang chủ hiện", "ja": "ホームに表示", "ko": "홈에 표시", "zh-CN": "首页显示", "es": "Inicio muestra" },
+      "label": { "en": "Home shows", "vi": "Trang chủ hiện" },
       "default": "-hot",
       "options": [
-        { "value": "-hot", "label": { "en": "Popular now", "vi": "Đang được xem nhiều", "ja": "いま人気", "ko": "지금 인기", "zh-CN": "当前热门", "es": "Popular ahora" } },
-        { "value": "-publishedAt", "label": { "en": "Newest", "vi": "Mới nhất", "ja": "新着", "ko": "최신", "zh-CN": "最新", "es": "Más recientes" } },
-        { "value": "-views", "label": { "en": "Most viewed", "vi": "Xem nhiều nhất", "ja": "再生回数順", "ko": "조회수 높은 순", "zh-CN": "播放最多", "es": "Más vistos" } }
+        { "value": "-hot", "label": { "en": "Popular now", "vi": "Đang được xem nhiều" } },
+        { "value": "-publishedAt", "label": { "en": "Newest", "vi": "Mới nhất" } },
+        { "value": "-views", "label": { "en": "Most viewed", "vi": "Xem nhiều nhất" } }
       ]
     },
     {
       "key": "max_quality",
       "type": "select",
-      "label": { "en": "Highest quality", "vi": "Chất lượng cao nhất", "ja": "最高画質", "ko": "최고 화질", "zh-CN": "最高画质", "es": "Calidad máxima" },
+      "label": { "en": "Highest quality", "vi": "Chất lượng cao nhất" },
       "default": "1080",
       "options": [
         { "value": "2160", "label": "2160p" },
@@ -62,7 +56,7 @@
     {
       "key": "show_nsfw",
       "type": "toggle",
-      "label": { "en": "Show sensitive videos", "vi": "Hiện video nhạy cảm", "ja": "センシティブな動画を表示", "ko": "민감한 동영상 표시", "zh-CN": "显示敏感视频", "es": "Mostrar vídeos sensibles" },
+      "label": { "en": "Show sensitive videos", "vi": "Hiện video nhạy cảm" },
       "default": false
     }
   ],
