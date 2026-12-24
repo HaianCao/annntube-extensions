@@ -499,6 +499,8 @@
     "settings.enhanceVividOpt": "強",
     "settings.guide": "アプリの使い方",
     "settings.guideBtn": "ガイドを見る",
+    "settings.decor": "テーマの演出",
+    "settings.decorDesc": "降ってくる絵、飾り、横切る絵。オフにすると色だけになります",
     "settings.guideDesc": "ようこそ画面と手順ガイドをもう一度表示します",
     "settings.hiddenChannel": "チャンネル",
     "settings.hiddenDesc": "「興味なし」にした動画とチャンネルです。再表示すると、またおすすめに出るようになります。",

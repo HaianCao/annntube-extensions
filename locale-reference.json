@@ -472,6 +472,8 @@
     "settings.cookiesDesc": "Used when playing/downloading age-restricted or signed-in content",
     "settings.data": "Application Data",
     "settings.dbDir": "Database Folder",
+    "settings.decor": "Theme effects",
+    "settings.decorDesc": "Pictures that fall, decorate and fly by. Off, only the colours stay",
     "settings.defaultEnhance": "Default Enhance Mode",
     "settings.defaultEnhanceDesc": "Applied automatically whenever you open a video",
     "settings.defaultFolder": "Reset Default",

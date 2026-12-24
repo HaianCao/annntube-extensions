@@ -1,7 +1,7 @@
 # Changelog
 
 ## v0.2.8
-- Texts for a library folder that is not there, and for a title that could not be saved when adding a video, and for sources that open by link only.
+- Texts for a library folder that is not there, and for a title that could not be saved when adding a video, for sources that open by link only, and for the effects of themes.
 
 ## v0.2.7
 - Texts for the welcome page and the guided tour, the small window above other apps, and picture enhancement that sets itself.
