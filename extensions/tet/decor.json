@@ -7,11 +7,12 @@
     { "art": "hat", "place": "logo", "size": 20 },
     { "art": "band", "place": "topbar", "size": 15, "opacity": 75 },
     { "art": "halo", "place": "sidebar", "size": 240, "spread": 330, "y": 50, "motion": "glow" },
-    { "art": "tree", "place": "sidebar", "size": 240 },
+    { "art": "tree", "place": "sidebar", "size": 240, "motion": "sway" },
     { "art": "goat", "place": "sidebar", "size": 240, "tap": true },
-    { "art": "drum", "place": "ground", "size": 240, "x": 58, "opacity": 24 },
-    { "art": "village", "place": "ground", "size": 150, "repeat": true },
-    { "art": "branch", "place": "window-top-right", "size": 180, "x": 91, "y": 21 }
+    { "art": "drum", "place": "ground", "size": 235, "x": 58, "opacity": 26, "motion": "turn" },
+    { "art": "village", "place": "ground", "size": 160, "repeat": true, "opacity": 88 },
+    { "art": "yard", "place": "ground", "size": 200, "x": 88 },
+    { "art": "branch", "place": "window-top-right", "size": 235, "x": 91, "y": 18, "motion": "sway" }
   ],
   "passers": [{ "art": "lac", "size": 125, "seconds": [16, 22], "every": [30, 90], "top": [8, 42] }]
 }

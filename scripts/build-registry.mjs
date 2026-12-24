@@ -456,7 +456,7 @@ function validateThemeVars(raw, dirName) {
 
 // Mirrors the app (src-tauri/src/plugins/decor.rs).
 const DECOR_PLACES = new Set(["logo", "topbar", "sidebar", "ground", "window-top-left", "window-top-right", "window-bottom-left", "window-bottom-right"]);
-const DECOR_MOTIONS = new Set(["none", "sway", "bob", "glow"]);
+const DECOR_MOTIONS = new Set(["none", "sway", "bob", "glow", "turn"]);
 
 /** A theme's decor.json, with the pictures it names read from art/<name>.svg. */
 function readDecor(pkgDir, rel, dirName) {
@@ -484,8 +484,8 @@ function readDecor(pkgDir, rel, dirName) {
     const file = path.join(pkgDir, "art", `${name}.svg`);
     if (!fs.existsSync(file)) fail(`there is no art/${name}.svg`);
     const svg = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n").trim();
-    if (!svg.startsWith("<svg") || Buffer.byteLength(svg) > 16384 || /<script|javascript:|foreignobject/i.test(svg)) {
-      fail(`art/${name}.svg must be a plain SVG of at most 16 KB`);
+    if (!svg.startsWith("<svg") || Buffer.byteLength(svg) > 128 * 1024 || /<script|javascript:|foreignobject/i.test(svg)) {
+      fail(`art/${name}.svg must be a plain SVG of at most 128 KB`);
     }
     art[name] = svg;
   };
@@ -522,7 +522,7 @@ function readDecor(pkgDir, rel, dirName) {
     range("top", p.top, 0, 90);
   }
   if (Object.keys(art).length === 0 || Object.keys(art).length > 16) fail("uses 1 to 16 pictures");
-  if (Object.values(art).reduce((n, svg) => n + Buffer.byteLength(svg), 0) > 65536) fail("the pictures are over 64 KB together");
+  if (Object.values(art).reduce((n, svg) => n + Buffer.byteLength(svg), 0) > 320 * 1024) fail("the pictures are over 320 KB together");
   return { art, particles, pieces, passers };
 }
 

@@ -38,14 +38,16 @@ A theme may also have a `decor.json`, with its pictures as `art/<name>.svg`
 | Part | What it does | Fields |
 | --- | --- | --- |
 | `particles` (up to 4) | Small pictures that fall, or rise with a negative `speed` | `art` (one or more), `count` 1–80, `size` 2–64 px, `speed` −200–200 px a second, `sway` 0–100 px, `spin` 0–360° a second, `opacity` 0–100, `front`: over the page instead of behind it |
-| `pieces` (up to 12) | A picture at a place | `art`, `place`, `size` (height), `motion`: `none`, `sway`, `bob` or `glow` (brighter and fainter), `tap`: it hops when clicked, `opacity`; on the ground `x` 0–100 and `repeat`; in the sidebar `spread` up to 400: a light that lies behind the page and out over it, that many percent of the height of the sidebar's pictures, with its middle `y` percent down them; at a corner of the window `x` and `y` 0–100: the point of the picture that lies on the corner |
+| `pieces` (up to 12) | A picture at a place | `art`, `place`, `size` (height), `motion`: `none`, `sway`, `bob`, `glow` (brighter and fainter) or `turn` (on the ground: a disc of twice its size whose upper half shows and that turns slowly), `tap`: it hops when clicked, `opacity`; on the ground `x` 0–100 and `repeat`; in the sidebar `spread` up to 400: a light that lies behind the page and out over it, that many percent of the height of the sidebar's pictures, with its middle `y` percent down them; at a corner of the window `x` and `y` 0–100: the point of the picture that lies on the corner |
 | `passers` (up to 3) | A picture that crosses from left to right now and then | `art`, `size` 8–160 px, `seconds` to cross, `every`: the pause in seconds, `top` 0–90 % |
 
 Places: `logo` (a hat on it), `topbar` (a strip under the bar, repeated), `sidebar` (stands above the library note), `ground` (along the bottom, behind the page), and `window-top-left`, `window-top-right`, `window-bottom-left` and `window-bottom-right` (at a corner of the window, reaching out over the desktop; Windows only). The first two are up to 32 px high, the others up to 240.
 
+`sway` bends a picture as wind does a branch: least at its foot, and at a corner of the window at the point that lies on the corner. A picture may also move by itself, with CSS `@keyframes` in a `<style>` inside the SVG. Keep such a picture small and of few parts, for it is drawn anew many times a second, and begin with a good pose: users who ask for less movement see only that.
+
 Pieces at the same place lie on each other in the order given, so a light can `glow` behind a lamp that stands still. Leave the buttons at the top right of the window free.
 
-- Whole numbers only; ranges go from low to high. Up to 16 pictures, 16 KB each and 64 KB together, without scripts or anything loaded from elsewhere.
+- Whole numbers only; ranges go from low to high. Up to 16 pictures, 128 KB each and 320 KB together, without scripts or anything loaded from elsewhere.
 - A picture may move by itself with CSS in its own `<style>`; stop that under `@media (prefers-reduced-motion: reduce)`.
 - Text of the page passes over the ground: keep it quiet in colour.
 
