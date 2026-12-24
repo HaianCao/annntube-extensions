@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.2.1",
+  "id": "radio",
+  "name": "Radio",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://www.radio-browser.info",
+  "kind": "source",
+  "description": "Live radio from all over the world: the stations of your country, and any other by name or kind.",
+  "tags": ["audio", "radio", "live", "music", "news", "js"],
+  "media_types": ["audio"],
+  "domains": ["radio-browser.info"],
+  "permissions": ["network"],
+  "settings": [
+    {
+      "key": "country",
+      "type": "select",
+      "label": { "en": "Country", "vi": "Quốc gia" },
+      "description": { "en": "Whose stations Home shows first.", "vi": "Trang chủ hiện đài của nước nào trước." },
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": { "en": "Same as this computer", "vi": "Theo máy tính" } },
+        { "value": "vn", "label": "Việt Nam" },
+        { "value": "us", "label": "United States" },
+        { "value": "gb", "label": "United Kingdom" },
+        { "value": "au", "label": "Australia" },
+        { "value": "jp", "label": "日本" },
+        { "value": "kr", "label": "대한민국" },
+        { "value": "tw", "label": "台灣" },
+        { "value": "fr", "label": "France" },
+        { "value": "de", "label": "Deutschland" },
+        { "value": "es", "label": "España" }
+      ]
+    }
+  ],
+  "contributes": { "main": "main.js", "readme": "README.md", "changelog": "CHANGELOG.md", "icon": "icon.svg" }
+}

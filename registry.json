@@ -1214,6 +1214,112 @@
   },
   {
     "schema_version": 1,
+    "min_app_version": "0.2.1",
+    "id": "radio",
+    "name": "Radio",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://www.radio-browser.info",
+    "kind": "source",
+    "description": "Live radio from all over the world: the stations of your country, and any other by name or kind.",
+    "tags": [
+      "audio",
+      "radio",
+      "live",
+      "music",
+      "news",
+      "js"
+    ],
+    "media_types": [
+      "audio"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "radio-browser.info"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#0f766e\"/><path d=\"M18 24 44 12\" stroke=\"#fff\" stroke-width=\"3.500\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"23\" width=\"42\" height=\"29\" rx=\"6\" fill=\"#fff\"/><circle cx=\"24\" cy=\"38\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"38\" r=\"3\" fill=\"#fff\"/><path d=\"M38 31h9M38 38h9\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"42\" cy=\"45.500\" r=\"2.500\" fill=\"#f59e0b\"/></svg>",
+    "readme": "# Radio\n\nListen to live radio, found through [Radio Browser](https://www.radio-browser.info), an open directory its users keep.\n\n- Home shows the stations of your country, then those the whole world listens to; pick another country in **Settings**\n- Search by a station's name (\"BBC\", \"VOV\") or by kind (\"jazz\", \"news\")\n- No account and no key\n\nThe sound comes from each station's own server, so a station may be silent, or play only in its own country. When you listen to one, the directory counts it, as it asks players to.",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/radio/main.js",
+    "main_sha256": "c1353633772d00b42348c4073a68d636af51c1f10f6d3fec6a7056af73873b59",
+    "permissions": [
+      "network"
+    ],
+    "hosts": [],
+    "settings": [
+      {
+        "key": "country",
+        "type": "select",
+        "label": {
+          "en": "Country",
+          "vi": "Quốc gia"
+        },
+        "description": {
+          "en": "Whose stations Home shows first.",
+          "vi": "Trang chủ hiện đài của nước nào trước."
+        },
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": {
+              "en": "Same as this computer",
+              "vi": "Theo máy tính"
+            }
+          },
+          {
+            "value": "vn",
+            "label": "Việt Nam"
+          },
+          {
+            "value": "us",
+            "label": "United States"
+          },
+          {
+            "value": "gb",
+            "label": "United Kingdom"
+          },
+          {
+            "value": "au",
+            "label": "Australia"
+          },
+          {
+            "value": "jp",
+            "label": "日本"
+          },
+          {
+            "value": "kr",
+            "label": "대한민국"
+          },
+          {
+            "value": "tw",
+            "label": "台灣"
+          },
+          {
+            "value": "fr",
+            "label": "France"
+          },
+          {
+            "value": "de",
+            "label": "Deutschland"
+          },
+          {
+            "value": "es",
+            "label": "España"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
     "min_app_version": "0.1.0",
     "id": "snowy-noel",
     "name": "Snowy Noel",

@@ -42,6 +42,7 @@ themselves unless one asks for a new permission.
 | **TED** | ✓ | | Talks, with subtitles |
 | **PeerTube** | ✓ | | Making, learning and open source |
 | **NASA** | ✓ | | Space, rockets and the Earth |
+| **Radio** | ✓ | | Live stations of every country |
 
 "By link" means you paste a video's address into the search box.
 
