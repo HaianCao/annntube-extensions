@@ -863,6 +863,50 @@
   {
     "schema_version": 1,
     "min_app_version": "0.2.1",
+    "id": "nasa",
+    "name": "NASA",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://images.nasa.gov",
+    "kind": "source",
+    "description": "Rocket launches, spacewalks and planets from NASA's own video library, with captions where it has them.",
+    "tags": [
+      "video",
+      "space",
+      "science",
+      "documentary",
+      "js"
+    ],
+    "media_types": [
+      "video"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "images.nasa.gov"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#0b2a5b\"/><circle cx=\"14\" cy=\"17\" r=\"1.500\" fill=\"#fff\"/><circle cx=\"50\" cy=\"14\" r=\"2\" fill=\"#fff\"/><circle cx=\"52\" cy=\"47\" r=\"1.500\" fill=\"#fff\"/><g transform=\"rotate(35 32 32)\"><path d=\"M32 9c7 7 8 17 8 26H24c0-9 1-19 8-26z\" fill=\"#f4f6fa\"/><path d=\"M24 28l-7 11 7-1zM40 28l7 11-7-1z\" fill=\"#e4442f\"/><circle cx=\"32\" cy=\"24\" r=\"4\" fill=\"#4fa3e3\"/><path d=\"M27 37h10l-5 15z\" fill=\"#ffb03f\"/></g></svg>",
+    "readme": "## NASA\n\nWatch videos from the [NASA Image and Video Library](https://images.nasa.gov).\n\n- Search in English, by mission, planet or person: \"Artemis\", \"Mars rover\"\n- Home shows recent videos, then well-known missions\n- English captions where the library has them\n- No account and no key\n\nIt is not made by NASA. Most of the library is free to use; see NASA's [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/nasa/main.js",
+    "main_sha256": "62a91258f528f50379f4b6bbd3665f25f934378b2c4f6a55acbaeddba135532d",
+    "permissions": [
+      "network"
+    ],
+    "hosts": [
+      "images-api.nasa.gov",
+      "images-assets.nasa.gov"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "min_app_version": "0.2.1",
     "id": "niconico",
     "name": "Niconico",
     "version": "0.3.0",

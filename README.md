@@ -40,6 +40,7 @@ themselves unless one asks for a new permission.
 | **Dailymotion** | ✓ | | Videos |
 | **TED** | ✓ | | Talks, with subtitles |
 | **PeerTube** | ✓ | | Making, learning and open source |
+| **NASA** | ✓ | | Space, rockets and the Earth |
 
 "By link" means you paste a video's address into the search box.
 
