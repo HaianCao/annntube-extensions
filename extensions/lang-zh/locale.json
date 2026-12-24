@@ -359,6 +359,8 @@
     "nav.history": "观看记录",
     "nav.home": "首页",
     "nav.later": "稍后观看",
+    "nav.less": "回到前面的项目",
+    "nav.more": "下方还有更多项目",
     "nav.queue": "压缩队列",
     "nav.scanningDir": "媒体库文件夹",
     "nav.settings": "设置",

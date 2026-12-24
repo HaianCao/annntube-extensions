@@ -366,6 +366,8 @@
     "nav.history": "視聴履歴",
     "nav.home": "ホーム",
     "nav.later": "後で見る",
+    "nav.less": "最初の項目に戻る",
+    "nav.more": "下にほかの項目があります",
     "nav.queue": "圧縮キュー",
     "nav.scanningDir": "ライブラリフォルダ",
     "nav.settings": "設定",

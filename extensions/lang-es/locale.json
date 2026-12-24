@@ -359,6 +359,8 @@
     "nav.history": "Historial",
     "nav.home": "Inicio",
     "nav.later": "Ver más tarde",
+    "nav.less": "Volver a las primeras páginas",
+    "nav.more": "Más páginas abajo",
     "nav.queue": "Cola de compresión",
     "nav.scanningDir": "Carpeta de la biblioteca",
     "nav.settings": "Ajustes",

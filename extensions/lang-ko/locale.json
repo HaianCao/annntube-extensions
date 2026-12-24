@@ -359,6 +359,8 @@
     "nav.history": "시청 기록",
     "nav.home": "홈",
     "nav.later": "나중에 볼 동영상",
+    "nav.less": "처음 항목으로",
+    "nav.more": "아래에 항목 더 있음",
     "nav.queue": "압축 대기열",
     "nav.scanningDir": "라이브러리 폴더",
     "nav.settings": "설정",

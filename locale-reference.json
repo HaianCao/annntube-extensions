@@ -359,6 +359,8 @@
     "nav.history": "Watch History",
     "nav.home": "Home",
     "nav.later": "Watch Later",
+    "nav.less": "Back to the first pages",
+    "nav.more": "More pages below",
     "nav.queue": "Compression Queue",
     "nav.scanningDir": "Library Folder",
     "nav.settings": "Settings",
