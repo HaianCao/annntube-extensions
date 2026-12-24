@@ -9,6 +9,13 @@
   "homepage": "https://www.tiktok.com",
   "kind": "source",
   "description": "Stream vertical Shorts and download clips directly via TikTok links.",
+  "description_i18n": {
+    "vi": "Xem video ngắn dạng dọc và tải clip bằng link TikTok.",
+    "ja": "TikTok のリンクから縦型ショート動画を再生、ダウンロード。",
+    "ko": "TikTok 링크로 세로형 짧은 동영상을 재생하고 다운로드합니다.",
+    "zh-CN": "通过 TikTok 链接播放竖屏短视频并下载。",
+    "es": "Reproduce vídeos cortos verticales y descarga clips con enlaces de TikTok."
+  },
   "tags": [
     "shorts",
     "vertical",

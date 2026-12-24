@@ -9,6 +9,13 @@
   "homepage": "https://www.twitch.tv",
   "kind": "source",
   "description": "Stream and download VODs and clips directly via Twitch links.",
+  "description_i18n": {
+    "vi": "Xem và tải buổi phát lại, clip bằng link Twitch.",
+    "ja": "Twitch のリンクから過去の配信やクリップを再生、ダウンロード。",
+    "ko": "Twitch 링크로 다시보기와 클립을 재생하고 다운로드합니다.",
+    "zh-CN": "通过 Twitch 链接播放和下载直播回放与剪辑。",
+    "es": "Reproduce y descarga emisiones pasadas y clips con enlaces de Twitch."
+  },
   "tags": [
     "gaming",
     "vod",

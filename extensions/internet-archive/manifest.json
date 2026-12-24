@@ -9,6 +9,13 @@
   "homepage": "https://archive.org",
   "kind": "source",
   "description": "Search and stream public-domain films, documentaries and old TV from archive.org. Runs as a JS plugin, no yt-dlp needed to play.",
+  "description_i18n": {
+    "vi": "Tìm và xem phim, phim tài liệu và chương trình truyền hình cũ thuộc phạm vi công cộng từ archive.org.",
+    "ja": "archive.org にあるパブリックドメインの映画、ドキュメンタリー、昔のテレビ番組を検索、再生。",
+    "ko": "archive.org에 있는 퍼블릭 도메인 영화, 다큐멘터리, 옛 TV 프로그램을 검색하고 재생합니다.",
+    "zh-CN": "搜索和播放 archive.org 上公有领域的电影、纪录片和老电视节目。",
+    "es": "Busca y reproduce películas, documentales y televisión antigua de dominio público de archive.org."
+  },
   "tags": ["video", "public-domain", "documentary", "classic", "js"],
   "media_types": ["video"],
   "domains": ["archive.org"],

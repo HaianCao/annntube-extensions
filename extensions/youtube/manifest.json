@@ -9,6 +9,13 @@
   "homepage": "https://www.youtube.com",
   "kind": "source",
   "description": "Search, stream up to 1080p, watch Shorts, and download videos from YouTube.",
+  "description_i18n": {
+    "vi": "Tìm, xem tới 1080p, lướt video ngắn và tải video từ YouTube.",
+    "ja": "YouTube の動画を検索、最大 1080p で再生、ショートの視聴、ダウンロード。",
+    "ko": "YouTube 동영상을 검색하고 최대 1080p로 재생하며 쇼츠 시청과 다운로드도 할 수 있습니다.",
+    "zh-CN": "搜索并以最高 1080p 播放 YouTube 视频，观看短视频，也可下载。",
+    "es": "Busca, reproduce hasta 1080p, mira cortos y descarga vídeos de YouTube."
+  },
   "tags": [
     "video",
     "shorts",

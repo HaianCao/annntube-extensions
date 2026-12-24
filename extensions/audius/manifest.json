@@ -9,6 +9,13 @@
   "homepage": "https://audius.co",
   "kind": "source",
   "description": "Music that artists put up themselves: what is played most, artists and playlists.",
+  "description_i18n": {
+    "vi": "Nhạc do chính nghệ sĩ đăng: bài được nghe nhiều nhất, nghệ sĩ và danh sách phát.",
+    "ja": "アーティスト自身が公開した音楽。よく聴かれている曲、アーティスト、プレイリスト。",
+    "ko": "아티스트가 직접 올린 음악: 가장 많이 재생된 곡, 아티스트, 재생목록.",
+    "zh-CN": "由音乐人自己发布的音乐：热门曲目、音乐人和播放列表。",
+    "es": "Música publicada por los propios artistas: lo más escuchado, artistas y listas."
+  },
   "tags": ["audio", "music", "electronic", "hip-hop", "js"],
   "media_types": ["audio"],
   "domains": ["audius.co"],
@@ -17,11 +24,11 @@
     {
       "key": "genre",
       "type": "select",
-      "label": { "en": "Kind of music on Home", "vi": "Thể loại ở Trang chủ" },
+      "label": { "en": "Kind of music on Home", "vi": "Thể loại ở Trang chủ", "ja": "ホームの音楽ジャンル", "ko": "홈의 음악 장르", "zh-CN": "首页的音乐类型", "es": "Género musical en Inicio" },
       "default": "all",
       "options": [
-        {"value": "all", "label": {"en": "All", "vi": "Tất cả"}},
-        {"value": "Electronic", "label": "Electronic"},
+        {"value": "all", "label": { "en": "All", "vi": "Tất cả", "ja": "すべて", "ko": "전체", "zh-CN": "全部", "es": "Todos" }},
+        {"value": "Electronic", "label": { "en": "Electronic", "vi": "Điện tử", "ja": "エレクトロニック", "ko": "일렉트로닉", "zh-CN": "电子", "es": "Electrónica" }},
         {"value": "Hip-Hop/Rap", "label": "Hip-Hop/Rap"},
         {"value": "Lo-Fi", "label": "Lo-Fi"},
         {"value": "House", "label": "House"},
@@ -31,18 +38,18 @@
         {"value": "Rock", "label": "Rock"},
         {"value": "Ambient", "label": "Ambient"},
         {"value": "Jazz", "label": "Jazz"},
-        {"value": "Classical", "label": "Classical"}
+        {"value": "Classical", "label": { "en": "Classical", "vi": "Cổ điển", "ja": "クラシック", "ko": "클래식", "zh-CN": "古典", "es": "Clásica" }}
       ]
     },
     {
       "key": "time",
       "type": "select",
-      "label": { "en": "Played most", "vi": "Nghe nhiều nhất" },
+      "label": { "en": "Played most", "vi": "Nghe nhiều nhất", "ja": "よく聴かれている曲の期間", "ko": "많이 재생된 기간", "zh-CN": "热门时段", "es": "Lo más escuchado" },
       "default": "week",
       "options": [
-        {"value": "week", "label": {"en": "This week", "vi": "Tuần này"}},
-        {"value": "month", "label": {"en": "This month", "vi": "Tháng này"}},
-        {"value": "allTime", "label": {"en": "Of all time", "vi": "Từ trước đến nay"}}
+        {"value": "week", "label": { "en": "This week", "vi": "Tuần này", "ja": "今週", "ko": "이번 주", "zh-CN": "本周", "es": "Esta semana" }},
+        {"value": "month", "label": { "en": "This month", "vi": "Tháng này", "ja": "今月", "ko": "이번 달", "zh-CN": "本月", "es": "Este mes" }},
+        {"value": "allTime", "label": { "en": "Of all time", "vi": "Từ trước đến nay", "ja": "全期間", "ko": "전체 기간", "zh-CN": "历史总计", "es": "De siempre" }}
       ]
     }
   ],

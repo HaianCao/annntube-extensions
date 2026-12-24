@@ -9,6 +9,13 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "theme",
   "description": "Vietnamese Tet: a playful kid under a peach tree, Lac birds and the bronze drum, square cakes on the fire and a village with its New Year's pole.",
+  "description_i18n": {
+    "vi": "Tết Việt Nam: chú dê con tinh nghịch dưới gốc đào, chim Lạc và trống đồng, nồi bánh chưng trên bếp và ngôi làng có cây nêu.",
+    "ja": "ベトナムの旧正月テト。桃の木の下のやんちゃな子ヤギ、ラック鳥と銅鼓、火にかけたバインチュン、ネウの竿が立つ村。",
+    "ko": "베트남 설날 뗏: 복숭아나무 아래 장난꾸러기 새끼 염소, 락 새와 청동 북, 불 위의 바인쯩, 네우 장대가 선 마을.",
+    "zh-CN": "越南春节：桃树下顽皮的小山羊、雒鸟与铜鼓、灶上的粽子，还有立着年竿的村庄。",
+    "es": "El Tet vietnamita: una cabrita juguetona bajo un melocotonero, aves Lac y el tambor de bronce, pasteles al fuego y una aldea con su poste de Año Nuevo."
+  },
   "tags": ["theme", "dark", "tet", "lunar-new-year", "vietnam", "dong-son", "festive"],
   "media_types": [],
   "color_scheme": "dark",

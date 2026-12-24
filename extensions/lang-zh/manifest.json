@@ -9,6 +9,13 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "language",
   "description": "Simplified Chinese (简体中文) community interface translation pack for AnnnTube.",
+  "description_i18n": {
+    "vi": "Bản dịch giao diện AnnnTube sang tiếng Trung giản thể.",
+    "ja": "AnnnTube の画面を簡体字中国語にする言語パック。",
+    "ko": "AnnnTube 화면을 중국어 간체로 바꾸는 언어 팩.",
+    "zh-CN": "AnnnTube 界面的简体中文语言包。",
+    "es": "Traducción al chino simplificado de la interfaz de AnnnTube."
+  },
   "tags": [
     "language",
     "chinese",

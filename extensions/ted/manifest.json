@@ -9,6 +9,13 @@
   "homepage": "https://www.ted.com",
   "kind": "source",
   "description": "TED Talks with subtitles in many languages: the newest ones, talks by topic, and playlists.",
+  "description_i18n": {
+    "vi": "Các bài nói TED có phụ đề nhiều thứ tiếng: bài mới nhất, theo chủ đề và danh sách phát.",
+    "ja": "多言語字幕付きの TED トーク。最新のトーク、トピック別、プレイリスト。",
+    "ko": "여러 언어 자막이 있는 TED 강연: 최신 강연, 주제별 강연, 재생목록.",
+    "zh-CN": "带多语言字幕的 TED 演讲：最新演讲、按主题浏览和播放列表。",
+    "es": "Charlas TED con subtítulos en muchos idiomas: las más nuevas, por tema y listas."
+  },
   "tags": ["video", "talks", "education", "ideas", "js"],
   "media_types": ["video"],
   "domains": ["ted.com"],

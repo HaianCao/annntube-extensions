@@ -9,6 +9,13 @@
   "homepage": "https://images.nasa.gov",
   "kind": "source",
   "description": "Rocket launches, spacewalks and planets from NASA's own video library, with captions where it has them.",
+  "description_i18n": {
+    "vi": "Phóng tên lửa, đi bộ ngoài không gian và các hành tinh, từ kho video của chính NASA, có phụ đề ở những video có sẵn.",
+    "ja": "ロケットの打ち上げ、宇宙遊泳、惑星など、NASA 公式ライブラリの動画。字幕がある動画では字幕も表示できます。",
+    "ko": "로켓 발사, 우주 유영, 행성 등 NASA 공식 자료실의 동영상. 자막이 있는 동영상은 자막도 볼 수 있습니다.",
+    "zh-CN": "来自 NASA 官方资料库的视频：火箭发射、太空行走和行星，部分视频带有字幕。",
+    "es": "Lanzamientos, paseos espaciales y planetas de la videoteca de la propia NASA, con subtítulos cuando los hay."
+  },
   "tags": ["video", "space", "science", "documentary", "js"],
   "media_types": ["video"],
   "domains": ["images.nasa.gov"],

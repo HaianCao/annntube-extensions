@@ -9,6 +9,13 @@
   "homepage": "https://www.dailymotion.com",
   "kind": "source",
   "description": "Search, stream, and download videos from Dailymotion.",
+  "description_i18n": {
+    "vi": "Tìm, xem và tải video từ Dailymotion.",
+    "ja": "Dailymotion の動画を検索、再生、ダウンロード。",
+    "ko": "Dailymotion의 동영상을 검색하고 재생하고 다운로드합니다.",
+    "zh-CN": "搜索、播放和下载 Dailymotion 的视频。",
+    "es": "Busca, reproduce y descarga vídeos de Dailymotion."
+  },
   "tags": [
     "video",
     "news",

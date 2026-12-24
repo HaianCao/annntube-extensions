@@ -10,6 +10,13 @@
     "homepage": "https://audius.co",
     "kind": "source",
     "description": "Music that artists put up themselves: what is played most, artists and playlists.",
+    "description_i18n": {
+      "vi": "Nhạc do chính nghệ sĩ đăng: bài được nghe nhiều nhất, nghệ sĩ và danh sách phát.",
+      "ja": "アーティスト自身が公開した音楽。よく聴かれている曲、アーティスト、プレイリスト。",
+      "ko": "아티스트가 직접 올린 음악: 가장 많이 재생된 곡, 아티스트, 재생목록.",
+      "zh-CN": "由音乐人自己发布的音乐：热门曲目、音乐人和播放列表。",
+      "es": "Música publicada por los propios artistas: lo más escuchado, artistas y listas."
+    },
     "tags": [
       "audio",
       "music",
@@ -45,7 +52,11 @@
         "type": "select",
         "label": {
           "en": "Kind of music on Home",
-          "vi": "Thể loại ở Trang chủ"
+          "vi": "Thể loại ở Trang chủ",
+          "ja": "ホームの音楽ジャンル",
+          "ko": "홈의 음악 장르",
+          "zh-CN": "首页的音乐类型",
+          "es": "Género musical en Inicio"
         },
         "default": "all",
         "options": [
@@ -53,12 +64,23 @@
             "value": "all",
             "label": {
               "en": "All",
-              "vi": "Tất cả"
+              "vi": "Tất cả",
+              "ja": "すべて",
+              "ko": "전체",
+              "zh-CN": "全部",
+              "es": "Todos"
             }
           },
           {
             "value": "Electronic",
-            "label": "Electronic"
+            "label": {
+              "en": "Electronic",
+              "vi": "Điện tử",
+              "ja": "エレクトロニック",
+              "ko": "일렉트로닉",
+              "zh-CN": "电子",
+              "es": "Electrónica"
+            }
           },
           {
             "value": "Hip-Hop/Rap",
@@ -98,7 +120,14 @@
           },
           {
             "value": "Classical",
-            "label": "Classical"
+            "label": {
+              "en": "Classical",
+              "vi": "Cổ điển",
+              "ja": "クラシック",
+              "ko": "클래식",
+              "zh-CN": "古典",
+              "es": "Clásica"
+            }
           }
         ]
       },
@@ -107,7 +136,11 @@
         "type": "select",
         "label": {
           "en": "Played most",
-          "vi": "Nghe nhiều nhất"
+          "vi": "Nghe nhiều nhất",
+          "ja": "よく聴かれている曲の期間",
+          "ko": "많이 재생된 기간",
+          "zh-CN": "热门时段",
+          "es": "Lo más escuchado"
         },
         "default": "week",
         "options": [
@@ -115,21 +148,33 @@
             "value": "week",
             "label": {
               "en": "This week",
-              "vi": "Tuần này"
+              "vi": "Tuần này",
+              "ja": "今週",
+              "ko": "이번 주",
+              "zh-CN": "本周",
+              "es": "Esta semana"
             }
           },
           {
             "value": "month",
             "label": {
               "en": "This month",
-              "vi": "Tháng này"
+              "vi": "Tháng này",
+              "ja": "今月",
+              "ko": "이번 달",
+              "zh-CN": "本月",
+              "es": "Este mes"
             }
           },
           {
             "value": "allTime",
             "label": {
               "en": "Of all time",
-              "vi": "Từ trước đến nay"
+              "vi": "Từ trước đến nay",
+              "ja": "全期間",
+              "ko": "전체 기간",
+              "zh-CN": "历史总计",
+              "es": "De siempre"
             }
           }
         ]
@@ -147,6 +192,13 @@
     "homepage": "https://www.bilibili.com",
     "kind": "source",
     "description": "Search, stream, and download videos and anime from Bilibili, with your own recommendations once signed in.",
+    "description_i18n": {
+      "vi": "Tìm, xem và tải video, anime từ Bilibili, có gợi ý riêng của bạn khi đã đăng nhập.",
+      "ja": "Bilibili の動画やアニメを検索、再生、ダウンロード。サインインすると自分向けのおすすめも表示されます。",
+      "ko": "Bilibili의 동영상과 애니메이션을 검색하고 재생하고 다운로드합니다. 로그인하면 맞춤 추천도 볼 수 있습니다.",
+      "zh-CN": "搜索、播放和下载 Bilibili 的视频与动画，登录后还能看到为你推荐的内容。",
+      "es": "Busca, reproduce y descarga vídeos y anime de Bilibili, con tus propias recomendaciones al iniciar sesión."
+    },
     "tags": [
       "anime",
       "video",
@@ -193,6 +245,13 @@
     "homepage": "https://www.dailymotion.com",
     "kind": "source",
     "description": "Search, stream, and download videos from Dailymotion.",
+    "description_i18n": {
+      "vi": "Tìm, xem và tải video từ Dailymotion.",
+      "ja": "Dailymotion の動画を検索、再生、ダウンロード。",
+      "ko": "Dailymotion의 동영상을 검색하고 재생하고 다운로드합니다.",
+      "zh-CN": "搜索、播放和下载 Dailymotion 的视频。",
+      "es": "Busca, reproduce y descarga vídeos de Dailymotion."
+    },
     "tags": [
       "video",
       "news",
@@ -233,6 +292,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "theme",
     "description": "High-contrast purple & cyan dark palette inspired by Dracula.",
+    "description_i18n": {
+      "vi": "Bảng màu tối tương phản cao, tím và xanh lơ, lấy cảm hứng từ Dracula.",
+      "ja": "Dracula に着想を得た、紫とシアンの高コントラストなダークテーマ。",
+      "ko": "Dracula에서 영감을 받은 보라색과 청록색의 고대비 어두운 테마.",
+      "zh-CN": "受 Dracula 启发的高对比度深色主题，以紫色和青色为主。",
+      "es": "Paleta oscura de alto contraste, en morado y cian, inspirada en Dracula."
+    },
     "tags": [
       "theme",
       "dark",
@@ -277,6 +343,13 @@
     "homepage": "https://www.facebook.com/watch",
     "kind": "source",
     "description": "Stream and download public or signed-in videos and Reels from Facebook.",
+    "description_i18n": {
+      "vi": "Xem và tải video, Reels công khai hoặc cần đăng nhập từ Facebook.",
+      "ja": "Facebook の公開動画やサインインが必要な動画、リールを再生、ダウンロード。",
+      "ko": "Facebook의 공개 동영상이나 로그인이 필요한 동영상, 릴스를 재생하고 다운로드합니다.",
+      "zh-CN": "播放和下载 Facebook 上公开的或需要登录的视频与 Reels。",
+      "es": "Reproduce y descarga vídeos y Reels de Facebook, públicos o con tu sesión iniciada."
+    },
     "tags": [
       "video",
       "reels",
@@ -318,6 +391,13 @@
     "homepage": "https://archive.org",
     "kind": "source",
     "description": "Search and stream public-domain films, documentaries and old TV from archive.org. Runs as a JS plugin, no yt-dlp needed to play.",
+    "description_i18n": {
+      "vi": "Tìm và xem phim, phim tài liệu và chương trình truyền hình cũ thuộc phạm vi công cộng từ archive.org.",
+      "ja": "archive.org にあるパブリックドメインの映画、ドキュメンタリー、昔のテレビ番組を検索、再生。",
+      "ko": "archive.org에 있는 퍼블릭 도메인 영화, 다큐멘터리, 옛 TV 프로그램을 검색하고 재생합니다.",
+      "zh-CN": "搜索和播放 archive.org 上公有领域的电影、纪录片和老电视节目。",
+      "es": "Busca y reproduce películas, documentales y televisión antigua de dominio público de archive.org."
+    },
     "tags": [
       "video",
       "public-domain",
@@ -359,6 +439,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "language",
     "description": "Spanish (Español) community interface translation pack for AnnnTube.",
+    "description_i18n": {
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Tây Ban Nha.",
+      "ja": "AnnnTube の画面をスペイン語にする言語パック。",
+      "ko": "AnnnTube 화면을 스페인어로 바꾸는 언어 팩.",
+      "zh-CN": "AnnnTube 界面的西班牙语语言包。",
+      "es": "Traducción al español de la interfaz de AnnnTube."
+    },
     "tags": [
       "language",
       "spanish",
@@ -667,6 +754,7 @@
       "import.removeSub": "Quitar",
       "import.save": "Guardar cambios",
       "import.skippedMsg": "archivos no compatibles omitidos: {n}",
+      "import.fileKind": "Vídeo y audio",
       "import.sourceFiles": "Archivos multimedia de origen ({n} seleccionados)",
       "import.subFailedMsg": "No se añadieron los subtítulos. {err}",
       "import.subLabel": "Subtítulos externos (.srt / .vtt; opcional)",
@@ -694,7 +782,7 @@
       "lib.emptyContinue": "Aún no tienes vídeos a medias. Reproduce uno un momento y vuelve aquí.",
       "lib.emptyFiltered": "Ningún vídeo coincide con la búsqueda o el filtro actual.",
       "lib.emptyHistory": "Aún no hay historial. Reproduce cualquier vídeo para empezar a registrarlo.",
-      "lib.emptyHomeShorts": "Todos los vídeos de esta carpeta duran un minuto o menos, así que están en Shorts. En Todos los vídeos aparecen todos.",
+      "lib.emptyHomeShorts": "Todos los vídeos de esta carpeta duran un minuto o menos, así que están en Cortos. En Todos los vídeos aparecen todos.",
       "lib.expandDesc": "Instala fuentes en la tienda de extensiones para buscar y ver vídeos directamente en la app.",
       "lib.expandTitle": "Añade fuentes en línea",
       "lib.filterAll": "Todos",
@@ -712,19 +800,19 @@
       "lib.searchEmpty": "No se han encontrado vídeos. Prueba con otras palabras o activa más fuentes en Extensiones.",
       "lib.searchNow": "Buscar ahora",
       "lib.searchOnlineBtn": "Buscar «{q}» en las fuentes en línea (Enter)",
-      "lib.shortsEmptyDesc": "Busca o mira algunos vídeos para que AnnnTube pueda recomendarte Shorts.",
+      "lib.shortsEmptyDesc": "Busca o mira algunos vídeos para que AnnnTube pueda recomendarte cortos.",
       "lib.shortsEmptyLocal": "No hay vídeos cortos (≤ 60 s) en tu biblioteca local.",
-      "lib.shortsEmptyTitle": "Aún no hay Shorts recomendados",
-      "lib.shortsLocal": "Shorts locales",
-      "lib.shortsRecs": "Shorts de varias fuentes",
-      "lib.shortsRefresh": "Actualizar Shorts",
+      "lib.shortsEmptyTitle": "Aún no hay cortos recomendados",
+      "lib.shortsLocal": "Cortos locales",
+      "lib.shortsRecs": "Cortos de varias fuentes",
+      "lib.shortsRefresh": "Actualizar cortos",
       "lib.sortDuration": "Mayor duración",
       "lib.sortName": "Nombre A → Z (episodios)",
       "lib.sortRecent": "Más recientes",
       "lib.sourceAll": "Todas las fuentes",
       "lib.sourceLocal": "En este dispositivo",
       "lib.treeLong": "Vídeos",
-      "lib.treeShorts": "Shorts",
+      "lib.treeShorts": "Cortos",
       "lib.treeTitle": "Resultados de búsqueda (este dispositivo y fuentes en línea)",
       "nav.all": "Todos los vídeos",
       "nav.continue": "Seguir viendo",
@@ -739,7 +827,7 @@
       "nav.queue": "Cola de compresión",
       "nav.scanningDir": "Carpeta de la biblioteca",
       "nav.settings": "Ajustes",
-      "nav.shorts": "Shorts",
+      "nav.shorts": "Cortos",
       "player.audioOnly": "Modo solo audio",
       "player.back": "Atrás",
       "player.back10": "Retroceder 10 segundos",
@@ -926,12 +1014,13 @@
       "settings.title": "Ajustes",
       "settings.unhide": "Volver a mostrar",
       "settings.workFiles": "Archivos temporales de compresión",
-      "shorts.loading": "Cargando Short...",
+      "shorts.one": "Corto",
+      "shorts.loading": "Cargando corto...",
       "shorts.mute": "Silenciar (M)",
-      "shorts.next": "Siguiente Short (↓ / desplázate hacia abajo)",
+      "shorts.next": "Siguiente corto (↓ / desplázate hacia abajo)",
       "shorts.pause": "Pausar (Espacio)",
       "shorts.play": "Reproducir (Espacio)",
-      "shorts.prev": "Short anterior (↑)",
+      "shorts.prev": "Corto anterior (↑)",
       "shorts.save": "Guardar en la biblioteca",
       "shorts.unmute": "Activar el sonido (M)",
       "theme.annn-studio": "AnnnTube Studio",
@@ -965,19 +1054,19 @@
       "tour.mini": "Convierte la app en una ventana pequeña que queda encima de las demás. Arrastra los bordes para cambiar su tamaño y haz doble clic para volver.",
       "tour.miniTitle": "Mira mientras haces otras cosas",
       "tour.next": "Siguiente",
-      "tour.openShort": "Pulsa cualquier Short.",
-      "tour.openShortTitle": "Abre un Short",
-      "tour.openShortWait": "Buscando Shorts. Si tarda mucho, omite este paso.",
+      "tour.openShort": "Pulsa cualquier corto.",
+      "tour.openShortTitle": "Abre un corto",
+      "tour.openShortWait": "Buscando cortos. Si tarda mucho, omite este paso.",
       "tour.picture": "La app elige el mejor nivel que tu ordenador mueve con fluidez. Pulsa este engranaje para cambiarlo, activar los subtítulos o ajustar la velocidad.",
       "tour.pictureTitle": "La imagen ya es más nítida",
       "tour.quit": "Salir de la guía",
-      "tour.shorts": "Pulsa Shorts para ver vídeos cortos.",
-      "tour.shortsTitle": "Explora los Shorts",
+      "tour.shorts": "Pulsa Cortos para ver vídeos de menos de un minuto.",
+      "tour.shortsTitle": "Explora los cortos",
       "tour.skip": "Omitir este paso",
       "tour.source": "Pulsa {name}. También puedes elegir otra fuente de la lista.",
       "tour.sourceNone": "La lista aún no está aquí. Comprueba tu conexión y pulsa el botón de actualizar junto al cuadro de búsqueda, u omite este paso.",
       "tour.sourceTitle": "Instala tu primera fuente",
-      "tour.swipe": "Gira la rueda del ratón o pulsa las flechas para pasar a otro Short. La ventana pequeña también funciona aquí.",
+      "tour.swipe": "Gira la rueda del ratón o pulsa las flechas para pasar a otro corto. La ventana pequeña también funciona aquí.",
       "tour.swipeTitle": "Pasa de uno a otro",
       "tour.watch": "Pulsa cualquier vídeo que te guste para verlo.",
       "tour.watchSearch": "Escribe lo que quieres ver, pulsa Enter y luego un vídeo. Aquí también puedes pegar un enlace.",
@@ -1024,6 +1113,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "language",
     "description": "Japanese (日本語) community interface translation pack for AnnnTube.",
+    "description_i18n": {
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Nhật.",
+      "ja": "AnnnTube の画面を日本語にする言語パック。",
+      "ko": "AnnnTube 화면을 일본어로 바꾸는 언어 팩.",
+      "zh-CN": "AnnnTube 界面的日语语言包。",
+      "es": "Traducción al japonés de la interfaz de AnnnTube."
+    },
     "tags": [
       "language",
       "japanese",
@@ -1339,6 +1435,7 @@
       "import.removeSub": "クリア",
       "import.save": "変更を保存",
       "import.skippedMsg": "対応していない {n} 個のファイルをスキップしました",
+      "import.fileKind": "動画と音声",
       "import.sourceFiles": "元のメディアファイル（{n} 個選択）",
       "import.subFailedMsg": "字幕を追加できませんでした。{err}",
       "import.subLabel": "外部字幕（.srt / .vtt — 任意）",
@@ -1599,6 +1696,7 @@
       "settings.title": "設定",
       "settings.unhide": "再表示",
       "settings.workFiles": "圧縮の一時ファイル",
+      "shorts.one": "ショート",
       "shorts.loading": "ショートを読み込み中...",
       "shorts.mute": "ミュート（M）",
       "shorts.next": "次のショート（↓ / 下にスクロール）",
@@ -1698,6 +1796,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "language",
     "description": "Korean (한국어) community interface translation pack for AnnnTube.",
+    "description_i18n": {
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Hàn.",
+      "ja": "AnnnTube の画面を韓国語にする言語パック。",
+      "ko": "AnnnTube 화면을 한국어로 바꾸는 언어 팩.",
+      "zh-CN": "AnnnTube 界面的韩语语言包。",
+      "es": "Traducción al coreano de la interfaz de AnnnTube."
+    },
     "tags": [
       "language",
       "korean",
@@ -2006,6 +2111,7 @@
       "import.removeSub": "지우기",
       "import.save": "변경사항 저장",
       "import.skippedMsg": "지원하지 않는 파일 {n}개를 건너뜀",
+      "import.fileKind": "동영상 및 오디오",
       "import.sourceFiles": "원본 미디어 파일 ({n}개 선택됨)",
       "import.subFailedMsg": "자막을 추가하지 못했습니다. {err}",
       "import.subLabel": "외부 자막 (.srt / .vtt, 선택)",
@@ -2033,7 +2139,7 @@
       "lib.emptyContinue": "아직 보던 동영상이 없습니다. 동영상을 잠시 재생한 뒤 다시 와 보세요.",
       "lib.emptyFiltered": "현재 검색어나 필터와 일치하는 동영상이 없습니다.",
       "lib.emptyHistory": "아직 시청 기록이 없습니다. 동영상을 재생하면 기록이 시작됩니다.",
-      "lib.emptyHomeShorts": "이 폴더의 동영상은 모두 1분 이하라서 Shorts에 있습니다. 모든 동영상에서 전체를 볼 수 있습니다.",
+      "lib.emptyHomeShorts": "이 폴더의 동영상은 모두 1분 이하라서 쇼츠에 있습니다. 모든 동영상에서 전체를 볼 수 있습니다.",
       "lib.expandDesc": "확장 프로그램 마켓플레이스에서 소스를 설치하면 앱에서 바로 동영상을 검색하고 볼 수 있습니다.",
       "lib.expandTitle": "온라인 소스 추가",
       "lib.filterAll": "전체",
@@ -2051,19 +2157,19 @@
       "lib.searchEmpty": "동영상을 찾지 못했습니다. 다른 단어로 검색하거나 확장 프로그램에서 소스를 더 켜 보세요.",
       "lib.searchNow": "지금 검색",
       "lib.searchOnlineBtn": "온라인 소스에서 \"{q}\" 검색 (Enter)",
-      "lib.shortsEmptyDesc": "검색하거나 동영상을 몇 개 보면 AnnnTube가 Shorts를 추천해 드립니다.",
+      "lib.shortsEmptyDesc": "검색하거나 동영상을 몇 개 보면 AnnnTube가 쇼츠를 추천해 드립니다.",
       "lib.shortsEmptyLocal": "로컬 라이브러리에 짧은 동영상(60초 이하)이 없습니다.",
-      "lib.shortsEmptyTitle": "아직 추천 Shorts가 없습니다",
-      "lib.shortsLocal": "로컬 Shorts",
-      "lib.shortsRecs": "여러 소스의 Shorts",
-      "lib.shortsRefresh": "Shorts 새로고침",
+      "lib.shortsEmptyTitle": "아직 추천 쇼츠가 없습니다",
+      "lib.shortsLocal": "로컬 쇼츠",
+      "lib.shortsRecs": "여러 소스의 쇼츠",
+      "lib.shortsRefresh": "쇼츠 새로고침",
       "lib.sortDuration": "긴 순서",
       "lib.sortName": "이름순 (회차)",
       "lib.sortRecent": "최신순",
       "lib.sourceAll": "모든 소스",
       "lib.sourceLocal": "이 기기",
       "lib.treeLong": "동영상",
-      "lib.treeShorts": "Shorts",
+      "lib.treeShorts": "쇼츠",
       "lib.treeTitle": "검색 결과 (이 기기 및 온라인 소스)",
       "nav.all": "모든 동영상",
       "nav.continue": "이어서 보기",
@@ -2078,7 +2184,7 @@
       "nav.queue": "압축 대기열",
       "nav.scanningDir": "라이브러리 폴더",
       "nav.settings": "설정",
-      "nav.shorts": "Shorts",
+      "nav.shorts": "쇼츠",
       "player.audioOnly": "오디오 전용 모드",
       "player.back": "뒤로",
       "player.back10": "10초 뒤로",
@@ -2265,12 +2371,13 @@
       "settings.title": "설정",
       "settings.unhide": "다시 표시",
       "settings.workFiles": "임시 압축 파일",
-      "shorts.loading": "Shorts 불러오는 중...",
+      "shorts.one": "쇼츠",
+      "shorts.loading": "쇼츠 불러오는 중...",
       "shorts.mute": "음소거 (M)",
-      "shorts.next": "다음 Shorts (↓ / 아래로 스크롤)",
+      "shorts.next": "다음 쇼츠 (↓ / 아래로 스크롤)",
       "shorts.pause": "일시중지 (Space)",
       "shorts.play": "재생 (Space)",
-      "shorts.prev": "이전 Shorts (↑)",
+      "shorts.prev": "이전 쇼츠 (↑)",
       "shorts.save": "라이브러리에 저장",
       "shorts.unmute": "음소거 해제 (M)",
       "theme.annn-studio": "AnnnTube 스튜디오",
@@ -2304,19 +2411,19 @@
       "tour.mini": "앱이 다른 앱 위에 떠 있는 작은 창이 됩니다. 가장자리를 끌어 크기를 바꾸고, 두 번 클릭하면 돌아갑니다.",
       "tour.miniTitle": "다른 일을 하면서 보기",
       "tour.next": "다음",
-      "tour.openShort": "아무 Shorts나 누르세요.",
-      "tour.openShortTitle": "Shorts 열기",
-      "tour.openShortWait": "Shorts를 찾고 있습니다. 오래 걸리면 이 단계를 건너뛰세요.",
+      "tour.openShort": "아무 쇼츠나 누르세요.",
+      "tour.openShortTitle": "쇼츠 열기",
+      "tour.openShortWait": "쇼츠를 찾고 있습니다. 오래 걸리면 이 단계를 건너뛰세요.",
       "tour.picture": "이 컴퓨터에서 매끄럽게 돌아가는 가장 좋은 수준을 앱이 고릅니다. 이 톱니바퀴를 눌러 바꾸거나 자막을 켜고 속도를 설정하세요.",
       "tour.pictureTitle": "화면이 이미 더 선명합니다",
       "tour.quit": "가이드 나가기",
-      "tour.shorts": "짧은 동영상을 보려면 Shorts를 누르세요.",
-      "tour.shortsTitle": "Shorts 둘러보기",
+      "tour.shorts": "1분 이하의 짧은 동영상을 보려면 쇼츠를 누르세요.",
+      "tour.shortsTitle": "쇼츠 둘러보기",
       "tour.skip": "이 단계 건너뛰기",
       "tour.source": "{name}을(를) 누르세요. 목록에서 다른 소스를 골라도 됩니다.",
       "tour.sourceNone": "목록이 아직 없습니다. 연결을 확인하고 검색창 옆의 새로고침 버튼을 누르거나 이 단계를 건너뛰세요.",
       "tour.sourceTitle": "첫 소스 설치",
-      "tour.swipe": "마우스 휠을 돌리거나 화살표를 누르면 다른 Shorts로 넘어갑니다. 작은 창은 여기서도 쓸 수 있습니다.",
+      "tour.swipe": "마우스 휠을 돌리거나 화살표를 누르면 다른 쇼츠로 넘어갑니다. 작은 창은 여기서도 쓸 수 있습니다.",
       "tour.swipeTitle": "넘겨 보기",
       "tour.watch": "마음에 드는 동영상을 눌러 시청하세요.",
       "tour.watchSearch": "보고 싶은 것을 입력하고 Enter를 누른 뒤 동영상을 누르세요. 링크를 붙여 넣어도 됩니다.",
@@ -2363,6 +2470,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "language",
     "description": "Simplified Chinese (简体中文) community interface translation pack for AnnnTube.",
+    "description_i18n": {
+      "vi": "Bản dịch giao diện AnnnTube sang tiếng Trung giản thể.",
+      "ja": "AnnnTube の画面を簡体字中国語にする言語パック。",
+      "ko": "AnnnTube 화면을 중국어 간체로 바꾸는 언어 팩.",
+      "zh-CN": "AnnnTube 界面的简体中文语言包。",
+      "es": "Traducción al chino simplificado de la interfaz de AnnnTube."
+    },
     "tags": [
       "language",
       "chinese",
@@ -2671,6 +2785,7 @@
       "import.removeSub": "清除",
       "import.save": "保存更改",
       "import.skippedMsg": "跳过了 {n} 个不支持的文件",
+      "import.fileKind": "视频和音频",
       "import.sourceFiles": "源媒体文件（已选择 {n} 个）",
       "import.subFailedMsg": "字幕未能添加。{err}",
       "import.subLabel": "外挂字幕（.srt / .vtt，可选）",
@@ -2698,7 +2813,7 @@
       "lib.emptyContinue": "还没有看到一半的视频。播放一会儿视频，再回到这里看看。",
       "lib.emptyFiltered": "没有符合当前搜索或筛选条件的视频。",
       "lib.emptyHistory": "还没有观看记录。播放任意视频即可开始记录。",
-      "lib.emptyHomeShorts": "此文件夹中的视频都不超过一分钟，因此放在 Shorts 中。“全部视频”会列出所有视频。",
+      "lib.emptyHomeShorts": "此文件夹中的视频都不超过一分钟，因此放在“短视频”中。“全部视频”会列出所有视频。",
       "lib.expandDesc": "在扩展市场中安装来源，即可直接在应用中搜索和观看视频。",
       "lib.expandTitle": "添加在线来源",
       "lib.filterAll": "全部",
@@ -2716,19 +2831,19 @@
       "lib.searchEmpty": "没有找到视频。换个关键词试试，或在扩展中启用更多来源。",
       "lib.searchNow": "立即搜索",
       "lib.searchOnlineBtn": "在在线来源中搜索“{q}”（Enter）",
-      "lib.shortsEmptyDesc": "搜索或观看几个视频，AnnnTube 就能为你推荐 Shorts。",
+      "lib.shortsEmptyDesc": "搜索或观看几个视频，AnnnTube 就能为你推荐短视频。",
       "lib.shortsEmptyLocal": "本地媒体库中没有短视频（≤ 60 秒）。",
-      "lib.shortsEmptyTitle": "还没有 Shorts 推荐",
-      "lib.shortsLocal": "本地 Shorts",
-      "lib.shortsRecs": "多来源 Shorts",
-      "lib.shortsRefresh": "刷新 Shorts",
+      "lib.shortsEmptyTitle": "还没有短视频推荐",
+      "lib.shortsLocal": "本地短视频",
+      "lib.shortsRecs": "多来源短视频",
+      "lib.shortsRefresh": "刷新短视频",
       "lib.sortDuration": "时长最长",
       "lib.sortName": "名称 A → Z（分集）",
       "lib.sortRecent": "最新",
       "lib.sourceAll": "全部来源",
       "lib.sourceLocal": "本设备",
       "lib.treeLong": "视频",
-      "lib.treeShorts": "Shorts",
+      "lib.treeShorts": "短视频",
       "lib.treeTitle": "搜索结果（本设备和在线来源）",
       "nav.all": "全部视频",
       "nav.continue": "继续观看",
@@ -2743,7 +2858,7 @@
       "nav.queue": "压缩队列",
       "nav.scanningDir": "媒体库文件夹",
       "nav.settings": "设置",
-      "nav.shorts": "Shorts",
+      "nav.shorts": "短视频",
       "player.audioOnly": "纯音频模式",
       "player.back": "返回",
       "player.back10": "后退 10 秒",
@@ -2930,12 +3045,13 @@
       "settings.title": "设置",
       "settings.unhide": "重新显示",
       "settings.workFiles": "压缩临时文件",
-      "shorts.loading": "正在加载 Shorts...",
+      "shorts.one": "短视频",
+      "shorts.loading": "正在加载短视频...",
       "shorts.mute": "静音（M）",
-      "shorts.next": "下一个 Shorts（↓ / 向下滚动）",
+      "shorts.next": "下一个（↓ / 向下滚动）",
       "shorts.pause": "暂停（Space）",
       "shorts.play": "播放（Space）",
-      "shorts.prev": "上一个 Shorts（↑）",
+      "shorts.prev": "上一个（↑）",
       "shorts.save": "保存到媒体库",
       "shorts.unmute": "取消静音（M）",
       "theme.annn-studio": "AnnnTube 工作室",
@@ -2969,19 +3085,19 @@
       "tour.mini": "这会把应用变成始终位于其他应用之上的小窗口。拖动边缘可调整大小，双击即可返回。",
       "tour.miniTitle": "一边做别的事一边看",
       "tour.next": "下一步",
-      "tour.openShort": "点击任意一个 Shorts。",
-      "tour.openShortTitle": "打开一个 Shorts",
-      "tour.openShortWait": "正在查找 Shorts。如果时间太长，跳过这一步即可。",
+      "tour.openShort": "点击任意一个短视频。",
+      "tour.openShortTitle": "打开一个短视频",
+      "tour.openShortWait": "正在查找短视频。如果时间太长，跳过这一步即可。",
       "tour.picture": "应用会选择你的电脑能流畅运行的最佳级别。点击这个齿轮可以更改级别、打开字幕或设置速度。",
       "tour.pictureTitle": "画面已经更清晰了",
       "tour.quit": "退出指南",
-      "tour.shorts": "点击 Shorts 观看短视频。",
-      "tour.shortsTitle": "浏览 Shorts",
+      "tour.shorts": "点击“短视频”，观看一分钟以内的视频。",
+      "tour.shortsTitle": "浏览短视频",
       "tour.skip": "跳过这一步",
       "tour.source": "点击 {name}。你也可以从列表中选择其他来源。",
       "tour.sourceNone": "列表还没有出现。请检查网络连接并点击搜索框旁的刷新按钮，或跳过这一步。",
       "tour.sourceTitle": "安装你的第一个来源",
-      "tour.swipe": "滚动鼠标滚轮或按方向键即可切换到其他 Shorts。小窗口在这里也能用。",
+      "tour.swipe": "滚动鼠标滚轮或按方向键即可切换到其他短视频。小窗口在这里也能用。",
       "tour.swipeTitle": "逐个浏览",
       "tour.watch": "点击任意你喜欢的视频即可观看。",
       "tour.watchSearch": "输入你想看的内容并按 Enter，然后点击一个视频。你也可以在这里粘贴链接。",
@@ -3028,6 +3144,13 @@
     "homepage": "https://images.nasa.gov",
     "kind": "source",
     "description": "Rocket launches, spacewalks and planets from NASA's own video library, with captions where it has them.",
+    "description_i18n": {
+      "vi": "Phóng tên lửa, đi bộ ngoài không gian và các hành tinh, từ kho video của chính NASA, có phụ đề ở những video có sẵn.",
+      "ja": "ロケットの打ち上げ、宇宙遊泳、惑星など、NASA 公式ライブラリの動画。字幕がある動画では字幕も表示できます。",
+      "ko": "로켓 발사, 우주 유영, 행성 등 NASA 공식 자료실의 동영상. 자막이 있는 동영상은 자막도 볼 수 있습니다.",
+      "zh-CN": "来自 NASA 官方资料库的视频：火箭发射、太空行走和行星，部分视频带有字幕。",
+      "es": "Lanzamientos, paseos espaciales y planetas de la videoteca de la propia NASA, con subtítulos cuando los hay."
+    },
     "tags": [
       "video",
       "space",
@@ -3072,6 +3195,13 @@
     "homepage": "https://www.nicovideo.jp",
     "kind": "source",
     "description": "Search, stream, and download videos from Niconico (nicovideo.jp).",
+    "description_i18n": {
+      "vi": "Tìm, xem và tải video từ Niconico (nicovideo.jp).",
+      "ja": "ニコニコ動画（nicovideo.jp）の動画を検索、再生、ダウンロード。",
+      "ko": "니코니코 동화(nicovideo.jp)의 동영상을 검색하고 재생하고 다운로드합니다.",
+      "zh-CN": "搜索、播放和下载 Niconico（nicovideo.jp）的视频。",
+      "es": "Busca, reproduce y descarga vídeos de Niconico (nicovideo.jp)."
+    },
     "tags": [
       "anime",
       "japan",
@@ -3115,6 +3245,13 @@
     "homepage": "https://joinpeertube.org",
     "kind": "source",
     "description": "Videos about making, learning, open source and animation from PeerTube, the free network of video sites without ads.",
+    "description_i18n": {
+      "vi": "Video về chế tạo, học tập, mã nguồn mở và hoạt hình từ PeerTube, mạng lưới tự do gồm các trang video không quảng cáo.",
+      "ja": "広告のない自由な動画サイトのネットワーク PeerTube から、ものづくり、学び、オープンソース、アニメーションの動画。",
+      "ko": "광고 없는 자유로운 동영상 사이트 네트워크 PeerTube의 만들기, 배움, 오픈 소스, 애니메이션 동영상.",
+      "zh-CN": "来自 PeerTube 的视频，内容涵盖手工制作、学习、开源和动画。PeerTube 是由无广告视频网站组成的自由网络。",
+      "es": "Vídeos sobre creación, aprendizaje, código abierto y animación de PeerTube, la red libre de sitios de vídeo sin anuncios."
+    },
     "tags": [
       "video",
       "open-source",
@@ -3154,11 +3291,19 @@
         "type": "select",
         "label": {
           "en": "Instance",
-          "vi": "Máy chủ"
+          "vi": "Máy chủ",
+          "ja": "サーバー",
+          "ko": "서버",
+          "zh-CN": "服务器",
+          "es": "Servidor"
         },
         "description": {
           "en": "The PeerTube server to search and fill Home from. Links of any of them play.",
-          "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được."
+          "vi": "Máy chủ PeerTube dùng để tìm kiếm và gợi ý ở Trang chủ. Link của máy chủ nào cũng phát được.",
+          "ja": "検索とホームのおすすめに使う PeerTube サーバー。リンクはどのサーバーのものでも再生できます。",
+          "ko": "검색과 홈 추천에 쓸 PeerTube 서버입니다. 링크는 어느 서버의 것이든 재생됩니다.",
+          "zh-CN": "用于搜索和首页推荐的 PeerTube 服务器。任何服务器的链接都能播放。",
+          "es": "Servidor de PeerTube para la búsqueda y para Inicio. Se reproducen enlaces de cualquiera de ellos."
         },
         "default": "all",
         "options": [
@@ -3166,7 +3311,11 @@
             "value": "all",
             "label": {
               "en": "Several at once",
-              "vi": "Nhiều máy chủ cùng lúc"
+              "vi": "Nhiều máy chủ cùng lúc",
+              "ja": "複数のサーバーを同時に",
+              "ko": "여러 서버 동시에",
+              "zh-CN": "同时使用多个服务器",
+              "es": "Varios a la vez"
             }
           },
           {
@@ -3175,19 +3324,47 @@
           },
           {
             "value": "tilvids.com",
-            "label": "tilvids.com — learning, tech"
+            "label": {
+              "en": "tilvids.com — learning, tech",
+              "vi": "tilvids.com — học tập, công nghệ",
+              "ja": "tilvids.com — 学び、テクノロジー",
+              "ko": "tilvids.com — 배움, 기술",
+              "zh-CN": "tilvids.com — 学习、科技",
+              "es": "tilvids.com — aprendizaje, tecnología"
+            }
           },
           {
             "value": "diode.zone",
-            "label": "diode.zone — electronics, making"
+            "label": {
+              "en": "diode.zone — electronics, making",
+              "vi": "diode.zone — điện tử, chế tạo",
+              "ja": "diode.zone — 電子工作、ものづくり",
+              "ko": "diode.zone — 전자, 만들기",
+              "zh-CN": "diode.zone — 电子、制作",
+              "es": "diode.zone — electrónica, creación"
+            }
           },
           {
             "value": "makertube.net",
-            "label": "makertube.net — makers, DIY"
+            "label": {
+              "en": "makertube.net — makers, DIY",
+              "vi": "makertube.net — chế tạo, tự làm",
+              "ja": "makertube.net — ものづくり、DIY",
+              "ko": "makertube.net — 메이커, DIY",
+              "zh-CN": "makertube.net — 创客、DIY",
+              "es": "makertube.net — creadores, bricolaje"
+            }
           },
           {
             "value": "video.infosec.exchange",
-            "label": "video.infosec.exchange — security"
+            "label": {
+              "en": "video.infosec.exchange — security",
+              "vi": "video.infosec.exchange — bảo mật",
+              "ja": "video.infosec.exchange — セキュリティ",
+              "ko": "video.infosec.exchange — 보안",
+              "zh-CN": "video.infosec.exchange — 安全",
+              "es": "video.infosec.exchange — seguridad"
+            }
           }
         ]
       },
@@ -3196,7 +3373,11 @@
         "type": "select",
         "label": {
           "en": "Home shows",
-          "vi": "Trang chủ hiện"
+          "vi": "Trang chủ hiện",
+          "ja": "ホームに表示",
+          "ko": "홈에 표시",
+          "zh-CN": "首页显示",
+          "es": "Inicio muestra"
         },
         "default": "-hot",
         "options": [
@@ -3204,21 +3385,33 @@
             "value": "-hot",
             "label": {
               "en": "Popular now",
-              "vi": "Đang được xem nhiều"
+              "vi": "Đang được xem nhiều",
+              "ja": "いま人気",
+              "ko": "지금 인기",
+              "zh-CN": "当前热门",
+              "es": "Popular ahora"
             }
           },
           {
             "value": "-publishedAt",
             "label": {
               "en": "Newest",
-              "vi": "Mới nhất"
+              "vi": "Mới nhất",
+              "ja": "新着",
+              "ko": "최신",
+              "zh-CN": "最新",
+              "es": "Más recientes"
             }
           },
           {
             "value": "-views",
             "label": {
               "en": "Most viewed",
-              "vi": "Xem nhiều nhất"
+              "vi": "Xem nhiều nhất",
+              "ja": "再生回数順",
+              "ko": "조회수 높은 순",
+              "zh-CN": "播放最多",
+              "es": "Más vistos"
             }
           }
         ]
@@ -3228,7 +3421,11 @@
         "type": "select",
         "label": {
           "en": "Highest quality",
-          "vi": "Chất lượng cao nhất"
+          "vi": "Chất lượng cao nhất",
+          "ja": "最高画質",
+          "ko": "최고 화질",
+          "zh-CN": "最高画质",
+          "es": "Calidad máxima"
         },
         "default": "1080",
         "options": [
@@ -3255,7 +3452,11 @@
         "type": "toggle",
         "label": {
           "en": "Show sensitive videos",
-          "vi": "Hiện video nhạy cảm"
+          "vi": "Hiện video nhạy cảm",
+          "ja": "センシティブな動画を表示",
+          "ko": "민감한 동영상 표시",
+          "zh-CN": "显示敏感视频",
+          "es": "Mostrar vídeos sensibles"
         },
         "default": false
       }
@@ -3272,6 +3473,13 @@
     "homepage": "https://podcasts.apple.com",
     "kind": "source",
     "description": "Listen to podcasts from all over the world: what your country listens to, search by show or episode, and new episodes.",
+    "description_i18n": {
+      "vi": "Nghe podcast khắp thế giới: chương trình được nghe nhiều ở nước bạn, tìm theo chương trình hoặc tập, và các tập mới.",
+      "ja": "世界中のポッドキャスト。自分の国の人気番組、番組やエピソードの検索、新着エピソード。",
+      "ko": "전 세계 팟캐스트: 우리나라에서 많이 듣는 프로그램, 프로그램이나 에피소드 검색, 새 에피소드.",
+      "zh-CN": "收听世界各地的播客：你所在国家的热门节目、按节目或单集搜索，以及最新单集。",
+      "es": "Pódcast de todo el mundo: lo que se escucha en tu país, búsqueda por programa o episodio y episodios nuevos."
+    },
     "tags": [
       "audio",
       "podcast",
@@ -3310,11 +3518,19 @@
         "type": "select",
         "label": {
           "en": "Country",
-          "vi": "Quốc gia"
+          "vi": "Quốc gia",
+          "ja": "国",
+          "ko": "국가",
+          "zh-CN": "国家/地区",
+          "es": "País"
         },
         "description": {
           "en": "Whose shows Home and search bring.",
-          "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào."
+          "vi": "Trang chủ và tìm kiếm lấy podcast của nước nào.",
+          "ja": "ホームと検索で使うポッドキャストの国。",
+          "ko": "홈과 검색에서 어느 나라의 팟캐스트를 보여줄지 정합니다.",
+          "zh-CN": "首页和搜索显示哪个国家/地区的播客。",
+          "es": "De qué país son los pódcast de Inicio y de la búsqueda."
         },
         "default": "auto",
         "options": [
@@ -3322,7 +3538,11 @@
             "value": "auto",
             "label": {
               "en": "Same as this computer",
-              "vi": "Theo máy tính"
+              "vi": "Theo máy tính",
+              "ja": "このパソコンと同じ",
+              "ko": "이 컴퓨터와 동일",
+              "zh-CN": "与此电脑相同",
+              "es": "El mismo que este ordenador"
             }
           },
           {
@@ -3380,6 +3600,13 @@
     "homepage": "https://www.radio-browser.info",
     "kind": "source",
     "description": "Live radio from all over the world: the stations of your country, and any other by name or kind.",
+    "description_i18n": {
+      "vi": "Đài phát thanh trực tiếp khắp thế giới: đài của nước bạn và mọi đài khác, tìm theo tên hoặc thể loại.",
+      "ja": "世界中のラジオを生放送で。自分の国の放送局のほか、名前やジャンルで他の局も探せます。",
+      "ko": "전 세계 라디오 생방송: 우리나라 방송국은 물론 이름이나 장르로 다른 방송국도 찾을 수 있습니다.",
+      "zh-CN": "世界各地的广播直播：你所在国家的电台，以及可按名称或类型查找的其他电台。",
+      "es": "Radio en directo de todo el mundo: las emisoras de tu país y cualquier otra, por nombre o género."
+    },
     "tags": [
       "audio",
       "radio",
@@ -3416,11 +3643,19 @@
         "type": "select",
         "label": {
           "en": "Country",
-          "vi": "Quốc gia"
+          "vi": "Quốc gia",
+          "ja": "国",
+          "ko": "국가",
+          "zh-CN": "国家/地区",
+          "es": "País"
         },
         "description": {
           "en": "Whose stations Home shows first.",
-          "vi": "Trang chủ hiện đài của nước nào trước."
+          "vi": "Trang chủ hiện đài của nước nào trước.",
+          "ja": "ホームで最初に表示する放送局の国。",
+          "ko": "홈에 어느 나라의 방송국을 먼저 보여줄지 정합니다.",
+          "zh-CN": "首页优先显示哪个国家/地区的电台。",
+          "es": "De qué país son las emisoras que Inicio muestra primero."
         },
         "default": "auto",
         "options": [
@@ -3428,7 +3663,11 @@
             "value": "auto",
             "label": {
               "en": "Same as this computer",
-              "vi": "Theo máy tính"
+              "vi": "Theo máy tính",
+              "ja": "このパソコンと同じ",
+              "ko": "이 컴퓨터와 동일",
+              "zh-CN": "与此电脑相同",
+              "es": "El mismo que este ordenador"
             }
           },
           {
@@ -3486,6 +3725,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "theme",
     "description": "Christmas Eve in an old town: street lamps, lit windows, and a drift of snow on the corner of the window.",
+    "description_i18n": {
+      "vi": "Đêm Giáng sinh ở phố cổ: đèn đường, cửa sổ sáng đèn và một đụn tuyết ở góc cửa sổ.",
+      "ja": "古い街のクリスマスイブ。街灯と明かりのともる窓、ウィンドウの隅に積もった雪。",
+      "ko": "오래된 마을의 크리스마스이브: 가로등, 불 켜진 창문, 창 모서리에 쌓인 눈.",
+      "zh-CN": "老城的平安夜：街灯、亮着灯的窗户，还有窗口一角的积雪。",
+      "es": "Nochebuena en un pueblo antiguo: farolas, ventanas iluminadas y nieve acumulada en la esquina de la ventana."
+    },
     "tags": [
       "theme",
       "dark",
@@ -3677,6 +3923,13 @@
     "homepage": "https://soundcloud.com",
     "kind": "source",
     "description": "Search, stream audio tracks with cover art, and download from SoundCloud.",
+    "description_i18n": {
+      "vi": "Tìm, nghe bản nhạc kèm ảnh bìa và tải từ SoundCloud.",
+      "ja": "SoundCloud の曲を検索、ジャケット画像付きで再生、ダウンロード。",
+      "ko": "SoundCloud의 곡을 검색하고 커버 이미지와 함께 듣고 다운로드합니다.",
+      "zh-CN": "搜索、播放（带封面）和下载 SoundCloud 的音乐。",
+      "es": "Busca, escucha pistas con su portada y descarga de SoundCloud."
+    },
     "tags": [
       "music",
       "audio",
@@ -3711,6 +3964,13 @@
     "homepage": "https://www.ted.com",
     "kind": "source",
     "description": "TED Talks with subtitles in many languages: the newest ones, talks by topic, and playlists.",
+    "description_i18n": {
+      "vi": "Các bài nói TED có phụ đề nhiều thứ tiếng: bài mới nhất, theo chủ đề và danh sách phát.",
+      "ja": "多言語字幕付きの TED トーク。最新のトーク、トピック別、プレイリスト。",
+      "ko": "여러 언어 자막이 있는 TED 강연: 최신 강연, 주제별 강연, 재생목록.",
+      "zh-CN": "带多语言字幕的 TED 演讲：最新演讲、按主题浏览和播放列表。",
+      "es": "Charlas TED con subtítulos en muchos idiomas: las más nuevas, por tema y listas."
+    },
     "tags": [
       "video",
       "talks",
@@ -3753,6 +4013,13 @@
     "homepage": "https://github.com/HaianCao/annntube-extensions",
     "kind": "theme",
     "description": "Vietnamese Tet: a playful kid under a peach tree, Lac birds and the bronze drum, square cakes on the fire and a village with its New Year's pole.",
+    "description_i18n": {
+      "vi": "Tết Việt Nam: chú dê con tinh nghịch dưới gốc đào, chim Lạc và trống đồng, nồi bánh chưng trên bếp và ngôi làng có cây nêu.",
+      "ja": "ベトナムの旧正月テト。桃の木の下のやんちゃな子ヤギ、ラック鳥と銅鼓、火にかけたバインチュン、ネウの竿が立つ村。",
+      "ko": "베트남 설날 뗏: 복숭아나무 아래 장난꾸러기 새끼 염소, 락 새와 청동 북, 불 위의 바인쯩, 네우 장대가 선 마을.",
+      "zh-CN": "越南春节：桃树下顽皮的小山羊、雒鸟与铜鼓、灶上的粽子，还有立着年竿的村庄。",
+      "es": "El Tet vietnamita: una cabrita juguetona bajo un melocotonero, aves Lac y el tambor de bronce, pasteles al fuego y una aldea con su poste de Año Nuevo."
+    },
     "tags": [
       "theme",
       "dark",
@@ -3951,6 +4218,13 @@
     "homepage": "https://www.tiktok.com",
     "kind": "source",
     "description": "Stream vertical Shorts and download clips directly via TikTok links.",
+    "description_i18n": {
+      "vi": "Xem video ngắn dạng dọc và tải clip bằng link TikTok.",
+      "ja": "TikTok のリンクから縦型ショート動画を再生、ダウンロード。",
+      "ko": "TikTok 링크로 세로형 짧은 동영상을 재생하고 다운로드합니다.",
+      "zh-CN": "通过 TikTok 链接播放竖屏短视频并下载。",
+      "es": "Reproduce vídeos cortos verticales y descarga clips con enlaces de TikTok."
+    },
     "tags": [
       "shorts",
       "vertical",
@@ -3988,6 +4262,13 @@
     "homepage": "https://www.twitch.tv",
     "kind": "source",
     "description": "Stream and download VODs and clips directly via Twitch links.",
+    "description_i18n": {
+      "vi": "Xem và tải buổi phát lại, clip bằng link Twitch.",
+      "ja": "Twitch のリンクから過去の配信やクリップを再生、ダウンロード。",
+      "ko": "Twitch 링크로 다시보기와 클립을 재생하고 다운로드합니다.",
+      "zh-CN": "通过 Twitch 链接播放和下载直播回放与剪辑。",
+      "es": "Reproduce y descarga emisiones pasadas y clips con enlaces de Twitch."
+    },
     "tags": [
       "gaming",
       "vod",
@@ -4025,6 +4306,13 @@
     "homepage": "https://vimeo.com",
     "kind": "source",
     "description": "Stream high-bitrate videos and download directly via Vimeo links.",
+    "description_i18n": {
+      "vi": "Xem video chất lượng cao và tải bằng link Vimeo.",
+      "ja": "Vimeo のリンクから高画質の動画を再生、ダウンロード。",
+      "ko": "Vimeo 링크로 고화질 동영상을 재생하고 다운로드합니다.",
+      "zh-CN": "通过 Vimeo 链接播放和下载高码率视频。",
+      "es": "Reproduce vídeos de alta calidad y descárgalos con enlaces de Vimeo."
+    },
     "tags": [
       "video",
       "film",
@@ -4067,6 +4355,13 @@
     "homepage": "https://www.youtube.com",
     "kind": "source",
     "description": "Search, stream up to 1080p, watch Shorts, and download videos from YouTube.",
+    "description_i18n": {
+      "vi": "Tìm, xem tới 1080p, lướt video ngắn và tải video từ YouTube.",
+      "ja": "YouTube の動画を検索、最大 1080p で再生、ショートの視聴、ダウンロード。",
+      "ko": "YouTube 동영상을 검색하고 최대 1080p로 재생하며 쇼츠 시청과 다운로드도 할 수 있습니다.",
+      "zh-CN": "搜索并以最高 1080p 播放 YouTube 视频，观看短视频，也可下载。",
+      "es": "Busca, reproduce hasta 1080p, mira cortos y descarga vídeos de YouTube."
+    },
     "tags": [
       "video",
       "shorts",

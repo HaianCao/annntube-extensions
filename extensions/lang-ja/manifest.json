@@ -9,6 +9,13 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "language",
   "description": "Japanese (日本語) community interface translation pack for AnnnTube.",
+  "description_i18n": {
+    "vi": "Bản dịch giao diện AnnnTube sang tiếng Nhật.",
+    "ja": "AnnnTube の画面を日本語にする言語パック。",
+    "ko": "AnnnTube 화면을 일본어로 바꾸는 언어 팩.",
+    "zh-CN": "AnnnTube 界面的日语语言包。",
+    "es": "Traducción al japonés de la interfaz de AnnnTube."
+  },
   "tags": [
     "language",
     "japanese",

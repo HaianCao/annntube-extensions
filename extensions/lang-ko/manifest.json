@@ -9,6 +9,13 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "language",
   "description": "Korean (한국어) community interface translation pack for AnnnTube.",
+  "description_i18n": {
+    "vi": "Bản dịch giao diện AnnnTube sang tiếng Hàn.",
+    "ja": "AnnnTube の画面を韓国語にする言語パック。",
+    "ko": "AnnnTube 화면을 한국어로 바꾸는 언어 팩.",
+    "zh-CN": "AnnnTube 界面的韩语语言包。",
+    "es": "Traducción al coreano de la interfaz de AnnnTube."
+  },
   "tags": [
     "language",
     "korean",

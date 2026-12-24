@@ -9,6 +9,13 @@
   "homepage": "https://github.com/HaianCao/annntube-extensions",
   "kind": "language",
   "description": "Spanish (Español) community interface translation pack for AnnnTube.",
+  "description_i18n": {
+    "vi": "Bản dịch giao diện AnnnTube sang tiếng Tây Ban Nha.",
+    "ja": "AnnnTube の画面をスペイン語にする言語パック。",
+    "ko": "AnnnTube 화면을 스페인어로 바꾸는 언어 팩.",
+    "zh-CN": "AnnnTube 界面的西班牙语语言包。",
+    "es": "Traducción al español de la interfaz de AnnnTube."
+  },
   "tags": [
     "language",
     "spanish",

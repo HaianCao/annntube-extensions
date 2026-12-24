@@ -9,6 +9,13 @@
   "homepage": "https://www.radio-browser.info",
   "kind": "source",
   "description": "Live radio from all over the world: the stations of your country, and any other by name or kind.",
+  "description_i18n": {
+    "vi": "Đài phát thanh trực tiếp khắp thế giới: đài của nước bạn và mọi đài khác, tìm theo tên hoặc thể loại.",
+    "ja": "世界中のラジオを生放送で。自分の国の放送局のほか、名前やジャンルで他の局も探せます。",
+    "ko": "전 세계 라디오 생방송: 우리나라 방송국은 물론 이름이나 장르로 다른 방송국도 찾을 수 있습니다.",
+    "zh-CN": "世界各地的广播直播：你所在国家的电台，以及可按名称或类型查找的其他电台。",
+    "es": "Radio en directo de todo el mundo: las emisoras de tu país y cualquier otra, por nombre o género."
+  },
   "tags": ["audio", "radio", "live", "music", "news", "js"],
   "media_types": ["audio"],
   "domains": ["radio-browser.info"],
@@ -17,11 +24,11 @@
     {
       "key": "country",
       "type": "select",
-      "label": { "en": "Country", "vi": "Quốc gia" },
-      "description": { "en": "Whose stations Home shows first.", "vi": "Trang chủ hiện đài của nước nào trước." },
+      "label": { "en": "Country", "vi": "Quốc gia", "ja": "国", "ko": "국가", "zh-CN": "国家/地区", "es": "País" },
+      "description": { "en": "Whose stations Home shows first.", "vi": "Trang chủ hiện đài của nước nào trước.", "ja": "ホームで最初に表示する放送局の国。", "ko": "홈에 어느 나라의 방송국을 먼저 보여줄지 정합니다.", "zh-CN": "首页优先显示哪个国家/地区的电台。", "es": "De qué país son las emisoras que Inicio muestra primero." },
       "default": "auto",
       "options": [
-        { "value": "auto", "label": { "en": "Same as this computer", "vi": "Theo máy tính" } },
+        { "value": "auto", "label": { "en": "Same as this computer", "vi": "Theo máy tính", "ja": "このパソコンと同じ", "ko": "이 컴퓨터와 동일", "zh-CN": "与此电脑相同", "es": "El mismo que este ordenador" } },
         { "value": "vn", "label": "Việt Nam" },
         { "value": "us", "label": "United States" },
         { "value": "gb", "label": "United Kingdom" },
