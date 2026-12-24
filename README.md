@@ -57,6 +57,7 @@ themselves unless one asks for a new permission.
 | **日本語** | The whole interface in Japanese |
 | **한국어** | The whole interface in Korean |
 | **简体中文** | The whole interface in Simplified Chinese |
+| **Español** | The whole interface in Spanish |
 
 ## Safe to add
 
