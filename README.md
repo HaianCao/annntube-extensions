@@ -43,6 +43,7 @@ themselves unless one asks for a new permission.
 | **PeerTube** | ✓ | | Making, learning and open source |
 | **NASA** | ✓ | | Space, rockets and the Earth |
 | **Radio** | ✓ | | Live stations of every country |
+| **Audius** | ✓ | | Music by independent artists |
 
 "By link" means you paste a video's address into the search box.
 

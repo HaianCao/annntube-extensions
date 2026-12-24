@@ -2,6 +2,143 @@
   {
     "schema_version": 1,
     "min_app_version": "0.2.1",
+    "id": "audius",
+    "name": "Audius",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://audius.co",
+    "kind": "source",
+    "description": "Music that artists put up themselves: what is played most, artists and playlists.",
+    "tags": [
+      "audio",
+      "music",
+      "electronic",
+      "hip-hop",
+      "js"
+    ],
+    "media_types": [
+      "audio"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "audius.co"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#7e1bcc\"/><g stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M14 28v8M23 20v24M32 13v38M41 22v20M50 28v8\"/></g></svg>",
+    "readme": "# Audius\n\nListen to music from [Audius](https://audius.co), where artists put up their music themselves.\n\n- Home shows what is played most; pick the kind of music and the time in **Settings**\n- Search for tracks, artists and playlists; artists and playlists open as lists\n- No account and no key\n\nTracks that artists keep for buyers or followers are left out. It is not made by Audius.",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/audius/main.js",
+    "main_sha256": "b336bcc99a89b6d13b0bb23914e8c09ae75103775f73eb414c391dc35dbee94a",
+    "permissions": [
+      "network"
+    ],
+    "hosts": [],
+    "settings": [
+      {
+        "key": "genre",
+        "type": "select",
+        "label": {
+          "en": "Kind of music on Home",
+          "vi": "Thể loại ở Trang chủ"
+        },
+        "default": "all",
+        "options": [
+          {
+            "value": "all",
+            "label": {
+              "en": "All",
+              "vi": "Tất cả"
+            }
+          },
+          {
+            "value": "Electronic",
+            "label": "Electronic"
+          },
+          {
+            "value": "Hip-Hop/Rap",
+            "label": "Hip-Hop/Rap"
+          },
+          {
+            "value": "Lo-Fi",
+            "label": "Lo-Fi"
+          },
+          {
+            "value": "House",
+            "label": "House"
+          },
+          {
+            "value": "Techno",
+            "label": "Techno"
+          },
+          {
+            "value": "Pop",
+            "label": "Pop"
+          },
+          {
+            "value": "R&B/Soul",
+            "label": "R&B/Soul"
+          },
+          {
+            "value": "Rock",
+            "label": "Rock"
+          },
+          {
+            "value": "Ambient",
+            "label": "Ambient"
+          },
+          {
+            "value": "Jazz",
+            "label": "Jazz"
+          },
+          {
+            "value": "Classical",
+            "label": "Classical"
+          }
+        ]
+      },
+      {
+        "key": "time",
+        "type": "select",
+        "label": {
+          "en": "Played most",
+          "vi": "Nghe nhiều nhất"
+        },
+        "default": "week",
+        "options": [
+          {
+            "value": "week",
+            "label": {
+              "en": "This week",
+              "vi": "Tuần này"
+            }
+          },
+          {
+            "value": "month",
+            "label": {
+              "en": "This month",
+              "vi": "Tháng này"
+            }
+          },
+          {
+            "value": "allTime",
+            "label": {
+              "en": "Of all time",
+              "vi": "Từ trước đến nay"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "min_app_version": "0.2.1",
     "id": "bilibili",
     "name": "Bilibili",
     "version": "0.2.0",
