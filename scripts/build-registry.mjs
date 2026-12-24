@@ -454,6 +454,78 @@ function validateThemeVars(raw, dirName) {
   return out;
 }
 
+// Mirrors the app (src-tauri/src/plugins/decor.rs).
+const DECOR_PLACES = new Set(["logo", "topbar", "sidebar", "ground", "window-top-left", "window-top-right", "window-bottom-left", "window-bottom-right"]);
+const DECOR_MOTIONS = new Set(["none", "sway", "bob", "glow"]);
+
+/** A theme's decor.json, with the pictures it names read from art/<name>.svg. */
+function readDecor(pkgDir, rel, dirName) {
+  const raw = JSON.parse(fs.readFileSync(path.join(pkgDir, rel), "utf8"));
+  const fail = (what) => {
+    throw new Error(`${dirName}: ${rel}: ${what}`);
+  };
+  const within = (what, n, min, max) => {
+    if (!Number.isInteger(n) || n < min || n > max) fail(`${what} must be a whole number from ${min} to ${max}`);
+  };
+  const range = (what, r, min, max) => {
+    if (!Array.isArray(r) || r.length !== 2) fail(`${what} must be [low, high]`);
+    r.forEach((n) => within(what, n, min, max));
+    if (r[0] > r[1]) fail(`${what} must go from low to high`);
+  };
+  const list = (name, max) => {
+    const l = raw[name] ?? [];
+    if (!Array.isArray(l) || l.length > max) fail(`${name} must be a list of at most ${max}`);
+    return l;
+  };
+  const art = {};
+  const use = (name) => {
+    if (typeof name !== "string" || !/^[a-z0-9-]{1,24}$/.test(name)) fail(`invalid picture name '${name}'`);
+    if (art[name]) return;
+    const file = path.join(pkgDir, "art", `${name}.svg`);
+    if (!fs.existsSync(file)) fail(`there is no art/${name}.svg`);
+    const svg = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n").trim();
+    if (!svg.startsWith("<svg") || Buffer.byteLength(svg) > 16384 || /<script|javascript:|foreignobject/i.test(svg)) {
+      fail(`art/${name}.svg must be a plain SVG of at most 16 KB`);
+    }
+    art[name] = svg;
+  };
+
+  const particles = list("particles", 4);
+  for (const p of particles) {
+    if (!Array.isArray(p.art) || p.art.length === 0) fail("particles need a picture");
+    p.art.forEach(use);
+    within("count", p.count, 1, 80);
+    range("particle size", p.size, 2, 64);
+    range("speed", p.speed, -200, 200);
+    within("sway", p.sway ?? 0, 0, 100);
+    within("spin", p.spin ?? 0, 0, 360);
+    range("opacity", p.opacity ?? [60, 100], 0, 100);
+  }
+  const pieces = list("pieces", 12);
+  for (const p of pieces) {
+    use(p.art);
+    if (!DECOR_PLACES.has(p.place)) fail(`unknown place '${p.place}'`);
+    if (!DECOR_MOTIONS.has(p.motion ?? "none")) fail(`unknown motion '${p.motion}'`);
+    within("piece size", p.size, 4, ["logo", "topbar"].includes(p.place) ? 32 : 240);
+    within("y", p.y ?? 50, 0, 100);
+    within("spread", p.spread ?? 0, 0, 400);
+    if (p.spread && p.place !== "sidebar") fail("only a picture in the sidebar can spread");
+    within("x", p.x ?? 50, 0, 100);
+    within("opacity", p.opacity ?? 100, 0, 100);
+  }
+  const passers = list("passers", 3);
+  for (const p of passers) {
+    use(p.art);
+    within("passer size", p.size, 8, 160);
+    range("seconds", p.seconds, 4, 120);
+    range("every", p.every, 5, 3600);
+    range("top", p.top, 0, 90);
+  }
+  if (Object.keys(art).length === 0 || Object.keys(art).length > 16) fail("uses 1 to 16 pictures");
+  if (Object.values(art).reduce((n, svg) => n + Buffer.byteLength(svg), 0) > 65536) fail("the pictures are over 64 KB together");
+  return { art, particles, pieces, passers };
+}
+
 function validatePackage(dirName, baseDir = extDir) {
   const pkgDir = path.join(baseDir, dirName);
   const manifestPath = path.join(pkgDir, "manifest.json");
@@ -605,6 +677,12 @@ function validatePackage(dirName, baseDir = extDir) {
     }
     theme_vars = validateThemeVars(JSON.parse(fs.readFileSync(themeFile, "utf8")), dirName);
   }
+  let decor = null;
+  const decorRel = contributes.decor ?? (fs.existsSync(path.join(pkgDir, "decor.json")) ? "decor.json" : null);
+  if (decorRel) {
+    if (kind !== "theme") throw new Error(`${dirName}: only themes may ship decor.json`);
+    decor = readDecor(pkgDir, decorRel, dirName);
+  }
 
   let locale_code = null;
   let locale_name = null;
@@ -647,6 +725,7 @@ function validatePackage(dirName, baseDir = extDir) {
     locale_dict,
     // Only JS plugins / platform-limited packages carry these, so older entries stay byte-identical.
     ...(js ? { ...js, permissions, hosts } : {}),
+    ...(decor ? { decor } : {}),
     ...(feed_needs_login ? { feed_needs_login } : {}),
     ...(platforms.length > 0 ? { platforms } : {}),
     ...(settings.length > 0 ? { settings } : {}),

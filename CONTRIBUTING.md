@@ -4,7 +4,7 @@ New sources, themes, languages and fixes are welcome, in English or Vietnamese.
 
 1. **Make the folder** `extensions/<id>/`. The `id` is 2 to 32 characters of
    `a-z`, `0-9`, `-` and `_`. Inside go `manifest.json`, `icon.svg`, `README.md`
-   and `CHANGELOG.md`, plus `main.js` for a script, `theme.json` for a theme or
+   and `CHANGELOG.md`, plus `main.js` for a script, `theme.json` (and `decor.json`) for a theme or
    `locale.json` for a language. The guides:
    [sources](docs/sources.md), [themes and languages](docs/themes-and-languages.md).
 2. **Try it in the app**, as [described here](docs/sources.md#writing-one-step-by-step).
