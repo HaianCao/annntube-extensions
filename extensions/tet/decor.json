@@ -1,19 +1,17 @@
 {
   "particles": [
-    { "art": ["peach", "peach", "apricot"], "count": 26, "size": [7, 13], "speed": [14, 32], "sway": 34, "spin": 40, "opacity": [45, 85] },
-    { "art": ["peach", "apricot"], "count": 5, "size": [11, 16], "speed": [24, 40], "sway": 40, "spin": 60, "opacity": [70, 90], "front": true }
+    { "art": ["peach", "peach", "apricot"], "count": 20, "size": [8, 13], "speed": [14, 30], "sway": 34, "spin": 40, "opacity": [45, 80] },
+    { "art": ["peach", "apricot"], "count": 3, "size": [11, 15], "speed": [24, 38], "sway": 40, "spin": 60, "opacity": [65, 85], "front": true }
   ],
   "pieces": [
     { "art": "hat", "place": "logo", "size": 20 },
-    { "art": "lanterns-glow", "place": "topbar", "size": 30, "motion": "glow" },
-    { "art": "lanterns", "place": "topbar", "size": 30 },
-    { "art": "halo", "place": "sidebar", "size": 236, "spread": 340, "y": 44, "motion": "glow" },
-    { "art": "tree", "place": "sidebar", "size": 236 },
-    { "art": "goat", "place": "sidebar", "size": 236, "motion": "sway", "tap": true },
-    { "art": "shine", "place": "sidebar", "size": 236, "motion": "glow" },
-    { "art": "fireworks", "place": "ground", "size": 240, "x": 62, "opacity": 48 },
-    { "art": "quarter", "place": "ground", "size": 170, "repeat": true, "opacity": 60 },
+    { "art": "band", "place": "topbar", "size": 15, "opacity": 75 },
+    { "art": "halo", "place": "sidebar", "size": 240, "spread": 330, "y": 50, "motion": "glow" },
+    { "art": "tree", "place": "sidebar", "size": 240 },
+    { "art": "goat", "place": "sidebar", "size": 240, "tap": true },
+    { "art": "drum", "place": "ground", "size": 240, "x": 58, "opacity": 24 },
+    { "art": "village", "place": "ground", "size": 150, "repeat": true },
     { "art": "branch", "place": "window-top-right", "size": 180, "x": 91, "y": 21 }
   ],
-  "passers": [{ "art": "swallows", "size": 72, "seconds": [12, 18], "every": [45, 140], "top": [8, 40] }]
+  "passers": [{ "art": "lac", "size": 125, "seconds": [16, 22], "every": [30, 90], "top": [8, 42] }]
 }

@@ -53,7 +53,7 @@ themselves unless one asks for a new permission.
 |---|---|
 | **Dracula Studio** | A dark theme in purple and cyan |
 | **Snowy Noel** | A Christmas theme: a warm street lamp in a snowy night |
-| **Tết** | The Lunar New Year: peach blossom, lanterns and fireworks |
+| **Tết** | The Vietnamese New Year: Lạc birds, the bronze drum, peach blossom and a village with its New Year's poles |
 | **日本語** | The whole interface in Japanese |
 
 ## Safe to add
