@@ -38,6 +38,7 @@ themselves unless one asks for a new permission.
 | **Twitch** | by link | optional | Past streams and clips |
 | **Vimeo** | by link | optional | Films by their makers |
 | **Dailymotion** | ✓ | | Videos |
+| **TED** | ✓ | | Talks, with subtitles |
 | **PeerTube** | ✓ | | Making, learning and open source |
 
 "By link" means you paste a video's address into the search box.

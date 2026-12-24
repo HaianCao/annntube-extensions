@@ -1287,6 +1287,48 @@
   },
   {
     "schema_version": 1,
+    "min_app_version": "0.2.1",
+    "id": "ted",
+    "name": "TED",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://www.ted.com",
+    "kind": "source",
+    "description": "TED Talks with subtitles in many languages: the newest ones, talks by topic, and playlists.",
+    "tags": [
+      "video",
+      "talks",
+      "education",
+      "ideas",
+      "js"
+    ],
+    "media_types": [
+      "video"
+    ],
+    "color_scheme": null,
+    "domains": [
+      "ted.com"
+    ],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#1b1b1f\"/><ellipse cx=\"32\" cy=\"47\" rx=\"21\" ry=\"6\" fill=\"#e62b1e\"/><circle cx=\"32\" cy=\"19\" r=\"5.500\" fill=\"#f5f5f5\"/><path d=\"M23 45V33a9 7 0 0 1 18 0v12z\" fill=\"#f5f5f5\"/></svg>",
+    "readme": "## TED\n\nWatch talks from [TED](https://www.ted.com).\n\n- Home shows the newest talks, then talks from one topic after another\n- Subtitles in all the languages TED has for a talk\n- Search in English by topic (\"climate change\", \"space\") or by the speaker's full name (\"Brené Brown\"). TED has no open search, so a talk is found by its title only when it is new or in a topic you name; a link of any talk plays\n- TED's playlists open as lists in the app\n\nIt is not made by TED. Talks are © TED, shared under its [usage policy](https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy).",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/ted/main.js",
+    "main_sha256": "06ed887391f115d484f93e359e7d5a4047a4244fa69802aaea051b51b86d1a2d",
+    "permissions": [
+      "network",
+      "storage"
+    ],
+    "hosts": []
+  },
+  {
+    "schema_version": 1,
     "min_app_version": "0.1.0",
     "id": "tiktok",
     "name": "TikTok",
