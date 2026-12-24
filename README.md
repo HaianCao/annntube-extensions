@@ -56,6 +56,7 @@ themselves unless one asks for a new permission.
 | **Tết** | The Vietnamese New Year: Lạc birds, the bronze drum, peach blossom and a village with its New Year's poles |
 | **日本語** | The whole interface in Japanese |
 | **한국어** | The whole interface in Korean |
+| **简体中文** | The whole interface in Simplified Chinese |
 
 ## Safe to add
 
