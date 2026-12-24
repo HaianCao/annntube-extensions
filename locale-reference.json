@@ -67,6 +67,7 @@
     "ctx.markUnwatched": "Mark as unwatched",
     "ctx.markWatched": "Mark as watched",
     "ctx.reveal": "Show in folder",
+    "dialog.ok": "OK",
     "err.browser.open": "Could not open the browser: {e}",
     "err.collections.unsupported": "{source} cannot open channels or playlists yet",
     "err.collections.unsupportedHere": "This source cannot open channels or playlists yet",

@@ -39,7 +39,7 @@ const RELEASED = new Set([
 ]);
 
 // Names, which no language translates.
-const SAME_EVERYWHERE = new Set(["theme.annn-studio"]);
+const SAME_EVERYWHERE = new Set(["theme.annn-studio", "dialog.ok"]);
 
 let failed = false;
 for (const dir of fs.readdirSync(extDir).sort()) {

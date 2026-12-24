@@ -421,6 +421,7 @@
     "player.views": "{n} 次观看",
     "player.volume": "音量",
     "player.windowMode": "窗口画面模式（可移动和调整大小）",
+    "dialog.ok": "确定",
     "progress.cancel": "取消",
     "progress.done": "完成",
     "progress.engine": "正在下载 yt-dlp 引擎",

@@ -429,6 +429,7 @@
     "player.volume": "音量",
     "player.webgpuOff": "WebGPU が有効になっていません",
     "player.windowMode": "ウィンドウ画面モード（移動・サイズ変更可能）",
+    "dialog.ok": "OK",
     "progress.cancel": "キャンセル",
     "progress.done": "完了",
     "progress.engine": "yt-dlp エンジンをダウンロード中",

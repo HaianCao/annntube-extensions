@@ -421,6 +421,7 @@
     "player.views": "{n} visualizaciones",
     "player.volume": "Volumen",
     "player.windowMode": "Modo de pantalla en ventana (se puede mover y cambiar de tamaño)",
+    "dialog.ok": "Aceptar",
     "progress.cancel": "Cancelar",
     "progress.done": "Listo",
     "progress.engine": "Descargando el motor yt-dlp",

@@ -421,6 +421,7 @@
     "player.views": "조회수 {n}회",
     "player.volume": "음량",
     "player.windowMode": "창 화면 모드 (이동 및 크기 조절 가능)",
+    "dialog.ok": "확인",
     "progress.cancel": "취소",
     "progress.done": "완료",
     "progress.engine": "yt-dlp 엔진 다운로드 중",
