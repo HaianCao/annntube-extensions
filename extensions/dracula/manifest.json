@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "dracula",
   "name": "Dracula Studio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://github.com/HaianCao/annntube-extensions",
@@ -26,6 +26,7 @@
     "readme": "README.md",
     "changelog": "CHANGELOG.md",
     "theme": "theme.json",
+    "subtitles": "subtitles.json",
     "icon": "icon.svg"
   }
 }

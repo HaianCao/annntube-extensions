@@ -1,0 +1,10 @@
+{
+  "font": "soft",
+  "weight": 700,
+  "color": "#ffffff",
+  "outline": "#14335a",
+  "outline_width": 14,
+  "shadow": "#ffcf7a80",
+  "shadow_y": 0,
+  "shadow_blur": 40
+}

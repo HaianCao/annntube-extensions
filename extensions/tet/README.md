@@ -9,5 +9,6 @@ The last night of the year in a village of northern Vietnam, for AnnnTube. The c
 - **The drum** turns slowly behind the page: its sun of 14 rays, its rings, and its birds flying anticlockwise. A narrow band of the same rings runs under the top bar.
 - **The village** along the bottom has its communal house (*đình*) with dragons on the ridge, a gate, houses of three bays, bamboo, areca palms, bananas and straw stacks. Its walls are laid as eggshell is in lacquer painting.
 - **In the yard** stands the New Year's pole (*cây nêu*) with its hoop, clay chimes, carp and red cloth, and a pot of square cakes (*bánh chưng*) boils over a wood fire.
+- **Subtitles** in gold with a lacquer-red edge. They can be used with another theme, and this theme with other subtitles.
 
-All of it is gone while a video fills the window. To keep only the colours, turn off **Theme effects** in Settings. AnnnTube 0.3.0 and older show only the colours.
+The pictures are gone while a video fills the window. To keep only the colours, turn off **Theme effects** in Settings. AnnnTube 0.3.0 and older show only the colours.

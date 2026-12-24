@@ -54,6 +54,7 @@ themselves unless one asks for a new permission.
 | **Dracula Studio** | A dark theme in purple and cyan |
 | **Snowy Noel** | A Christmas theme: a warm street lamp in a snowy night |
 | **Tết** | The Vietnamese New Year: Lạc birds, the bronze drum, peach blossom and a village with its New Year's poles |
+| **Neon Subtitles**, **Comic Subtitles**, **Paper Subtitles** | Looks for subtitles, to go with any theme |
 | **日本語** | The whole interface in Japanese |
 | **한국어** | The whole interface in Korean |
 | **简体中文** | The whole interface in Simplified Chinese |
@@ -75,6 +76,7 @@ themselves unless one asks for a new permission.
 | A site [yt-dlp knows](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) | One manifest, no code | [`extensions/vimeo`](extensions/vimeo) |
 | Any other site | A script with `search` and `resolve` | [`extensions/peertube`](extensions/peertube) |
 | New colours | A list of colours | [`extensions/dracula`](extensions/dracula) |
+| A look for subtitles | A few colours and numbers | [`extensions/subtitles-paper`](extensions/subtitles-paper) |
 | Your language | The app's texts, translated | [`extensions/lang-ja`](extensions/lang-ja) |
 
 A whole script source can be this short:

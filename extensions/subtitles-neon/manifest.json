@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.4.0",
+  "id": "subtitles-neon",
+  "name": "Neon Subtitles",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "theme",
+  "description": "White letters in a pink neon glow, for music and films of the night.",
+  "description_i18n": {
+    "vi": "Chữ trắng phát sáng hồng như đèn neon, hợp với nhạc và phim ban đêm."
+  },
+  "tags": [
+    "theme",
+    "subtitles",
+    "neon",
+    "glow"
+  ],
+  "media_types": [],
+  "color_scheme": "dark",
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "subtitles": "subtitles.json",
+    "icon": "icon.svg"
+  }
+}

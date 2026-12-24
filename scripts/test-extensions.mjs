@@ -26,10 +26,10 @@ console.log(
   `[PASS] Domain uniqueness check (${domainOwner.size} domains across ${sourceManifests.length} source extensions)`,
 );
 
-// 2. Verify every theme extension has valid CSS variables
+// 2. Verify every theme extension has colours, a subtitle style or both
 for (const m of themeManifests) {
-  if (!m.theme_vars || Object.keys(m.theme_vars).length === 0) {
-    throw new Error(`Theme extension '${m.id}' has no theme_vars`);
+  if (Object.keys(m.theme_vars ?? {}).length === 0 && !m.subtitle_style) {
+    throw new Error(`Theme extension '${m.id}' has neither theme_vars nor a subtitle_style`);
   }
 }
 console.log(`[PASS] Theme package validation (${themeManifests.length} theme extensions)`);

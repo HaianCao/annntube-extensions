@@ -1,0 +1,10 @@
+{
+  "font": "serif",
+  "weight": 700,
+  "color": "#ffe6a8",
+  "outline": "#5c0f0b",
+  "outline_width": 14,
+  "shadow": "#1a0302cc",
+  "shadow_y": 6,
+  "shadow_blur": 22
+}

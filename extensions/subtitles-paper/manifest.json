@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.4.0",
+  "id": "subtitles-paper",
+  "name": "Paper Subtitles",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "theme",
+  "description": "Dark letters on a strip of cream paper, easy on the eyes when studying.",
+  "description_i18n": {
+    "vi": "Chữ sẫm trên dải giấy kem, dịu mắt khi học và đọc nhiều."
+  },
+  "tags": [
+    "theme",
+    "subtitles",
+    "paper",
+    "reading"
+  ],
+  "media_types": [],
+  "color_scheme": "dark",
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "subtitles": "subtitles.json",
+    "icon": "icon.svg"
+  }
+}

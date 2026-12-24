@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.4.0",
+  "id": "subtitles-comic",
+  "name": "Comic Subtitles",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "theme",
+  "description": "Heavy round letters with a thick dark edge, as in cartoons.",
+  "description_i18n": {
+    "vi": "Chữ đậm tròn trịa, viền tối thật dày như trong phim hoạt hình."
+  },
+  "tags": [
+    "theme",
+    "subtitles",
+    "comic",
+    "cartoon"
+  ],
+  "media_types": [],
+  "color_scheme": "dark",
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "subtitles": "subtitles.json",
+    "icon": "icon.svg"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "font": "sans",
+  "weight": 700,
+  "color": "#fff0fb",
+  "spacing": 2,
+  "outline": "#7a0b5e",
+  "outline_width": 9,
+  "shadow": "#ff3fc8",
+  "shadow_y": 0,
+  "shadow_blur": 50
+}

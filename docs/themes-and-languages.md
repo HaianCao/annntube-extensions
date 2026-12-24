@@ -21,6 +21,25 @@ to the app's colours. [`extensions/dracula`](../extensions/dracula) is a whole o
 Colours left out stay those of the app. Check that text is readable on every
 panel, and that a pressed or picked button stands out.
 
+### Subtitles
+
+A `subtitles.json` says how subtitles look (AnnnTube 0.4.0 and newer). A theme may have it next to its `theme.json`, as [`extensions/dracula`](../extensions/dracula) does, or have only that, as [`extensions/subtitles-paper`](../extensions/subtitles-paper) does. Users choose the two apart: subtitles that come with a theme show along with it unless another style was chosen, and can be used with any other theme.
+
+```json
+{ "font": "serif", "weight": 700, "color": "#ffe6a8", "outline": "#5c0f0b", "outline_width": 14 }
+```
+
+| Field | What it is |
+| --- | --- |
+| `color` | The letters; the only field that must be there |
+| `font` | `sans`, `soft` (rounder), `serif` or `mono`: fonts of the user's system |
+| `weight`, `italic`, `spacing` | 400–900; `true` or `false`; 0–20 between letters |
+| `background`, `border`, `radius` | The box behind the text, the line around it, and how round it is, 0–100 |
+| `outline`, `outline_width` | The line around each letter, and how thick, 0–20 |
+| `shadow`, `shadow_y`, `shadow_blur` | A shadow behind the letters, 0–20 down and 0–80 soft; not moved down it is a glow |
+
+Colours are `#rrggbb`, or `#rrggbbaa` with how solid they are. Lengths are percent of the size of the text, which follows the window. Give the letters a box or an outline: a video may be bright or dark behind them. A package with only subtitles sets `"min_app_version": "0.4.0"`.
+
 ### Pictures and movement
 
 A theme may also have a `decor.json`, with its pictures as `art/<name>.svg`

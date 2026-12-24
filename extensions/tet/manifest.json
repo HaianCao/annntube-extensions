@@ -20,6 +20,7 @@
     "readme": "README.md",
     "changelog": "CHANGELOG.md",
     "theme": "theme.json",
+    "subtitles": "subtitles.json",
     "decor": "decor.json",
     "icon": "icon.svg"
   }

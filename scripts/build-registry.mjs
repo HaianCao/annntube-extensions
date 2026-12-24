@@ -454,6 +454,35 @@ function validateThemeVars(raw, dirName) {
   return out;
 }
 
+// Mirrors the app (src-tauri/src/plugins/subtitle_style.rs).
+const SUBTITLE_FONTS = new Set(["sans", "soft", "serif", "mono"]);
+const SUBTITLE_COLOURS = new Set(["color", "background", "border", "outline", "shadow"]);
+const SUBTITLE_NUMBERS = { weight: [400, 900], spacing: [0, 20], radius: [0, 100], outline_width: [0, 20], shadow_y: [0, 20], shadow_blur: [0, 80] };
+
+/** A theme's subtitles.json: how subtitles look. */
+function readSubtitleStyle(pkgDir, rel, dirName) {
+  const raw = JSON.parse(fs.readFileSync(path.join(pkgDir, rel), "utf8"));
+  const fail = (what) => {
+    throw new Error(`${dirName}: ${rel}: ${what}`);
+  };
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) fail("must be a JSON object");
+  if (!raw.color) fail("color is required");
+  for (const [k, v] of Object.entries(raw)) {
+    if (SUBTITLE_COLOURS.has(k)) {
+      if (typeof v !== "string" || !/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) fail(`${k} must be a colour like #ffcc00`);
+    } else if (Object.hasOwn(SUBTITLE_NUMBERS, k)) {
+      const [min, max] = SUBTITLE_NUMBERS[k];
+      if (!Number.isInteger(v) || v < min || v > max) fail(`${k} must be a whole number from ${min} to ${max}`);
+    } else if (k === "font") {
+      if (!SUBTITLE_FONTS.has(v)) fail(`font must be one of ${[...SUBTITLE_FONTS].join(", ")}`);
+    } else if (k === "italic") {
+      if (typeof v !== "boolean") fail("italic must be true or false");
+    } else fail(`unknown field '${k}'`);
+  }
+  if (raw.outline && !raw.outline_width) fail("outline needs an outline_width");
+  return raw;
+}
+
 // Mirrors the app (src-tauri/src/plugins/decor.rs).
 const DECOR_PLACES = new Set(["logo", "topbar", "sidebar", "ground", "window-top-left", "window-top-right", "window-bottom-left", "window-bottom-right"]);
 const DECOR_MOTIONS = new Set(["none", "sway", "bob", "glow", "turn"]);
@@ -687,14 +716,25 @@ function validatePackage(dirName, baseDir = extDir) {
   let theme_vars = null;
   if (kind === "theme") {
     const themeFile = path.join(pkgDir, contributes.theme ?? "theme.json");
-    if (!fs.existsSync(themeFile)) {
-      throw new Error(`${dirName}: theme extension missing theme.json`);
+    if (fs.existsSync(themeFile)) {
+      theme_vars = validateThemeVars(JSON.parse(fs.readFileSync(themeFile, "utf8")), dirName);
+    } else if (contributes.theme) {
+      throw new Error(`${dirName}: missing ${contributes.theme}`);
     }
-    theme_vars = validateThemeVars(JSON.parse(fs.readFileSync(themeFile, "utf8")), dirName);
+  }
+  let subtitle_style = null;
+  const subtitlesRel = contributes.subtitles ?? (fs.existsSync(path.join(pkgDir, "subtitles.json")) ? "subtitles.json" : null);
+  if (subtitlesRel) {
+    if (kind !== "theme") throw new Error(`${dirName}: only themes may ship subtitles.json`);
+    subtitle_style = readSubtitleStyle(pkgDir, subtitlesRel, dirName);
+  }
+  if (kind === "theme" && !theme_vars && !subtitle_style) {
+    throw new Error(`${dirName}: a theme needs theme.json, subtitles.json or both`);
   }
   let decor = null;
   const decorRel = contributes.decor ?? (fs.existsSync(path.join(pkgDir, "decor.json")) ? "decor.json" : null);
   if (decorRel) {
+    if (kind === "theme" && !theme_vars) throw new Error(`${dirName}: decor.json needs a theme.json`);
     if (kind !== "theme") throw new Error(`${dirName}: only themes may ship decor.json`);
     decor = readDecor(pkgDir, decorRel, dirName);
   }
@@ -742,6 +782,7 @@ function validatePackage(dirName, baseDir = extDir) {
     // Only JS plugins / platform-limited packages carry these, so older entries stay byte-identical.
     ...(js ? { ...js, permissions, hosts } : {}),
     ...(decor ? { decor } : {}),
+    ...(subtitle_style ? { subtitle_style } : {}),
     ...(feed_needs_login ? { feed_needs_login } : {}),
     ...(platforms.length > 0 ? { platforms } : {}),
     ...(settings.length > 0 ? { settings } : {}),
