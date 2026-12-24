@@ -1,6 +1,7 @@
 # Contributing an extension
 
-New sources, themes, languages and fixes are welcome, in English or Vietnamese.
+New sources, themes, languages and fixes are welcome. Describe your
+extension in whatever language you like; one is enough.
 
 1. **Make the folder** `extensions/<id>/`. The `id` is 2 to 32 characters of
    `a-z`, `0-9`, `-` and `_`. Inside go `manifest.json`, `icon.svg`, `README.md`
