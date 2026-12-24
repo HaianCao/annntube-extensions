@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "id": "tet",
+  "name": "Tết",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/HaianCao/annntube-extensions",
+  "kind": "theme",
+  "description": "Lunar New Year in Vietnam: peach blossom, lanterns, square cakes and fireworks over the old quarter.",
+  "tags": ["theme", "dark", "tet", "lunar-new-year", "vietnam", "spring", "festive"],
+  "media_types": [],
+  "color_scheme": "dark",
+  "domains": [],
+  "search_prefix": null,
+  "login_url": null,
+  "contributes": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "theme": "theme.json",
+    "decor": "decor.json",
+    "icon": "icon.svg"
+  }
+}

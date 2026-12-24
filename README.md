@@ -51,6 +51,7 @@ themselves unless one asks for a new permission.
 |---|---|
 | **Dracula Studio** | A dark theme in purple and cyan |
 | **Snowy Noel** | A Christmas theme: a warm street lamp in a snowy night |
+| **Tết** | The Lunar New Year: peach blossom, lanterns and fireworks |
 | **日本語** | The whole interface in Japanese |
 
 ## Safe to add

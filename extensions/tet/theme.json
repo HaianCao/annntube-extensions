@@ -1,0 +1,20 @@
+{
+  "--bg": "#260a13",
+  "--bg-glow": "linear-gradient(180deg, #4d142480, #260a1300 60%)",
+  "--topbar-bg": "rgba(43, 12, 22, 0.9)",
+  "--surface": "#35101c",
+  "--panel": "#431624",
+  "--panel-2": "#5a2030",
+  "--border": "rgba(255, 210, 170, 0.14)",
+  "--border-hover": "rgba(255, 210, 170, 0.34)",
+  "--text": "#fff6ec",
+  "--muted": "#e2bdb4",
+  "--subtle": "#bd928c",
+  "--accent": "#d92f3c",
+  "--accent-2": "#b8740f",
+  "--accent-hover": "#ea4a55",
+  "--path-color": "#ffd071",
+  "--menu-bg": "rgba(53, 16, 28, 0.97)",
+  "--card-shadow": "0 10px 26px rgba(20, 2, 8, 0.6)",
+  "--scroll-thumb": "rgba(255, 210, 170, 0.24)"
+}
