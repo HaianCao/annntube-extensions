@@ -26,18 +26,20 @@ const MAX_SCRIPT_BYTES = 2 * 1024 * 1024;
 // ALLOWED_RETRY_ARGS): only ones that change how a site is read.
 const ALLOWED_RETRY_ARGS = new Set(["--no-js-runtimes", "--force-ipv4", "--force-ipv6", "--no-cache-dir"]);
 
-function validateIdTemplate(raw, dirName, field) {
-  if (raw === undefined || raw === null) return null;
-  if (typeof raw !== "string" || raw.length > 200 || /\s/.test(raw) || !raw.includes("{id}")) {
-    throw new Error(`${dirName}: ${field} must be an https link containing {id}`);
-  }
-  const filled = raw.replaceAll("{id}", "x");
-  if (/[{}]/.test(filled)) throw new Error(`${dirName}: ${field} may only use {id}`);
-  const url = new URL(filled);
-  if (url.protocol !== "https:" || url.username || url.password) {
-    throw new Error(`${dirName}: ${field} must be an https link`);
-  }
-  return { value: raw, host: url.hostname };
+/** Whether `raw` is an https link with no account in it, on one of `domains`
+ * when they are given. */
+function isPlainLink(raw, maxChars, domains) {
+  if (typeof raw !== "string" || raw.length > maxChars || /\s/.test(raw) || !URL.canParse(raw)) return false;
+  const url = new URL(raw);
+  return url.protocol === "https:" && !url.username && !url.password && (!domains || onDomains(url.hostname, domains));
+}
+
+/** Whether `raw` is such a link once filled in: it uses one of the `needed`
+ * placeholders, maybe some of the `allowed` ones, and no other. */
+function isLinkTemplate(raw, needed, domains, allowed = []) {
+  if (typeof raw !== "string" || raw.length > 200 || !needed.some((p) => raw.includes(p))) return false;
+  const filled = [...needed, ...allowed].reduce((t, p) => t.replaceAll(p, "x"), raw);
+  return !/[{}]/.test(filled) && isPlainLink(filled, 200, domains);
 }
 
 /** Site-specific yt-dlp settings; mirrors validate_ytdlp_options in the app. */
@@ -61,26 +63,24 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
   }
   const retry = validateStringList(raw.retry_args, dirName, "retry_args", (a) => ALLOWED_RETRY_ARGS.has(a), ALLOWED_RETRY_ARGS.size);
   if (retry.length) out.retry_args = retry;
-  const watch = validateIdTemplate(raw.watch_url_template, dirName, "watch_url_template");
-  if (watch) {
-    if (!onDomains(watch.host, domains)) {
-      throw new Error(`${dirName}: watch_url_template must point to one of its domains`);
+  if (raw.watch_url_template !== undefined && raw.watch_url_template !== null) {
+    if (!isLinkTemplate(raw.watch_url_template, ["{id}"], domains)) {
+      throw new Error(`${dirName}: watch_url_template must be an https link on its domains with {id}`);
     }
-    out.watch_url_template = watch.value;
+    out.watch_url_template = raw.watch_url_template;
   }
-  const thumb = validateIdTemplate(raw.thumbnail_template, dirName, "thumbnail_template");
-  if (thumb) out.thumbnail_template = thumb.value;
+  if (raw.thumbnail_template !== undefined && raw.thumbnail_template !== null) {
+    if (!isLinkTemplate(raw.thumbnail_template, ["{id}"])) {
+      throw new Error(`${dirName}: thumbnail_template must be an https link with {id}`);
+    }
+    out.thumbnail_template = raw.thumbnail_template;
+  }
   if (raw.shorts_url_template !== undefined && raw.shorts_url_template !== null) {
     // Mirrors validate_query_template in the app: a page listing only Shorts.
-    const t = raw.shorts_url_template;
-    const bad = () => new Error(`${dirName}: shorts_url_template must be an https link on its domains with {query} or {hashtag}`);
-    if (typeof t !== "string" || t.length > 200 || /\s/.test(t) || !(t.includes("{query}") || t.includes("{hashtag}"))) throw bad();
-    const filled = t.replaceAll("{query}", "x").replaceAll("{hashtag}", "x");
-    if (/[{}]/.test(filled)) throw bad();
-    const url = new URL(filled);
-    if (url.protocol !== "https:" || url.username || url.password) throw bad();
-    if (!onDomains(url.hostname, domains)) throw bad();
-    out.shorts_url_template = t;
+    if (!isLinkTemplate(raw.shorts_url_template, ["{query}", "{hashtag}"], domains)) {
+      throw new Error(`${dirName}: shorts_url_template must be an https link on its domains with {query} or {hashtag}`);
+    }
+    out.shorts_url_template = raw.shorts_url_template;
   }
   if (raw.shorts_hashtag_tries !== undefined && raw.shorts_hashtag_tries !== null) {
     // Mirrors the app: 1..6 pages per topic, only with a {hashtag} template.
@@ -102,11 +102,7 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     // Mirrors the app: a page answering what was typed with a JSON list of words.
     const { url_template: t, items = "", text = "" } = raw.suggest;
     const bad = () => new Error(`${dirName}: ytdlp.suggest needs an https url_template on its domains with {query}, and JSON pointers in items and text`);
-    if (typeof t !== "string" || t.length > 200 || /\s/.test(t) || !t.includes("{query}")) throw bad();
-    const filled = t.replaceAll("{query}", "x").replaceAll("{lang}", "").replaceAll("{region}", "");
-    if (/[{}]/.test(filled) || !URL.canParse(filled)) throw bad();
-    const url = new URL(filled);
-    if (url.protocol !== "https:" || url.username || url.password || !onDomains(url.hostname, domains)) throw bad();
+    if (!isLinkTemplate(t, ["{query}"], domains, ["{lang}", "{region}"])) throw bad();
     for (const p of [items, text]) {
       if (typeof p !== "string" || !/^(\/\S*)?$/.test(p) || p.length > 100) throw bad();
     }
@@ -117,16 +113,9 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     const list = raw.collection_search;
     if (!Array.isArray(list) || list.length > 3) throw new Error(`${dirName}: collection_search must be a list of up to 3 pages`);
     out.collection_search = list.map((c) => {
-      const bad = () => new Error(`${dirName}: collection_search needs kind channel/playlist/series and an https url_template on its domains with {query}`);
-      if (!c || !["channel", "playlist", "series"].includes(c.kind)) throw bad();
-      const t = c.url_template;
-      if (typeof t !== "string" || t.length > 200 || /\s/.test(t) || !t.includes("{query}")) throw bad();
-      const filled = t.replaceAll("{query}", "x");
-      if (/[{}]/.test(filled)) throw bad();
-      const url = new URL(filled);
-      if (url.protocol !== "https:" || url.username || url.password) throw bad();
-      if (!onDomains(url.hostname, domains)) throw bad();
-      return { kind: c.kind, url_template: t };
+      const fits = c && ["channel", "playlist", "series"].includes(c.kind) && isLinkTemplate(c.url_template, ["{query}"], domains);
+      if (!fits) throw new Error(`${dirName}: collection_search needs kind channel/playlist/series and an https url_template on its domains with {query}`);
+      return { kind: c.kind, url_template: c.url_template };
     });
   }
   if (raw.locale_extractor_args !== undefined && raw.locale_extractor_args !== null) {
@@ -145,18 +134,7 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
   if (raw.feed_url !== undefined && raw.feed_url !== null) {
     // Mirrors the app: a yt-dlp feed name (":ytrec") or a page on the source's domains.
     const f = raw.feed_url;
-    let ok = false;
-    if (typeof f === "string" && f.startsWith(":")) {
-      ok = /^:[A-Za-z0-9]{1,31}$/.test(f);
-    } else if (typeof f === "string" && f.length <= 300 && !/\s/.test(f)) {
-      try {
-        const u = new URL(f);
-        ok = u.protocol === "https:" && !u.username && !u.password && onDomains(u.hostname, domains);
-      } catch {
-        ok = false;
-      }
-    }
-    if (!ok) throw new Error(`${dirName}: ytdlp.feed_url must be a yt-dlp feed like ":ytrec" or an https page on its domains`);
+    if (!(typeof f === "string" && /^:[A-Za-z0-9]{1,32}$/.test(f)) && !isPlainLink(f, 300, domains)) throw new Error(`${dirName}: ytdlp.feed_url must be a yt-dlp feed like ":ytrec" or an https page on its domains`);
     out.feed_url = f;
   }
   if (raw.feed_needs_login) {
@@ -165,24 +143,17 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
   }
   if (raw.related_url_rule !== undefined && raw.related_url_rule !== null) {
     const [rule] = validateUrlRules([raw.related_url_rule], dirName, "ytdlp.related_url_rule");
-    const host = new URL(rule.replace.replaceAll("$", "")).hostname;
-    if (!onDomains(host, domains)) throw new Error(`${dirName}: ytdlp.related_url_rule must point to one of its domains`);
+    if (!isPlainLink(rule.replace.replaceAll("$", ""), 200, domains)) throw new Error(`${dirName}: ytdlp.related_url_rule must point to one of its domains`);
     out.related_url_rule = rule;
   }
   if (raw.embed_url_rule !== undefined && raw.embed_url_rule !== null) {
     const [rule] = validateUrlRules([raw.embed_url_rule], dirName, "ytdlp.embed_url_rule");
-    const host = new URL(rule.replace.replaceAll("$", "")).hostname;
-    if (!onDomains(host, domains)) throw new Error(`${dirName}: ytdlp.embed_url_rule must point to one of its domains`);
+    if (!isPlainLink(rule.replace.replaceAll("$", ""), 200, domains)) throw new Error(`${dirName}: ytdlp.embed_url_rule must point to one of its domains`);
     out.embed_url_rule = rule;
   }
   if (raw.embed_referer !== undefined && raw.embed_referer !== null) {
     const r = raw.embed_referer;
-    let ok = false;
-    if (out.embed_url_rule && typeof r === "string" && r.length <= 200 && !/\s/.test(r) && URL.canParse(r)) {
-      const u = new URL(r);
-      ok = u.protocol === "https:" && !u.username && !u.password && onDomains(u.hostname, domains);
-    }
-    if (!ok) throw new Error(`${dirName}: ytdlp.embed_referer must be an https page of its domains and needs an embed_url_rule`);
+    if (!out.embed_url_rule || !isPlainLink(r, 200, domains)) throw new Error(`${dirName}: ytdlp.embed_referer must be an https page of its domains and needs an embed_url_rule`);
     out.embed_referer = r;
   }
   const ex = validateStringList(raw.skip_extractors, dirName, "skip_extractors", (e) => /^[A-Za-z0-9]{1,40}$/.test(e), 10);
@@ -365,7 +336,7 @@ function readJsMain(pkgDir, relPath, dirName, id) {
   const bytes = fs.readFileSync(full);
   // Users get the file from GitHub, where lines end with LF alone.
   if (bytes.includes("\r\n")) {
-    throw new Error("a script has Windows line endings, so its hash would not match the published file");
+    throw new Error(`${dirName}: ${relPath} has Windows line endings, so its hash would not match the published file`);
   }
   if (bytes.length > MAX_SCRIPT_BYTES) throw new Error(`${dirName}: ${relPath} exceeds 2 MB`);
   const source = bytes.toString("utf8");
