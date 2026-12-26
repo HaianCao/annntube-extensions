@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.10
+- Texts for search suggestions and their settings.
+
 ## v0.2.9
 - Texts for the guide's steps about following a channel and Watch Later.
 - Texts for subtitles made while a video plays.
