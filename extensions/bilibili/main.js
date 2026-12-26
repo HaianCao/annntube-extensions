@@ -85,6 +85,12 @@ function toItem(v) {
 
 const isVideo = (v) => Boolean(v && v.bvid && v.title);
 
+/** Words to search for that go on from what was typed so far. */
+function suggest(query, { limit = 8 } = {}) {
+  const res = annn.http.getJson(`https://s.search.bilibili.com/main/suggest?main_ver=v1&term=${encodeURIComponent(query)}`);
+  return ((res && res.result && res.result.tag) || []).slice(0, limit).map((t) => t.value);
+}
+
 async function search(query, { limit = 18, offset = 0, kind } = {}) {
   const words = String(query).trim();
   if (!words) return [];

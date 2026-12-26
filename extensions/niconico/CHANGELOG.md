@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.1
+- Suggests searches while you type, in AnnnTube 0.5.0 or later.
+
 ## v0.3.0
 - Home shows videos like those you watched on Niconico, and what the site picks for you once you are signed in, filled up with popular ones from several genres.
 - Videos like the one you are watching come from Niconico's own list.

@@ -3,7 +3,7 @@
   "min_app_version": "0.2.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -74,6 +74,11 @@
         "url_template": "https://www.youtube.com/results?search_query={query}&sp=EgIQAw%253D%253D"
       }
     ],
+    "suggest": {
+      "url_template": "https://www.youtube.com/complete/search?client=youtube&ds=yt&xhr=t&ie=utf-8&oe=utf-8&hl={lang}&gl={region}&q={query}",
+      "items": "/1",
+      "text": "/0"
+    },
     "feed_url": ":ytrec",
     "feed_needs_login": true,
     "related_url_rule": {

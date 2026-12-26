@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.5.4
+- Suggests searches while you type, in AnnnTube 0.5.0 or later.
+
 ## v0.5.3
 - Marked as a good first source, for AnnnTube's guided tour.
 
@@ -27,6 +30,3 @@
 - Finds Shorts on YouTube's hashtag Shorts pages (e.g. youtube.com/hashtag/lofi/shorts), falling back to a "#shorts" search when a topic has no such page. A topic is tried as a whole, then as two-word and single-word hashtags (up to 4 pages).
 - Retries links YouTube refuses (403), alternating yt-dlp with and without a JavaScript runtime.
 - Smaller 320x180 card thumbnails, less memory while scrolling.
-
-## v0.1.0
-- Initial release of the YouTube extension package for AnnnTube.

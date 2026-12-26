@@ -88,6 +88,12 @@ function searchUrlFor(limit, offset) {
   };
 }
 
+/** Words to search for that go on from what was typed so far. */
+function suggest(query, { limit = 8 } = {}) {
+  const res = annn.http.getJson(`https://sug.search.nicovideo.jp/suggestion/expand/${encodeURIComponent(query)}`);
+  return ((res && res.candidates) || []).slice(0, limit);
+}
+
 async function search(query, { limit = 18, offset = 0 } = {}) {
   const url = searchUrlFor(limit, offset)(query);
   if (!url) return [];
