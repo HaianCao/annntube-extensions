@@ -7,7 +7,7 @@ extension in whatever language you like; one is enough.
    `a-z`, `0-9`, `-` and `_`. Inside go `manifest.json`, `icon.svg`, `README.md`
    and `CHANGELOG.md`, plus `main.js` for a script, `theme.json` (and `decor.json`) or `subtitles.json` for a theme or
    `locale.json` for a language. The guides:
-   [sources](docs/sources.md), [themes and languages](docs/themes-and-languages.md).
+   [sources](docs/sources.md), [captions](docs/captions.md), [themes and languages](docs/themes-and-languages.md).
 2. **Try it in the app**, as [described here](docs/sources.md#writing-one-step-by-step).
 3. **Run the checks**:
 

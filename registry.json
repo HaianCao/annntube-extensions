@@ -338,6 +338,227 @@
   },
   {
     "schema_version": 1,
+    "min_app_version": "0.5.0",
+    "id": "gemini-captions",
+    "name": "Gemini Captions",
+    "version": "0.1.0",
+    "author": "AnnnTube Registry",
+    "license": "GPL-3.0",
+    "homepage": "https://ai.google.dev/gemini-api/docs/live-api/live-translate",
+    "kind": "captions",
+    "description": "Subtitles made while you watch, in your language, with your own Gemini key.",
+    "description_i18n": {
+      "vi": "Tạo phụ đề ngay khi đang xem, bằng ngôn ngữ của bạn, với khóa Gemini của riêng bạn."
+    },
+    "tags": [
+      "subtitles",
+      "captions",
+      "translate",
+      "js"
+    ],
+    "media_types": [],
+    "color_scheme": null,
+    "domains": [],
+    "search_prefix": null,
+    "login_url": null,
+    "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#182447\"/><path d=\"M14 15h36a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H33l-9 8v-8H14a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5z\" fill=\"#eef3ff\"/><path d=\"M16 26v9M22 21v19M28 26v9\" stroke=\"#4a78ff\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M35 27h13M35 34h9\" stroke=\"#182447\" stroke-width=\"3.4\" stroke-linecap=\"round\"/></svg>",
+    "readme": "# Gemini Captions\n\nSubtitles for videos that have none, or none you can read. They are made while you watch, by Google's Gemini, in the language you choose.\n\n1. Make a key at [Google AI Studio](https://aistudio.google.com/api-keys)\n2. Paste it in the **Settings** tab here, and choose a language\n3. While a video plays, open its settings, then **Subtitles**, and choose **Gemini**\n\nThe first lines take a few seconds. What was made is kept, so watching again sends nothing.\n\n**Gemini Captions: voice-over** in the same menu reads the translation aloud, with the video turned down under it. It works with or without subtitles, and the voice is not kept: watching again makes it again. It starts about five seconds after you turn it on or jump, and keeps up at normal speed only.\n\n## Good to know\n\n- **The sound of the video goes to Google** while subtitles are on, and only then. With a free key Google may use it to improve its products, so leave it off for private videos\n- The key stays on this computer and is sent only to Google. What it costs is between you and Google: a project without billing is not charged and stops at its limits\n- Music, several people at once and names are often misheard\n- Live streams work too. They play about ten seconds later so that the lines come in time\n\nIt is not made by Google.",
+    "changelog": "# Changelog\n\n## v0.1.0\n- First version.",
+    "theme_vars": null,
+    "locale_code": null,
+    "locale_name": null,
+    "locale_dict": null,
+    "main_url": "https://raw.githubusercontent.com/HaianCao/annntube-extensions/main/extensions/gemini-captions/main.js",
+    "main_sha256": "efbdc61aebfd568612d8b3fbc4645fe5e15a35ddcc1e30b7db8d4e6196964bdb",
+    "permissions": [
+      "network"
+    ],
+    "hosts": [
+      "generativelanguage.googleapis.com"
+    ],
+    "settings": [
+      {
+        "key": "api_key",
+        "type": "secret",
+        "label": {
+          "en": "Gemini API key",
+          "vi": "Khóa API Gemini"
+        },
+        "description": {
+          "en": "From Google AI Studio: aistudio.google.com/api-keys",
+          "vi": "Lấy ở Google AI Studio: aistudio.google.com/api-keys"
+        }
+      },
+      {
+        "key": "target",
+        "type": "select",
+        "label": {
+          "en": "Translate into",
+          "vi": "Dịch sang"
+        },
+        "default": "app",
+        "options": [
+          {
+            "value": "app",
+            "label": {
+              "en": "The language of the app",
+              "vi": "Ngôn ngữ của app"
+            }
+          },
+          {
+            "value": "vi",
+            "label": "Tiếng Việt"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          },
+          {
+            "value": "ja",
+            "label": "日本語"
+          },
+          {
+            "value": "ko",
+            "label": "한국어"
+          },
+          {
+            "value": "zh-Hans",
+            "label": "简体中文"
+          },
+          {
+            "value": "zh-Hant",
+            "label": "繁體中文"
+          },
+          {
+            "value": "es",
+            "label": "Español"
+          },
+          {
+            "value": "fr",
+            "label": "Français"
+          },
+          {
+            "value": "de",
+            "label": "Deutsch"
+          },
+          {
+            "value": "it",
+            "label": "Italiano"
+          },
+          {
+            "value": "pt-BR",
+            "label": "Português (Brasil)"
+          },
+          {
+            "value": "pt-PT",
+            "label": "Português (Portugal)"
+          },
+          {
+            "value": "ru",
+            "label": "Русский"
+          },
+          {
+            "value": "uk",
+            "label": "Українська"
+          },
+          {
+            "value": "pl",
+            "label": "Polski"
+          },
+          {
+            "value": "cs",
+            "label": "Čeština"
+          },
+          {
+            "value": "nl",
+            "label": "Nederlands"
+          },
+          {
+            "value": "sv",
+            "label": "Svenska"
+          },
+          {
+            "value": "da",
+            "label": "Dansk"
+          },
+          {
+            "value": "no",
+            "label": "Norsk"
+          },
+          {
+            "value": "fi",
+            "label": "Suomi"
+          },
+          {
+            "value": "el",
+            "label": "Ελληνικά"
+          },
+          {
+            "value": "tr",
+            "label": "Türkçe"
+          },
+          {
+            "value": "ro",
+            "label": "Română"
+          },
+          {
+            "value": "hu",
+            "label": "Magyar"
+          },
+          {
+            "value": "bg",
+            "label": "Български"
+          },
+          {
+            "value": "ar",
+            "label": "العربية"
+          },
+          {
+            "value": "he",
+            "label": "עברית"
+          },
+          {
+            "value": "fa",
+            "label": "فارسی"
+          },
+          {
+            "value": "hi",
+            "label": "हिन्दी"
+          },
+          {
+            "value": "bn",
+            "label": "বাংলা"
+          },
+          {
+            "value": "ta",
+            "label": "தமிழ்"
+          },
+          {
+            "value": "ur",
+            "label": "اردو"
+          },
+          {
+            "value": "th",
+            "label": "ไทย"
+          },
+          {
+            "value": "id",
+            "label": "Bahasa Indonesia"
+          },
+          {
+            "value": "ms",
+            "label": "Bahasa Melayu"
+          },
+          {
+            "value": "fil",
+            "label": "Filipino"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
     "min_app_version": "0.1.0",
     "id": "internet-archive",
     "name": "Internet Archive",

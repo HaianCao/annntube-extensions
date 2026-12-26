@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.5.0",
+  "id": "gemini-captions",
+  "name": "Gemini Captions",
+  "version": "0.1.0",
+  "author": "AnnnTube Registry",
+  "license": "GPL-3.0",
+  "homepage": "https://ai.google.dev/gemini-api/docs/live-api/live-translate",
+  "kind": "captions",
+  "description": "Subtitles made while you watch, in your language, with your own Gemini key.",
+  "description_i18n": {
+    "vi": "Tạo phụ đề ngay khi đang xem, bằng ngôn ngữ của bạn, với khóa Gemini của riêng bạn."
+  },
+  "tags": [
+    "subtitles",
+    "captions",
+    "translate",
+    "js"
+  ],
+  "domains": [],
+  "hosts": [
+    "generativelanguage.googleapis.com"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "settings": [
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "Gemini API key",
+        "vi": "Khóa API Gemini"
+      },
+      "description": {
+        "en": "From Google AI Studio: aistudio.google.com/api-keys",
+        "vi": "Lấy ở Google AI Studio: aistudio.google.com/api-keys"
+      }
+    },
+    {
+      "key": "target",
+      "type": "select",
+      "label": {
+        "en": "Translate into",
+        "vi": "Dịch sang"
+      },
+      "default": "app",
+      "options": [
+        {
+          "value": "app",
+          "label": {
+            "en": "The language of the app",
+            "vi": "Ngôn ngữ của app"
+          }
+        },
+        {
+          "value": "vi",
+          "label": "Tiếng Việt"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "ja",
+          "label": "日本語"
+        },
+        {
+          "value": "ko",
+          "label": "한국어"
+        },
+        {
+          "value": "zh-Hans",
+          "label": "简体中文"
+        },
+        {
+          "value": "zh-Hant",
+          "label": "繁體中文"
+        },
+        {
+          "value": "es",
+          "label": "Español"
+        },
+        {
+          "value": "fr",
+          "label": "Français"
+        },
+        {
+          "value": "de",
+          "label": "Deutsch"
+        },
+        {
+          "value": "it",
+          "label": "Italiano"
+        },
+        {
+          "value": "pt-BR",
+          "label": "Português (Brasil)"
+        },
+        {
+          "value": "pt-PT",
+          "label": "Português (Portugal)"
+        },
+        {
+          "value": "ru",
+          "label": "Русский"
+        },
+        {
+          "value": "uk",
+          "label": "Українська"
+        },
+        {
+          "value": "pl",
+          "label": "Polski"
+        },
+        {
+          "value": "cs",
+          "label": "Čeština"
+        },
+        {
+          "value": "nl",
+          "label": "Nederlands"
+        },
+        {
+          "value": "sv",
+          "label": "Svenska"
+        },
+        {
+          "value": "da",
+          "label": "Dansk"
+        },
+        {
+          "value": "no",
+          "label": "Norsk"
+        },
+        {
+          "value": "fi",
+          "label": "Suomi"
+        },
+        {
+          "value": "el",
+          "label": "Ελληνικά"
+        },
+        {
+          "value": "tr",
+          "label": "Türkçe"
+        },
+        {
+          "value": "ro",
+          "label": "Română"
+        },
+        {
+          "value": "hu",
+          "label": "Magyar"
+        },
+        {
+          "value": "bg",
+          "label": "Български"
+        },
+        {
+          "value": "ar",
+          "label": "العربية"
+        },
+        {
+          "value": "he",
+          "label": "עברית"
+        },
+        {
+          "value": "fa",
+          "label": "فارسی"
+        },
+        {
+          "value": "hi",
+          "label": "हिन्दी"
+        },
+        {
+          "value": "bn",
+          "label": "বাংলা"
+        },
+        {
+          "value": "ta",
+          "label": "தமிழ்"
+        },
+        {
+          "value": "ur",
+          "label": "اردو"
+        },
+        {
+          "value": "th",
+          "label": "ไทย"
+        },
+        {
+          "value": "id",
+          "label": "Bahasa Indonesia"
+        },
+        {
+          "value": "ms",
+          "label": "Bahasa Melayu"
+        },
+        {
+          "value": "fil",
+          "label": "Filipino"
+        }
+      ]
+    }
+  ],
+  "contributes": {
+    "main": "main.js",
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md",
+    "icon": "icon.svg"
+  }
+}

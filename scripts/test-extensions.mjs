@@ -11,6 +11,7 @@ const manifests = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 const sourceManifests = manifests.filter((m) => (m.kind ?? "source") === "source");
 const themeManifests = manifests.filter((m) => m.kind === "theme");
 const langManifests = manifests.filter((m) => m.kind === "language");
+const captionManifests = manifests.filter((m) => m.kind === "captions");
 
 // 1. Ensure no domain overlaps across different source extensions
 const domainOwner = new Map();
@@ -41,6 +42,34 @@ for (const m of langManifests) {
   }
 }
 console.log(`[PASS] Language package validation (${langManifests.length} language extensions)`);
+
+// 2c. Verify every captions extension plans a connection to its own hosts, and
+// asks for its key when it has none
+for (const m of captionManifests) {
+  const run = (settings) => {
+    const annn = { settings: { get: (k) => settings[k] }, log() {} };
+    const context = vm.createContext({ annn });
+    vm.runInContext(fs.readFileSync(path.join(root, "extensions", m.id, "main.js"), "utf8"), context);
+    return context;
+  };
+  const secrets = (m.settings ?? []).filter((f) => f.type === "secret");
+  const filled = run(Object.fromEntries(secrets.map((f) => [f.key, "a key&"])));
+  const plan = filled.captions({ lang: "vi" });
+  const url = new URL(plan.url);
+  if (url.protocol !== "wss:" || !m.hosts.includes(url.hostname)) throw new Error(`Captions '${m.id}' connect outside their hosts`);
+  if (!plan.audio.includes("{audio}") || !plan.lang) throw new Error(`Captions '${m.id}' have an incomplete plan`);
+  if (typeof filled.captionsRead !== "function") throw new Error(`Captions '${m.id}' have no captionsRead()`);
+  if (secrets.length > 0) {
+    let asked = false;
+    try {
+      run({}).captions({ lang: "vi" });
+    } catch (e) {
+      asked = JSON.parse(e.message).err === "captions.noKey";
+    }
+    if (!asked) throw new Error(`Captions '${m.id}' do not ask for their key`);
+  }
+}
+console.log(`[PASS] Captions package validation (${captionManifests.length} captions extensions)`);
 
 // 3. Verify every source extension & search_prefix maps to a real yt-dlp extractor
 let extractorsRaw = "";

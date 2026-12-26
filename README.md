@@ -47,7 +47,7 @@ themselves unless one asks for a new permission.
 
 "By link" means you paste a video's address into the search box.
 
-### Themes and languages
+### Themes, subtitles and languages
 
 | | |
 |---|---|
@@ -55,6 +55,7 @@ themselves unless one asks for a new permission.
 | **Snowy Noel** | A Christmas theme: a warm street lamp in a snowy night |
 | **Tết** | The Vietnamese New Year: Lạc birds, the bronze drum, peach blossom and a village with its New Year's poles |
 | **Neon Subtitles**, **Comic Subtitles**, **Paper Subtitles** | Looks for subtitles, to go with any theme |
+| **Gemini Captions** | Subtitles made while you watch, in your language, with your own Gemini key |
 | **日本語** | The whole interface in Japanese |
 | **한국어** | The whole interface in Korean |
 | **简体中文** | The whole interface in Simplified Chinese |
@@ -103,6 +104,7 @@ The app adds the rest: resuming, history, recommendations, the small window, sub
 | Read | For |
 |---|---|
 | [Writing a source](docs/sources.md) | Every manifest option and script function, settings, accounts, trying it out |
+| [Captions](docs/captions.md) | Subtitles a service makes from the sound |
 | [Themes and languages](docs/themes-and-languages.md) | Colours and translations |
 | [Contributing](CONTRIBUTING.md) | From a folder to a pull request, and how the list is signed |
 

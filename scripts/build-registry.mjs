@@ -10,7 +10,7 @@ const examplesDir = path.join(root, "examples");
 const outPath = path.join(root, "registry.json");
 const checkOnly = process.argv.includes("--check");
 
-const VALID_KINDS = new Set(["source", "theme", "language"]);
+const VALID_KINDS = new Set(["source", "theme", "language", "captions"]);
 const VALID_MEDIA_TYPES = new Set(["video", "short", "audio"]);
 const VALID_COLOR_SCHEMES = new Set(["dark", "light"]);
 const VALID_PERMISSIONS = new Set(["network", "storage", "local_network", "account"]);
@@ -360,7 +360,7 @@ function readJsMain(pkgDir, relPath, dirName, id) {
   } catch (err) {
     throw new Error(`${dirName}: ${relPath} has a syntax error: ${err.message}`);
   }
-  if (!/\bfunction\s+(search|recommend|resolve|related|collection|searchCollections|feed)\s*\(/.test(source)) {
+  if (!/\bfunction\s+(search|recommend|resolve|related|collection|searchCollections|feed|captions)\s*\(/.test(source)) {
     throw new Error(`${dirName}: ${relPath} defines none of the functions the app calls`);
   }
   return {
@@ -690,10 +690,16 @@ function validatePackage(dirName, baseDir = extDir) {
   const mainRel = contributes.main ?? (fs.existsSync(path.join(pkgDir, "main.js")) ? "main.js" : null);
   let js = null;
   if (mainRel) {
-    if (kind !== "source") throw new Error(`${dirName}: only source extensions may ship main.js`);
+    if (kind !== "source" && kind !== "captions") throw new Error(`${dirName}: only sources and captions may ship main.js`);
     js = readJsMain(pkgDir, mainRel, dirName, id);
   } else if (permissions.length > 0 || hosts.length > 0) {
     throw new Error(`${dirName}: permissions/hosts are only allowed for JS plugins (main.js)`);
+  }
+
+  // Mirrors the app: links belong to sources, where captions connect goes in `hosts`.
+  if (kind === "captions") {
+    if (!js || domains.length > 0 || hosts.length === 0) throw new Error(`${dirName}: a captions extension needs main.js and hosts, and has no domains`);
+    if (versionBelow(min_app_version, "0.5.0")) throw new Error(`${dirName}: captions need "min_app_version": "0.5.0" or newer`);
   }
 
   // Mirrors the app: requests as the user need a sign-in the app knows of.
