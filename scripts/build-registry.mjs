@@ -98,6 +98,20 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
     }
     out.channel_url_suffix = sfx;
   }
+  if (raw.suggest !== undefined && raw.suggest !== null) {
+    // Mirrors the app: a page answering what was typed with a JSON list of words.
+    const { url_template: t, items = "", text = "" } = raw.suggest;
+    const bad = () => new Error(`${dirName}: ytdlp.suggest needs an https url_template on its domains with {query}, and JSON pointers in items and text`);
+    if (typeof t !== "string" || t.length > 200 || /\s/.test(t) || !t.includes("{query}")) throw bad();
+    const filled = t.replaceAll("{query}", "x").replaceAll("{lang}", "").replaceAll("{region}", "");
+    if (/[{}]/.test(filled) || !URL.canParse(filled)) throw bad();
+    const url = new URL(filled);
+    if (url.protocol !== "https:" || url.username || url.password || !onDomains(url.hostname, domains)) throw bad();
+    for (const p of [items, text]) {
+      if (typeof p !== "string" || !/^(\/\S*)?$/.test(p) || p.length > 100) throw bad();
+    }
+    out.suggest = { url_template: t, items, text };
+  }
   if (raw.collection_search !== undefined && raw.collection_search !== null) {
     // Mirrors the app: up to 3 pages listing channels, playlists or series for a {query}.
     const list = raw.collection_search;

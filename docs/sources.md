@@ -31,6 +31,7 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 | `short_search_suffix` | Added to a query to find this site's Shorts, e.g. `" #shorts"`. |
 | `channel_url_contains`, `playlist_url_contains`, `series_url_contains` | Marks of a channel / playlist / series link, e.g. `["/@", "/channel/"]`, `["/playlist?"]`, `["/series/"]`. Such links open in the app as a list (`collection`) instead of playing, and such entries inside a list open as lists too. |
 | `ytdlp.collection_search` | Up to 3 pages that list channels, playlists or series for a search: `[{ "kind": "playlist", "url_template": "https://…?q={query}" }]`. Gives the app's "Playlists, channels & series" rows on Home and in search. |
+| `ytdlp.suggest` | Words to search for, offered while the user types: `{ "url_template": "https://…?q={query}", "items": "/1", "text": "/0" }`. The page, on your `domains`, answers with JSON; `{lang}` and `{region}` may be used too. `items` is where the list is in it and `text` where the words are in each entry, both JSON pointers, left out when it is the thing itself. No cookies are sent. Needs AnnnTube 0.5.0. |
 | `short_max_seconds` | How long a Short may be on this source (1–600, default 62). If `media_types` leaves out `"short"`, nothing counts as a Short by length (a 50 s trailer on a film site stays a video). |
 | `ytdlp.locale_extractor_args` | yt-dlp `--extractor-args` that tailor listings (search, recommendations, lists) to the user, with `{lang}` (`vi`) and `{region}` (`VN`), e.g. `"youtube:lang={lang}"`. Left out when a value it uses is unknown; if the site refuses it (an unsupported language), the app lists without it. |
 | `ytdlp.feed_url` | The site's own recommendations, as a page yt-dlp lists: a yt-dlp feed such as `":ytrec"` or an https page on your `domains`. When it can be had, Home takes it for this source instead of what the app would ask for (see [Recommendations](#recommendations)). |
@@ -55,6 +56,11 @@ async function search(query, { limit, offset, kind, lang, region }) {
   // lang, region: the user's language and country ("vi", "VN"; either may be "").
   //   Every listing hook gets them; use them to ask the site for local results.
   // return [{ title, url, thumbnail?, duration?, uploader?, tags?, kind?: "video" | "short" }]
+}
+async function suggest(query, { limit, lang, region }) {
+  // optional: words to search for, offered while the user types `query`: ["…", "…"].
+  // Called after each pause in typing, so make it one quick request; it has 4 seconds,
+  // and annn.account.signedIn is always false here. Needs AnnnTube 0.5.0.
 }
 async function recommend(seeds, { limit, offset, follow, kind, lang, region }) {
   // optional: Home's videos from what the app picked. seeds: topics to search (an explore

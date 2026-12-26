@@ -150,6 +150,10 @@ async function searchWithScript(m) {
   if (typeof context.search !== "function") return undefined;
   const items = await context.search("music", { limit: 3, offset: 0 });
   const first = items[0];
+  if (typeof context.suggest === "function") {
+    const words = await context.suggest("music", { limit: 3 });
+    if (!words.length || words.some((w) => typeof w !== "string")) throw new Error("suggest() offers no words for 'music'");
+  }
   if (first && !(first.title && /^https:/.test(first.url))) throw new Error("a result without a title or link");
   return first ?? null;
 }
