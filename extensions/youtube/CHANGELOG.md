@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.5.5
+- Lists tell when a video came out, so new videos rank higher on Home and what you follow is in order (AnnnTube 0.5.0 or later).
+
 ## v0.5.4
 - Suggests searches while you type, in AnnnTube 0.5.0 or later.
 
@@ -28,5 +31,3 @@
 ## v0.2.0
 - Declares how YouTube marks Shorts (/shorts/ links, #shorts titles) and how to search for them.
 - Finds Shorts on YouTube's hashtag Shorts pages (e.g. youtube.com/hashtag/lofi/shorts), falling back to a "#shorts" search when a topic has no such page. A topic is tried as a whole, then as two-word and single-word hashtags (up to 4 pages).
-- Retries links YouTube refuses (403), alternating yt-dlp with and without a JavaScript runtime.
-- Smaller 320x180 card thumbnails, less memory while scrolling.

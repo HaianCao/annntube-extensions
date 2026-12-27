@@ -3,7 +3,7 @@
   "min_app_version": "0.2.0",
   "id": "youtube",
   "name": "YouTube",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.youtube.com",
@@ -68,6 +68,7 @@
     ],
     "channel_url_suffix": "/videos",
     "locale_extractor_args": "youtube:lang={lang}",
+    "list_extractor_args": "youtubetab:approximate_date",
     "collection_search": [
       {
         "kind": "playlist",
