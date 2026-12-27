@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "vimeo",
   "name": "Vimeo",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://vimeo.com",
@@ -32,6 +32,9 @@
     },
     "embed_referer": "https://vimeo.com/"
   },
+  "channel_url_rules": [
+    {"from":"uploader_url","pattern":"https?://(?:www\\.)?vimeo\\.com/(\\w+)/?","replace":"https://vimeo.com/$1"}
+  ],
   "contributes": {
     "readme": "README.md",
     "changelog": "CHANGELOG.md",

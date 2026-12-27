@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "soundcloud",
   "name": "SoundCloud",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://soundcloud.com",
@@ -24,6 +24,7 @@
   ],
   "search_prefix": "scsearch",
   "login_url": null,
+  "ytdlp": { "channel_url_suffix": "/tracks" },
   "contributes": {
     "readme": "README.md",
     "changelog": "CHANGELOG.md",

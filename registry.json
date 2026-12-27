@@ -4156,7 +4156,7 @@
     "min_app_version": "0.1.0",
     "id": "soundcloud",
     "name": "SoundCloud",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://soundcloud.com",
@@ -4182,11 +4182,14 @@
     "login_url": null,
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"sc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FF7700\"/><stop offset=\"100%\" stop-color=\"#FF3300\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"url(#sc)\"/><path d=\"M29 44h18.5a7.5 7.5 0 0 0 1-14.9A11.5 11.5 0 0 0 27 25.5V44z\" fill=\"#FFFFFF\"/><line x1=\"22\" y1=\"29\" x2=\"22\" y2=\"43\" stroke=\"#FFFFFF\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"33\" x2=\"16\" y2=\"43\" stroke=\"#FFFFFF\" stroke-width=\"3.4\" stroke-linecap=\"round\"/></svg>",
     "readme": "# SoundCloud\n\nSearch, stream audio tracks with cover art, and download from SoundCloud.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Integrated into AnnnTube's balanced search tree and multi-source recommendations.\n- Download directly into your local library for offline viewing.\n\n## Notes\nAudio-only streams automatically display the track cover art stage in AnnnTube Player.\n\n## Supported Domains\n- `soundcloud.com`",
-    "changelog": "# Changelog\n\n## v0.1.0\n- Initial release of the SoundCloud extension package for AnnnTube.",
+    "changelog": "# Changelog\n\n## v0.1.1\n- An artist's page lists their own tracks only, not what they repost.\n\n## v0.1.0\n- Initial release of the SoundCloud extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
-    "locale_dict": null
+    "locale_dict": null,
+    "ytdlp": {
+      "channel_url_suffix": "/tracks"
+    }
   },
   {
     "schema_version": 1,
@@ -4618,7 +4621,7 @@
     "min_app_version": "0.1.0",
     "id": "twitch",
     "name": "Twitch",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://www.twitch.tv",
@@ -4647,18 +4650,28 @@
     "login_cookie": "auth-token",
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"tw\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#A970FF\"/><stop offset=\"100%\" stop-color=\"#772CE8\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"url(#tw)\"/><path d=\"M18 15h31v22.5L40.5 46H32l-6.5 5.5V46H18z\" fill=\"#FFFFFF\"/><rect x=\"28.5\" y=\"23\" width=\"4\" height=\"10.5\" rx=\"1.5\" fill=\"#772CE8\"/><rect x=\"38.5\" y=\"23\" width=\"4\" height=\"10.5\" rx=\"1.5\" fill=\"#772CE8\"/></svg>",
     "readme": "# Twitch\n\nStream and download VODs and clips directly via Twitch links.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Instant playback by pasting any supported URL into the top Search bar.\n- Download directly into your local library for offline viewing.\n- Optional browser-session linking (2FA & Passkey safe; passwords are never stored).\n\n## Notes\nPaste any Twitch VOD or clip URL into the top Search bar to start playback.\n\n## Supported Domains\n- `twitch.tv`\n- `clips.twitch.tv`",
-    "changelog": "# Changelog\n\n## v0.1.1\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n\n## v0.1.0\n- Initial release of the Twitch extension package for AnnnTube.",
+    "changelog": "# Changelog\n\n## v0.1.2\n- Opens a streamer's channel in the app, with their past streams, and lets you follow it (AnnnTube 0.5.0 or later).\n\n## v0.1.1\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n\n## v0.1.0\n- Initial release of the Twitch extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
-    "locale_dict": null
+    "locale_dict": null,
+    "ytdlp": {
+      "channel_url_suffix": "/videos"
+    },
+    "channel_url_rules": [
+      {
+        "from": "uploader_id",
+        "pattern": "(\\w*[A-Za-z_]\\w*)",
+        "replace": "https://www.twitch.tv/$1"
+      }
+    ]
   },
   {
     "schema_version": 1,
     "min_app_version": "0.1.0",
     "id": "vimeo",
     "name": "Vimeo",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "author": "AnnnTube Registry",
     "license": "GPL-3.0",
     "homepage": "https://vimeo.com",
@@ -4685,7 +4698,7 @@
     "login_cookie": "vimeo",
     "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"vm\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#2EC6F6\"/><stop offset=\"100%\" stop-color=\"#0E9AD6\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"url(#vm)\"/><path d=\"M15 26.5c4.2-4 8.5-5.5 10.5-1.2l3.8 14.5c1.8 4.2 5-.8 7.8-6.8 2.8-5.8.8-9.8-4.2-8.6 2.8-8.2 14.6-8.4 14.6 2.2 0 10.2-12.2 24.4-20.4 24.4-6.2 0-8.4-8-10.2-18-.9-4.2-3-4.2-1.9-6.5z\" fill=\"#FFFFFF\"/></svg>",
     "readme": "# Vimeo\n\nStream high-bitrate videos and download directly via Vimeo links.\n\n## Features\n- Direct playback inside AnnnTube with realtime GPU enhancement (WebGL2 / WebGPU Anime4K).\n- Instant playback by pasting any supported URL into the top Search bar.\n- Download directly into your local library for offline viewing.\n\n## Notes\nPaste any public Vimeo video URL into the top Search bar to play or save to your library.\n\n## Supported Domains\n- `vimeo.com`",
-    "changelog": "# Changelog\n\n## v0.1.1\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n- Public videos play without signing in again: Vimeo now shows its own pages to signed-in users only, so they are read from its embedded player (AnnnTube 0.2.1 or later).\n\n## v0.1.0\n- Initial release of the Vimeo extension package for AnnnTube.",
+    "changelog": "# Changelog\n\n## v0.1.2\n- Opens the channel of who made a video, also for one that was picked by the site's staff (AnnnTube 0.5.0 or later).\n\n## v0.1.1\n- Sign in right in AnnnTube, in a window that closes by itself once you are done, and sign out again (AnnnTube 0.2.1 or later).\n- Public videos play without signing in again: Vimeo now shows its own pages to signed-in users only, so they are read from its embedded player (AnnnTube 0.2.1 or later).\n\n## v0.1.0\n- Initial release of the Vimeo extension package for AnnnTube.",
     "theme_vars": null,
     "locale_code": null,
     "locale_name": null,
@@ -4696,7 +4709,14 @@
         "replace": "https://player.vimeo.com/video/$1"
       },
       "embed_referer": "https://vimeo.com/"
-    }
+    },
+    "channel_url_rules": [
+      {
+        "from": "uploader_url",
+        "pattern": "https?://(?:www\\.)?vimeo\\.com/(\\w+)/?",
+        "replace": "https://vimeo.com/$1"
+      }
+    ]
   },
   {
     "schema_version": 1,
