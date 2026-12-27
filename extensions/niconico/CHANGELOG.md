@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.4.0
+- Opens the page of who made a video in the app, newest first, and lets you follow it.
+
 ## v0.3.1
 - Suggests searches while you type, in AnnnTube 0.5.0 or later.
 

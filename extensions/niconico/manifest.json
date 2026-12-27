@@ -3,7 +3,7 @@
   "min_app_version": "0.2.1",
   "id": "niconico",
   "name": "Niconico",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.nicovideo.jp",
@@ -24,11 +24,15 @@
     "nico.ms"
   ],
   "search_prefix": null,
+  "channel_url_contains": ["nicovideo.jp/user/"],
   "login_url": "https://account.nicovideo.jp/login",
   "login_cookie": "user_session",
   "permissions": [
     "network",
     "account"
+  ],
+  "channel_url_rules": [
+    {"from":"uploader_id","pattern":"(\\d+)","replace":"https://www.nicovideo.jp/user/$1"}
   ],
   "contributes": {
     "main": "main.js",

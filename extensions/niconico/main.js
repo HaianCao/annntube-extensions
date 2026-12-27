@@ -7,8 +7,8 @@
 // yt-dlp, which still reads the videos themselves.
 
 const API = "https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search";
-const SITE_API = "https://nvapi.nicovideo.jp/v1";
-const FIELDS = "contentId,title,description,tags,lengthSeconds,startTime,thumbnailUrl,viewCounter,likeCounter,commentCounter";
+const SITE_API = "https://nvapi.nicovideo.jp";
+const FIELDS = "contentId,title,description,tags,lengthSeconds,startTime,thumbnailUrl,viewCounter,likeCounter,commentCounter,userId";
 // The API's own limits.
 const MAX_LIMIT = 100;
 const MAX_OFFSET = 100000;
@@ -44,6 +44,9 @@ function thumbnail(url) {
   return /\/\d+\.\d+$/.test(url || "") ? url + ".L" : url || null;
 }
 
+/** The page of a user, by their number. Companies have channels, which the site gives no list of. */
+const userUrl = (id) => (id ? "https://www.nicovideo.jp/user/" + id : null);
+
 function toItem(v) {
   return {
     title: decode(v.title),
@@ -57,6 +60,7 @@ function toItem(v) {
     viewCount: v.viewCounter,
     likeCount: v.likeCounter,
     commentCount: v.commentCounter,
+    channelUrl: userUrl(v.userId),
   };
 }
 
@@ -107,12 +111,9 @@ function siteRequest(path, account) {
   return account ? { ...opts, account: true } : opts;
 }
 
-/** The videos in one answer of the site's recommendations; none when it failed. */
-function recommended(res) {
-  if (res.status !== 200) return [];
-  const data = JSON.parse(res.body).data;
-  return ((data && data.items) || [])
-    .map((it) => it.content)
+/** Videos as the site's own API lists them, without those it would not play. */
+function siteItems(list) {
+  return list
     .filter((v) => v && v.id && v.title && !v.isPaymentRequired && !v.requireSensitiveMasking)
     .map((v) => ({
       title: v.title,
@@ -126,14 +127,46 @@ function recommended(res) {
       viewCount: v.count && v.count.view,
       likeCount: v.count && v.count.like,
       commentCount: v.count && v.count.comment,
+      channelUrl: v.owner && v.owner.type === "user" ? userUrl(v.owner.id) : null,
     }));
+}
+
+/** The videos in one answer of the site's recommendations; none when it failed. */
+function recommended(res) {
+  if (res.status !== 200) return [];
+  const data = JSON.parse(res.body).data;
+  return siteItems(((data && data.items) || []).map((it) => it.content));
+}
+
+/** A user's page: nicovideo.jp/user/<number>. */
+async function collection(url, { limit = 24, offset = 0 } = {}) {
+  const id = /\/user\/(\d+)\/?(?:video)?\/?(?:[?#]|$)/.exec(url);
+  if (!id) throw new Error("Not a link of a user on Niconico");
+  const size = Math.max(1, Math.min(limit, MAX_LIMIT));
+  // Its pages have numbers, and the app may ask from any place.
+  const first = Math.floor(offset / size) + 1;
+  const pages = offset % size ? [first, first + 1] : [first];
+  const answers = annn.http.requestAll([
+    siteRequest(`/v1/users/${id[1]}`),
+    ...pages.map((page) => siteRequest(`/v3/users/${id[1]}/videos?sortKey=registeredAt&sortOrder=desc&pageSize=${size}&page=${page}`)),
+  ]);
+  const [about, ...lists] = answers.map((res) => (res.status === 200 ? JSON.parse(res.body).data : null));
+  if (!about || !lists[0]) throw new Error("This user's videos are not public");
+  const videos = lists.flatMap((l) => (l && l.items) || []).map((it) => it.essential);
+  return {
+    title: about.user.nickname,
+    description: about.user.strippedDescription || null,
+    thumbnail: (about.user.icons && about.user.icons.large) || null,
+    itemCount: lists[0].totalCount,
+    items: siteItems(videos.slice(offset % size, (offset % size) + size)),
+  };
 }
 
 function likeVideo(url, limit) {
   const id = /\/watch\/([a-z]{2}\d+|\d+)|nico\.ms\/([a-z]{2}\d+)/.exec(url);
   if (!id) return null;
   const count = Math.max(1, Math.min(limit, 25));
-  return siteRequest(`/recommend?recipeId=video_watch_recommendation&videoId=${id[1] || id[2]}&limit=${count}&site=nicovideo&_frontendId=6`);
+  return siteRequest(`/v1/recommend?recipeId=video_watch_recommendation&videoId=${id[1] || id[2]}&limit=${count}&site=nicovideo&_frontendId=6`);
 }
 
 async function related(url, { limit = 18, title } = {}) {
@@ -182,7 +215,7 @@ async function recommend(seeds, { limit = 18, offset = 0, follow = [], kind } = 
   if (kind === "short") return [];
   const like = follow.map((v) => likeVideo(v.url, 25)).filter(Boolean).slice(0, 2);
   const own = annn.account.signedIn
-    ? [siteRequest("/recommend?recipeId=video_top_recommend&limit=10&site=nicovideo&_frontendId=6", true)]
+    ? [siteRequest("/v1/recommend?recipeId=video_top_recommend&limit=10&site=nicovideo&_frontendId=6", true)]
     : [];
   const topics = seeds.map(searchUrlFor(6, offset)).filter(Boolean).slice(0, MAX_TOPICS);
   const each = Math.ceil(limit / GENRES.length) + 1;

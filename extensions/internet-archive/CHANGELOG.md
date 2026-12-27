@@ -1,3 +1,6 @@
+## v0.3.0
+- Opens everything by the same creator in the app, newest first, and lets you follow it.
+
 ## v0.2.2
 
 - Error messages are in English instead of Vietnamese.

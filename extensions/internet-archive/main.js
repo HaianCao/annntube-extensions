@@ -1,5 +1,5 @@
 // Internet Archive source plugin for AnnnTube (JS runtime).
-// Hooks: search(query, { limit, offset }) and resolve(url).
+// Hooks: search(query, { limit, offset }), collection(url) for a creator's items, and resolve(url).
 // Items carry optional details (uploadDate, viewCount, description, language).
 // Host API: annn.http.getJson (permission "network", archive.org only).
 
@@ -44,18 +44,23 @@ function fileUrl(id, name) {
   return `${BASE}/download/${encodeURIComponent(id)}/${path}`;
 }
 
-async function search(query, { limit = 18, offset = 0 } = {}) {
+/** The site's search for what one creator made, its nearest to a channel. */
+function creatorUrl(raw) {
+  const name = first(raw) && String(first(raw)).replace(/["\\]/g, " ").trim();
+  return name ? `${BASE}/search?query=${encodeURIComponent(`creator:"${name}"`)}` : null;
+}
+
+/** `limit` videos from `offset` of those `which` finds, sorted by `sort`. */
+async function find(which, sort, limit, offset) {
   const rows = Math.max(1, Math.min(limit, 50));
   // archive.org pages by page number, and the app may ask from any offset
   // (16, then 12 more): read the page holding `offset`, and the next one
   // when the results run over it.
   const page = Math.floor(offset / rows) + 1;
   const skip = offset % rows;
-  // Match title/subject/creator (full-text matches are mostly noise) and skip
-  // TV News captures, access-restricted items and items without video files.
-  const terms = String(query).replace(/[^\p{L}\p{N}\s'-]/gu, " ").trim() || "film";
+  // Without TV News captures, access-restricted items and items without video files.
   const q =
-    `(title:(${terms}) OR subject:(${terms}) OR creator:(${terms})) AND mediatype:(movies) ` +
+    `(${which}) AND mediatype:(movies) ` +
     "AND -collection:(tvarchive) AND -collection:(stream_only) AND -access-restricted-item:(true) " +
     // Only items that still have a browser-playable video file.
     'AND format:(MPEG4 OR "h.264" OR "h.264 HD" OR "512Kb MPEG4" OR "Ogg Video" OR WebM)';
@@ -70,7 +75,7 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
     "fl[]=downloads",
     "fl[]=description",
     "fl[]=language",
-    "sort[]=downloads desc",
+    `sort[]=${encodeURIComponent(sort)}`,
     `rows=${rows}`,
     "output=json",
   ].join("&");
@@ -88,6 +93,7 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
     thumbnail: `${BASE}/services/img/${encodeURIComponent(d.identifier)}`,
     duration: parseRuntime(d.runtime),
     uploader: first(d.creator) ? String(first(d.creator)) : null,
+    channelUrl: creatorUrl(d.creator),
     tags: [].concat(d.subject ?? []).slice(0, 8).map(String),
     kind: "video",
     // Optional details: AnnnTube shows whichever of these are present.
@@ -97,6 +103,19 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
     viewCount: Number.isFinite(Number(d.downloads)) ? Number(d.downloads) : null,
     language: first(d.language) ? String(first(d.language)) : null,
   }));
+}
+
+async function search(query, { limit = 18, offset = 0 } = {}) {
+  // Full-text matches are mostly noise.
+  const terms = String(query).replace(/[^\p{L}\p{N}\s'-]/gu, " ").trim() || "film";
+  return find(`title:(${terms}) OR subject:(${terms}) OR creator:(${terms})`, "downloads desc", limit, offset);
+}
+
+/** What one creator made (`creatorUrl`). */
+async function collection(url, { limit = 24, offset = 0 } = {}) {
+  const name = /^creator:"([^"]+)"$/.exec(new URL(url).searchParams.get("query") || "");
+  if (!name) throw new Error("Not a link of a creator on the Internet Archive");
+  return { title: name[1], items: await find(`creator:("${name[1]}")`, "publicdate desc", limit, offset) };
 }
 
 // Playable formats, best first. The browser player handles MP4/WebM natively.
@@ -135,6 +154,7 @@ async function resolve(url) {
     thumbnail: `${BASE}/services/img/${encodeURIComponent(id)}`,
     duration: parseRuntime(video.length ?? md.runtime),
     uploader: first(md.creator) ? String(first(md.creator)) : null,
+    channelUrl: creatorUrl(md.creator),
     description: stripHtml(md.description).slice(0, 5000),
     uploadDate: first(md.publicdate ?? md.addeddate) ? String(first(md.publicdate ?? md.addeddate)) : null,
     language: first(md.language) ? String(first(md.language)) : null,

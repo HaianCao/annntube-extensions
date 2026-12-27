@@ -1,10 +1,10 @@
-// Dailymotion source for AnnnTube: search and videos like one watched,
+// Dailymotion source for AnnnTube: search, channels and videos like one watched,
 // through the site's public API (https://developers.dailymotion.com/).
 //
 // There is no resolve() here, so AnnnTube plays and downloads with yt-dlp.
 
 const API = "https://api.dailymotion.com";
-const FIELDS = "id,title,duration,thumbnail_480_url,owner.screenname,owner.url,tags,description,created_time,views_total,likes_total";
+const FIELDS = "id,title,duration,thumbnail_480_url,owner.screenname,owner.id,tags,description,created_time,views_total,likes_total";
 // The API's own limits.
 const MAX_LIMIT = 100;
 const MAX_RESULTS = 1000;
@@ -22,6 +22,9 @@ function text(html) {
     .trim();
 }
 
+/** A channel's link by its id, as the manifest's channel_url_rules make it for a video played. */
+const channelUrl = (id) => `https://www.dailymotion.com/${id}`;
+
 function toItem(v) {
   return {
     title: text(v.title),
@@ -35,7 +38,7 @@ function toItem(v) {
     uploadDate: v.created_time ? new Date(v.created_time * 1000).toISOString() : null,
     viewCount: v.views_total,
     likeCount: v.likes_total,
-    channelUrl: v["owner.url"] || null,
+    channelUrl: v["owner.id"] ? channelUrl(v["owner.id"]) : null,
   };
 }
 
@@ -44,11 +47,10 @@ function list(path, limit, page = 1) {
   return ((res && res.list) || []).filter((v) => v.id && v.title);
 }
 
-async function search(query, { limit = 18, offset = 0 } = {}) {
-  const words = String(query).trim();
-  if (!words || offset >= MAX_RESULTS) return [];
+/** `limit` videos of the list at `path`, from `offset`. */
+function listFrom(path, limit, offset) {
+  if (offset >= MAX_RESULTS) return [];
   const size = Math.max(1, Math.min(limit, MAX_LIMIT));
-  const path = `/videos?search=${encodeURIComponent(words)}`;
   // The API pages by number, and the app may ask from any place: the page
   // holding `offset`, and the next when the results run over it.
   const page = Math.floor(offset / size) + 1;
@@ -56,6 +58,27 @@ async function search(query, { limit = 18, offset = 0 } = {}) {
   let found = list(path, size, page);
   if (skip > 0 && found.length === size) found = found.concat(list(path, size, page + 1));
   return found.slice(skip, skip + size).map(toItem);
+}
+
+async function search(query, { limit = 18, offset = 0 } = {}) {
+  const words = String(query).trim();
+  return words ? listFrom(`/videos?search=${encodeURIComponent(words)}`, limit, offset) : [];
+}
+
+/** A channel: dailymotion.com/<name or id>. */
+async function collection(url, { limit = 24, offset = 0 } = {}) {
+  const name = /^\/([\w.-]+)\/?$/.exec(new URL(url).pathname);
+  if (!name) throw new Error("Not a link of a Dailymotion channel");
+  const user = `/user/${name[1]}`;
+  const by = annn.http.getJson(`${API}${user}?fields=id,screenname,description,avatar_240_url,videos_total`);
+  return {
+    title: by.screenname || name[1],
+    channelUrl: by.id ? channelUrl(by.id) : undefined,
+    description: text(by.description) || null,
+    thumbnail: by.avatar_240_url || null,
+    itemCount: by.videos_total || undefined,
+    items: listFrom(`${user}/videos?sort=recent`, limit, offset),
+  };
 }
 
 async function related(url, { limit = 18, title } = {}) {

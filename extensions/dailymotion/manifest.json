@@ -3,7 +3,7 @@
   "min_app_version": "0.1.0",
   "id": "dailymotion",
   "name": "Dailymotion",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "AnnnTube Registry",
   "license": "GPL-3.0",
   "homepage": "https://www.dailymotion.com",
@@ -24,6 +24,9 @@
   ],
   "search_prefix": null,
   "login_url": null,
+  "channel_url_rules": [
+    {"from":"uploader_id","pattern":"(\\w+)","replace":"https://www.dailymotion.com/$1"}
+  ],
   "contributes": {
     "main": "main.js",
     "readme": "README.md",

@@ -9,6 +9,9 @@ const HOME_TOPICS = ["artemis", "earth from space", "mars", "spacewalk", "rocket
 
 const itemUrl = (id) => "https://images.nasa.gov/details/" + encodeURIComponent(id);
 
+/** The page of a NASA center ("JPL"), the library's channels. */
+const centerUrl = (center) => "https://images.nasa.gov/search?" + new URLSearchParams({ center, media: "video" });
+
 /** The id in a link of the library: images.nasa.gov/details/<id>, or the older details-<id>.html. */
 function idFrom(url) {
   const m = /\/details[/-]([^/?#]+)/.exec(new URL(url).pathname);
@@ -31,6 +34,7 @@ function toItem(entry) {
     url: itemUrl(d.nasa_id),
     thumbnail: small && fileUrl(small.href),
     uploader: d.center ? "NASA " + d.center : "NASA",
+    channelUrl: d.center && centerUrl(d.center),
     tags: (d.keywords || []).slice(0, 8),
     kind: "video",
     description: d.description,
@@ -55,6 +59,21 @@ function list(params, start, count) {
 
 async function search(query, { limit = 18, offset = 0 } = {}) {
   return list({ q: query }, offset, limit).items;
+}
+
+/** A center's videos. The library does not sort by date: those of this year and the last come first, then the others. */
+async function collection(url, { limit = 24, offset = 0 } = {}) {
+  const center = new URL(url).searchParams.get("center");
+  if (!center) throw new Error("Not a link of a NASA center's videos");
+  const recent = new Date().getFullYear() - 1;
+  const now = list({ center, year_start: String(recent) }, offset, limit);
+  let items = now.items;
+  if (items.length < limit) {
+    const old = list({ center, year_end: String(recent - 1) }, Math.max(0, offset - now.total), limit - items.length);
+    items = items.concat(old.items);
+  }
+  if (offset === 0) items.sort((a, b) => String(b.uploadDate || "").localeCompare(String(a.uploadDate || "")));
+  return { title: "NASA " + center, items };
 }
 
 // Home: this year's and last year's videos, then one topic after another.
