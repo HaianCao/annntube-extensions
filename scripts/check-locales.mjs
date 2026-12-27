@@ -24,10 +24,11 @@ const strings = ref.strings;
 const keys = Object.keys(strings);
 const placeholders = (s) => [...new Set(s.match(/\{\w+\}/g) ?? [])].sort().join(" ");
 
-// Strings the app dropped after 0.2.0, which people still use: a pack keeps
+// Strings the app dropped after a version people still use: a pack keeps
 // them until the next version is out.
 const RELEASED = new Set([
   "app.toastDlError",
+  "card.savedOn",
   "err.compress.ended",
   "err.ffmpeg.process",
   "err.subtitle.copy",

@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.11
+- Texts for the user's own playlists.
+
 ## v0.2.10
 - Texts for search suggestions and their settings.
 
