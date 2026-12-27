@@ -118,6 +118,14 @@ function validateYtdlpOptions(raw, dirName, kind, domains, isJs) {
       return { kind: c.kind, url_template: c.url_template };
     });
   }
+  if (raw.list_extractor_args !== undefined && raw.list_extractor_args !== null) {
+    // Mirrors the app (validate_list_extractor_args): one extractor:key or extractor:key=value.
+    const t = raw.list_extractor_args;
+    if (typeof t !== "string" || t.length > 120 || !/^[A-Za-z0-9_]+:[A-Za-z0-9_=,;.-]+$/.test(t)) {
+      throw new Error(`${dirName}: list_extractor_args must look like "extractor:key" or "extractor:key=value"`);
+    }
+    out.list_extractor_args = t;
+  }
   if (raw.locale_extractor_args !== undefined && raw.locale_extractor_args !== null) {
     // Mirrors the app (validate_locale_extractor_args): one extractor:key=value
     // setting that uses {lang} or {region}, nothing yt-dlp could read as an option.
@@ -228,6 +236,23 @@ function validateUrlRules(raw, dirName, field = "canonical_url_rules") {
     if (!ok) throw new Error(`${dirName}: invalid ${field} entry`);
     new RegExp(r.pattern);
     return { pattern: r.pattern, replace: r.replace };
+  });
+}
+
+/** What yt-dlp tells of a video that its channel's link can be made from; as in the app. */
+const CHANNEL_RULE_FIELDS = ["uploader_id", "uploader_url", "channel_id", "channel_url", "webpage_url"];
+
+/** Where a video's channel is, by what yt-dlp tells of the video; mirrors validate_channel_rules in the app. */
+function validateChannelRules(raw, dirName, kind, domains) {
+  if (raw === undefined || raw === null) return [];
+  if (kind !== "source") throw new Error(`${dirName}: channel_url_rules is only for sources`);
+  const fail = (what) => new Error(`${dirName}: channel_url_rules ${what}`);
+  if (!Array.isArray(raw) || raw.length > 4) throw fail("takes at most 4 rules");
+  return validateUrlRules(raw, dirName, "channel_url_rules").map((r, i) => {
+    const { from } = raw[i];
+    if (!CHANNEL_RULE_FIELDS.includes(from)) throw fail(`needs "from" to be one of ${CHANNEL_RULE_FIELDS.join(", ")}`);
+    if (!onDomains(new URL(r.replace.replaceAll("$", "")).hostname, domains)) throw fail("must lead to one of the domains");
+    return { from, ...r };
   });
 }
 
@@ -701,6 +726,7 @@ function validatePackage(dirName, baseDir = extDir) {
   const ytdlp = validateYtdlpOptions(m.ytdlp, dirName, kind, domains, Boolean(js));
   const card_thumbnail_rules = validateThumbnailRules(m.card_thumbnail_rules, dirName);
   const canonical_url_rules = validateUrlRules(m.canonical_url_rules, dirName);
+  const channel_url_rules = validateChannelRules(m.channel_url_rules, dirName, kind, domains);
   const shortFields = validateShortFields(m, dirName);
   const stream_headers = validateStreamHeaders(m.stream_headers, dirName, m.kind ?? "source");
 
@@ -782,6 +808,7 @@ function validatePackage(dirName, baseDir = extDir) {
     ...shortFields,
     ...(stream_headers ? { stream_headers } : {}),
     ...(canonical_url_rules.length > 0 ? { canonical_url_rules } : {}),
+    ...(channel_url_rules.length > 0 ? { channel_url_rules } : {}),
   };
 }
 

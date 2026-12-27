@@ -39,6 +39,8 @@ Everything a site needs that differs from the app's defaults goes in its `manife
 | `ytdlp.related_url_rule` | `{ pattern, replace }`: turns a video's link into a page yt-dlp lists of videos like it, the site's own pick, e.g. YouTube's Mix: `"https://www.youtube.com/watch?v=$1&list=RD$1"`. Must point to your `domains`. Used under the player, and on Home for videos the user really watched; a video it does not match, or whose page lists nothing else, gets a search for its title. |
 | `canonical_url_rules` | Up to 8 `{ pattern, replace }` regex rewrites from the site's other links to a video (short links, Shorts links, links with a start time) to its usual one, so a video watched or hidden is known by any of them. `pattern` should match the whole link (end it with `.*$`). |
 | `ytdlp.channel_url_suffix` | Added to a channel's link to reach the page that lists its videos, e.g. `"/videos"` where the channel's own page only lists tabs. |
+| `channel_url_rules` | Where a video's channel is, when yt-dlp gives no link to it or a wrong one: up to 4 `{ from, pattern, replace }`. `pattern` is a regex for the whole value of `from` in what yt-dlp tells of the video (`uploader_id`, `uploader_url`, `channel_id`, `channel_url` or `webpage_url`), and `replace` the link, on your `domains`, with `$1`… for its groups. The first that fits counts; when none does, the channel has no link. JS sources that leave playing to yt-dlp may have them too. Needs AnnnTube 0.5.0. |
+| `ytdlp.list_extractor_args` | One yt-dlp `--extractor-args` setting for every list, `"extractor:key"` or `"extractor:key=value"`, e.g. `"youtubetab:approximate_date"`, which has YouTube's lists tell when a video came out. Needs AnnnTube 0.5.0. |
 | `short_url_contains`, `short_title_contains` | Marks that make a result a Short, e.g. `["/shorts/"]`, `["#shorts"]`. Anything up to `short_max_seconds` counts as a Short anyway. |
 | `stream_headers` | Up to 12 extra request headers for the streams: `Origin`, `Accept`, `Accept-Language` go everywhere; `Cookie`, `Authorization` and `X-…` only to your `domains`, your `hosts` and the stream's own host. Other headers (`Host`, `Range`, …) are refused. |
 
@@ -80,7 +82,7 @@ async function feed({ limit, cursor, kind, lang, region }) {
 async function collection(url, { kind, limit, offset, lang, region }) {
   // optional: a list's entries, `limit` from `offset`, in your order.
   // kind: "channel", "playlist" or "series" (what the link or entry was said to be).
-  // return { title?, description?, thumbnail?, itemCount?, items: [...same items as search()] }
+  // return { title?, description?, thumbnail?, itemCount?, channelUrl?, items: [...same items as search()] }
   //        or just the items. An entry may be a list itself (a series' seasons):
   //        give it kind: "playlist" | "series" | "channel" and maybe itemCount.
   //        Episodes may carry episode: 3; the player's "next" goes down the list.
@@ -175,7 +177,8 @@ async function feed({ limit, cursor }) {
 
 Rules:
 - `url` in search results must be on one of your `domains` so playback routes back to your plugin.
-- A video's channel opens in the app when you give `channel_url` in its details and implement `collection()` (yt-dlp sources get it from yt-dlp); otherwise it opens in the browser.
+- Give a video's channel as `channelUrl`, in lists too: its name is a link on every card and under the player. The channel opens in the app, and can be followed, when you implement `collection()` for it (yt-dlp lists it for yt-dlp sources). When the site gives no list of its channels, leave the link out: the name is then plain text. When `collection()` can open only some channels, say which in `channel_url_contains`.
+- List a channel's newest videos first and give their `uploadDate`: new videos of what the user follows are shown on Home and on the Following page by it. In a channel's list, `uploader` and `channelUrl` may be left out. When a channel has more than one link (by name and by number), have `collection()` return the one its videos carry as `channelUrl`, so that it is known as the same.
 - Lists are one interface for every site: a YouTube playlist, a channel, a TV show with seasons, a course. The app only shows them and plays an entry; how they are found and what is inside is your extension's. Example for a film site: `searchCollections()` returns a show with `kind: "series"`, `collection()` of the show returns its seasons (`kind: "playlist"`), and `collection()` of a season returns episodes with `episode` numbers.
 - You decide what is a Short: give each result (and `resolve()`) a `kind`, and return Shorts when asked with `kind: "short"`. The app only guesses (by duration and your `short_*` markers) when you leave `kind` out.
 - With `resolve()`, playback and downloads use the links it returns (downloads go through ffmpeg and the app's proxy, so `headers`, HLS and separate audio work the same as in playback). Without it, both fall back to yt-dlp.
@@ -215,4 +218,4 @@ Home asks each source turned on for videos, in one of two ways:
 1. **The site's own recommendations**, when the extension has some (`ytdlp.feed_url`, or a JS `feed()`) and what they need is there: for a feed that needs the user signed in (`feed_needs_login`), that they are.
 2. **What the app picks**, otherwise, or once that feed has run out. The app reads the user's history on the device and hands the source only what it gathered from it: a few topics to search, an explore topic, and links of the source's own videos the user really watched, for the source to list more like (`related`). A JS `recommend()` gets all of these and may answer them as it likes.
 
-The app then scores every video found, by every source, on one scale: how well it fits the user's topics and channels, how it was found and how high it came there (a site's own picks first), what the user opened of what Home showed before, and a little for how new and how widely watched it is. It fills the page best first while keeping it varied (no more than two videos of a channel, no copies, a share for explore topics). What the user hid or already watched never comes back.
+The app then scores every video found, by every source, on one scale: how well it fits the user's topics and channels, how it was found and how high it came there (a site's own picks first), what the user opened of what Home showed before, how new it is, and a little for how widely watched. New videos of the channels and lists the user follows join them. It fills the page best first while keeping it varied (no more than two videos of a channel, no copies, a share for explore topics). What the user hid or already watched never comes back.
