@@ -1,7 +1,7 @@
 # Changelog
 
 ## v0.2.11
-- Texts for the user's own playlists.
+- Texts for the user's own playlists, for backups and for syncing two computers.
 
 ## v0.2.10
 - Texts for search suggestions and their settings.
