@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
+import { appContext } from "./app-host.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const registryPath = path.join(root, "registry.json");
@@ -47,8 +48,7 @@ console.log(`[PASS] Language package validation (${langManifests.length} languag
 // asks for its key when it has none
 for (const m of captionManifests) {
   const run = (settings) => {
-    const annn = { settings: { get: (k) => settings[k] }, log() {} };
-    const context = vm.createContext({ annn });
+    const context = appContext(m, { settings });
     vm.runInContext(fs.readFileSync(path.join(root, "extensions", m.id, "main.js"), "utf8"), context);
     return context;
   };
@@ -124,7 +124,8 @@ console.log(
 // 4. Optional live smoke test (--live) — one search on every source that can.
 // A site that refuses this computer (often a CI server's address) is told
 // apart from a search that is broken: only the second one fails.
-const BLOCKED = /HTTP Error (403|412|429)|status (403|412|429)/;
+const BLOCKED = /HTTP Error (403|412|429)/;
+const REFUSED = [403, 412, 429];
 
 function searchWithYtdlp(m) {
   const out = execFileSync("yt-dlp", ["--dump-json", "--flat-playlist", "--no-warnings", `${m.search_prefix}1:music`], {
@@ -136,16 +137,9 @@ function searchWithYtdlp(m) {
   return line ? JSON.parse(line) : null;
 }
 
-/** Runs the script's own search(), its requests made by curl: as in the app, they return at once. */
-async function searchWithScript(m) {
-  const getJson = (url) => {
-    const out = execFileSync("curl", ["-sSL", "--max-time", "25", "-g", "-w", "\n%{http_code}", new URL(url).href], { encoding: "utf8" });
-    const cut = out.lastIndexOf("\n");
-    const status = out.slice(cut + 1);
-    if (!status.startsWith("2")) throw new Error(`status ${status} from ${new URL(url).hostname}`);
-    return JSON.parse(out.slice(0, cut));
-  };
-  const context = vm.createContext({ annn: { http: { getJson }, account: { signedIn: false }, log() {} } });
+/** Runs the script's own search(), given what the app gives it. */
+async function searchWithScript(m, statuses) {
+  const context = appContext(m, { statuses });
   vm.runInContext(fs.readFileSync(path.join(root, "extensions", m.id, "main.js"), "utf8"), context);
   if (typeof context.search !== "function") return undefined;
   const items = await context.search("music", { limit: 3, offset: 0 });
@@ -162,15 +156,18 @@ if (liveMode) {
   const count = { passed: 0, failed: 0, blocked: 0 };
   for (const m of sourceManifests) {
     if (!m.main_url && !m.search_prefix) continue;
+    const statuses = [];
     try {
-      const found = m.main_url ? await searchWithScript(m) : searchWithYtdlp(m);
+      const found = m.main_url ? await searchWithScript(m, statuses) : searchWithYtdlp(m);
       if (found === undefined) continue;
       if (!found) throw new Error("no results for 'music'");
       console.log(`[PASS] Live search (${m.id}): "${found.title ?? found.id}"`);
       count.passed++;
     } catch (err) {
       const text = String(err.stderr || err.message || err);
-      const blocked = BLOCKED.test(text);
+      // A script may pass over the answers that failed, so they are looked at here.
+      const refused = statuses.length > 0 && statuses.every((s) => REFUSED.includes(s));
+      const blocked = refused || BLOCKED.test(text);
       console.error(`[${blocked ? "BLOCKED" : "FAIL"}] Live search (${m.id}): ${text.split(/\r?\n/)[0]}`);
       count[blocked ? "blocked" : "failed"]++;
     }
