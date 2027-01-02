@@ -107,7 +107,14 @@ async function find(which, sort, limit, offset) {
 
 async function search(query, { limit = 18, offset = 0 } = {}) {
   // Full-text matches are mostly noise.
-  const terms = String(query).replace(/[^\p{L}\p{N}\s'-]/gu, " ").trim() || "film";
+  // What is typed is only words: a dash before one would leave it out, and the
+  // site refuses a quote or dash at the end of one, or an "AND" alone.
+  const terms =
+    String(query)
+      .replace(/[^\p{L}\p{N}\s'-]/gu, " ")
+      .replace(/(?<![\p{L}\p{N}])['-]+|['-]+(?![\p{L}\p{N}])/gu, " ")
+      .replace(/\b(AND|OR|NOT|TO)\b/g, (w) => w.toLowerCase())
+      .trim() || "film";
   return find(`title:(${terms}) OR subject:(${terms}) OR creator:(${terms})`, "downloads desc", limit, offset);
 }
 

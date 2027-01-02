@@ -1,3 +1,6 @@
+## v0.3.1
+- A search with a dash or quote at the edge of a word, or of one word such as "OR", finds videos again.
+
 ## v0.3.0
 - Opens everything by the same creator in the app, newest first, and lets you follow it.
 
