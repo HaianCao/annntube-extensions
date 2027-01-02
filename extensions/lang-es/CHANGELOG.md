@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.4
+- Resetting the data says that your playlists go too.
+- Messages about subtitles added with several videos, and about a backup that is too large.
+
 ## v0.1.3
 - Texts for the user's own playlists, for backups, for syncing two computers and for the sleep timer.
 
